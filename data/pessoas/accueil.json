@@ -274,7 +274,7 @@
       }
     ],
     "quote": "No fundo, nunca foi sobre como a gente aparece, e sim sobre quem a gente é.",
-    "quote_by": "Lucas Machut",
+    "quote_by": "",
     "slides": [
       {
         "src": "/photos/le-regard/mesa/tango-casal.jpg"
@@ -347,6 +347,18 @@
             "y": 0.422
           }
         }
+      },
+      {
+        "src": "/Projets-web/Fotos/site/evento-balthazar-noite-1-sur-38-mxm54mxb.webp"
+      },
+      {
+        "src": "/Projets-web/Fotos/site/evento-balthazar-noite-16-sur-38-mxm54n8h.webp"
+      },
+      {
+        "src": "/Projets-web/Fotos/site/evento-balthazar-noite-20-sur-38-mxm54njh.webp"
+      },
+      {
+        "src": "/Projets-web/Fotos/site/evento-balthazar-noite-26-sur-38-mxm54nv3.webp"
       }
     ]
   },
