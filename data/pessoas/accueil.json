@@ -334,10 +334,11 @@
         "src": "/Projets-web/Fotos/site/img-5719-mvwx6crx.jpg",
         "crop": {
           "mobile": {
-            "x": 0.29,
+            "x": 0.638,
             "y": 0.5
           }
-        }
+        },
+        "src_mobile": "/Projets-web/Fotos/site/carroussel-1-sur-1-8-mxm5956d.webp"
       },
       {
         "src": "/Projets-web/Fotos/site/bolhasarpoador2-5-sur-17-mvxsa4mp.jpg",
