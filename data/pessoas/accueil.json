@@ -317,18 +317,21 @@
       {
         "src": "/photos/le-regard/mesa/dunas-bracos.jpg",
         "crop": {
-          "mobile": {
-            "x": 0.375,
-            "y": 0.5
-          },
           "desktop": {
             "x": 0.5,
             "y": 0.405
           }
-        }
+        },
+        "src_mobile": "/Projets-web/Fotos/site/9a3a8237-mxmaixou.jpg"
       },
       {
-        "src": "/Projets-web/Fotos/site/louis-e-marco-1-sur-1-mvwwx46u.webp"
+        "src": "/Projets-web/Fotos/site/louis-e-marco-1-sur-1-mvwwx46u.webp",
+        "crop": {
+          "mobile": {
+            "x": 0.608,
+            "y": 0.5
+          }
+        }
       },
       {
         "src": "/Projets-web/Fotos/site/img-5719-mvwx6crx.jpg",
@@ -353,10 +356,22 @@
         "src": "/Projets-web/Fotos/site/evento-balthazar-noite-1-sur-38-mxm54mxb.webp"
       },
       {
-        "src": "/Projets-web/Fotos/site/evento-balthazar-noite-16-sur-38-mxm54n8h.webp"
+        "src": "/Projets-web/Fotos/site/evento-balthazar-noite-16-sur-38-mxm54n8h.webp",
+        "crop": {
+          "mobile": {
+            "x": 0.755,
+            "y": 0.5
+          }
+        }
       },
       {
-        "src": "/Projets-web/Fotos/site/evento-balthazar-noite-20-sur-38-mxm54njh.webp"
+        "src": "/Projets-web/Fotos/site/evento-balthazar-noite-20-sur-38-mxm54njh.webp",
+        "crop": {
+          "mobile": {
+            "x": 0.2,
+            "y": 0.5
+          }
+        }
       },
       {
         "src": "/Projets-web/Fotos/site/evento-balthazar-noite-26-sur-38-mxm54nv3.webp"
