@@ -39,6 +39,9 @@ RewriteRule ^contact/?$             /lugares/contato [R=301,L]
 RewriteRule ^lugares/index-era/?$     /lugares/ [R=301,L]
 #     Parador est retiré du portfólio.
 RewriteRule ^parador/?$             /lugares/portfolio [R=301,L]
+#     Bolhas no Arpoador a rejoint la série Arpoador.
+RewriteRule ^bolhas-arpoador/?$         /arpoador [R=301,L]
+RewriteRule ^(en|fr)/bolhas-arpoador/?$ /$1/arpoador [R=301,L]
 
 # 3. Internally serve the .html file when a clean URL is requested
 RewriteCond %{REQUEST_FILENAME} !-d
