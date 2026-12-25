@@ -39,7 +39,7 @@ Le titre actuel « Casamentos, retiros, hotéis » et le chapitre hôtels dispar
 ## Les autres pages
 
 - **Trabalhos** : grille de séries en cadres Koisei (plate frame), une carte par série.
-- **Série** (gabarit, Arpoador en premier) : hero de la série, lede, un scroll film, puis les photos en plaques.
+- **Série** (gabarit, Arpoador en premier) : hero de la série, lede, un scroll film si la série en a un (sinon une photo seule, sans jamais annoncer un film à venir), puis les photos en plaques.
 - **Contato** : feuille papier (washi sheet) avec le formulaire, en portugais.
 
 ## Technique
