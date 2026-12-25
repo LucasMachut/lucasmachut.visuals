@@ -14,65 +14,38 @@
     "label": ""
   },
   "videos": [],
+  "layout": "planches",
   "photos": [
     {
-      "src": "/Projets-web/Fotos/aniversario-no-barco/aniversario-no-barco-01.jpg",
+      "src": "/Projets-web/Fotos/aniversario-no-barco/aniversario-no-barco-planche-01.jpg",
       "alt": ""
     },
     {
-      "src": "/Projets-web/Fotos/aniversario-no-barco/aniversario-no-barco-02.jpg",
+      "src": "/Projets-web/Fotos/aniversario-no-barco/aniversario-no-barco-planche-02.jpg",
       "alt": ""
     },
     {
-      "src": "/Projets-web/Fotos/aniversario-no-barco/aniversario-no-barco-03.jpg",
+      "src": "/Projets-web/Fotos/aniversario-no-barco/aniversario-no-barco-planche-03.jpg",
       "alt": ""
     },
     {
-      "src": "/Projets-web/Fotos/aniversario-no-barco/aniversario-no-barco-04.jpg",
+      "src": "/Projets-web/Fotos/aniversario-no-barco/aniversario-no-barco-planche-04.jpg",
       "alt": ""
     },
     {
-      "src": "/Projets-web/Fotos/aniversario-no-barco/aniversario-no-barco-05.jpg",
+      "src": "/Projets-web/Fotos/aniversario-no-barco/aniversario-no-barco-planche-05.jpg",
       "alt": ""
     },
     {
-      "src": "/Projets-web/Fotos/aniversario-no-barco/aniversario-no-barco-06.jpg",
+      "src": "/Projets-web/Fotos/aniversario-no-barco/aniversario-no-barco-planche-06.jpg",
       "alt": ""
     },
     {
-      "src": "/Projets-web/Fotos/aniversario-no-barco/aniversario-no-barco-07.jpg",
+      "src": "/Projets-web/Fotos/aniversario-no-barco/aniversario-no-barco-planche-07.jpg",
       "alt": ""
     },
     {
-      "src": "/Projets-web/Fotos/aniversario-no-barco/aniversario-no-barco-08.jpg",
-      "alt": ""
-    },
-    {
-      "src": "/Projets-web/Fotos/aniversario-no-barco/aniversario-no-barco-09.jpg",
-      "alt": ""
-    },
-    {
-      "src": "/Projets-web/Fotos/aniversario-no-barco/aniversario-no-barco-10.jpg",
-      "alt": ""
-    },
-    {
-      "src": "/Projets-web/Fotos/aniversario-no-barco/aniversario-no-barco-11.jpg",
-      "alt": ""
-    },
-    {
-      "src": "/Projets-web/Fotos/aniversario-no-barco/aniversario-no-barco-12.jpg",
-      "alt": ""
-    },
-    {
-      "src": "/Projets-web/Fotos/aniversario-no-barco/aniversario-no-barco-13.jpg",
-      "alt": ""
-    },
-    {
-      "src": "/Projets-web/Fotos/aniversario-no-barco/aniversario-no-barco-14.jpg",
-      "alt": ""
-    },
-    {
-      "src": "/Projets-web/Fotos/aniversario-no-barco/aniversario-no-barco-15.jpg",
+      "src": "/Projets-web/Fotos/aniversario-no-barco/aniversario-no-barco-planche-08.jpg",
       "alt": ""
     }
   ]

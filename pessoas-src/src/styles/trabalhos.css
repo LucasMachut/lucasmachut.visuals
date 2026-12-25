@@ -173,6 +173,12 @@
   .sp-two > :nth-child(2) { margin-top: 0; }
 }
 
+/* Montages (layout « planches ») : une colonne centrée, 90 % de la hauteur de
+   l'écran chacun ; sur un écran étroit, c'est la largeur qui limite. */
+.sp-stack { margin-bottom: 6vh; }
+.sp-stack .sp-plate { margin: 0 auto; width: min(100%, calc(90vh * var(--ratio, .8))); width: min(100%, calc(90svh * var(--ratio, .8))); }
+.sp-stack .plate-clip > img { width: 100%; max-height: none; }
+
 /* ---------- Série suivante ---------- */
 .sn { padding-top: 6vh; padding-bottom: 16vh; border-top: 1px solid var(--line); }
 .sn-next { display: block; padding-top: 3rem; }

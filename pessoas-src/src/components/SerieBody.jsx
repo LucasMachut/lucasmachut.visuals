@@ -13,10 +13,14 @@ const UI_PT = { close: 'Fechar', prev: 'Foto anterior', next: 'Próxima foto', p
 export default function SerieBody({ s, next, p, base = '', ui = UI_PT }) {
   const meta = [['location', p.meta.location, s.location], ['type', p.meta.type, s.type], ['year', p.meta.year, s.year]]
     .filter(([, , v]) => v);
+  // layout « planches » : des montages déjà composés (texte incrusté), empilés
+  // et centrés, chacun à 90 % de la hauteur de l'écran. Pas de photo plein écran
+  // au milieu dans ce cas : elle recadrerait un montage.
+  const stacked = s.layout === 'planches';
   // Rythme des plaques : une grande, puis deux côte à côte, et on recommence
   const groups = [];
   for (let i = 0; i < s.photos.length;) {
-    const size = groups.length % 2 === 0 ? 1 : 2;
+    const size = stacked || groups.length % 2 === 0 ? 1 : 2;
     groups.push(s.photos.slice(i, i + size).map((ph, k) => ({ ...ph, index: i + k })));
     i += size;
   }
@@ -44,7 +48,7 @@ export default function SerieBody({ s, next, p, base = '', ui = UI_PT }) {
             {s.lede && <p className="sl-lede" data-edit="lede">{s.lede}</p>}
           </div>
         </section>
-        <SerieFilm film={s.film} poster={filmPoster} eyebrow={p.film_eyebrow} />
+        {(!stacked || s.film.video) && <SerieFilm film={s.film} poster={filmPoster} eyebrow={p.film_eyebrow} />}
         {s.videos.length > 0 && (
           <section className="sv tb-wrap" aria-label={p.videos_eyebrow} data-edit="videos">
             <p className="eyebrow"><i />{p.videos_eyebrow}</p>
@@ -56,9 +60,10 @@ export default function SerieBody({ s, next, p, base = '', ui = UI_PT }) {
         <section className="sp tb-wrap" aria-label={p.photos_eyebrow}>
           <p className="eyebrow"><i />{p.photos_eyebrow} · {s.photos.length}</p>
           {groups.map((g, gi) => (
-            <div key={gi} className={g.length === 1 ? `sp-one ${gi % 4 === 2 ? 'sp-one--right' : ''}` : 'sp-two'}>
+            <div key={gi} className={stacked ? 'sp-stack' : g.length === 1 ? `sp-one ${gi % 4 === 2 ? 'sp-one--right' : ''}` : 'sp-two'}>
               {g.map((ph) => (
                 <button key={ph.index} className="plate sp-plate" data-lb={ph.index} data-edit={`photos.${ph.index}`}
+                  style={stacked && ph.w ? { '--ratio': ph.w / ph.h } : undefined}
                   aria-label={`${s.title}, ${ui.photo} ${ph.index + 1}`}>
                   <span className="plate-line" />
                   <span className="plate-clip"><img data-drift src={ph.src} alt={ph.alt} width={ph.w} height={ph.h} loading="lazy" decoding="async" /></span>
