@@ -48,6 +48,7 @@ Le titre actuel « Casamentos, retiros, hotéis » et le chapitre hôtels dispar
 - **Composants React** pour tout ce qui bouge (preloader, hero, manifeste, stations, scroll films), transposés d'après le code Koisei, avec GSAP ScrollTrigger.
 - **Contenu dans `data/pessoas/*.json`** : textes, photos, ordre des blocs, offres, vidéos, séries.
 - **Admin en React** sur `/admin` : modifier textes et photos d'un bloc, réordonner par cliquer-glisser, ajouter une série, changer les offres et les vidéos. Il enregistre dans les JSON via GitHub, comme aujourd'hui.
+- **Mise en ligne** : après la construction GitHub, vérifier la page sur lucasmachut.com. Il arrive qu'Hostinger manque l'envoi des pages construites ; l'envoi suivant sur master le rattrape.
 - **Publication** : la GitHub Action existante construit le site, Hostinger le récupère.
 - **Lugares** et ses pages restent en HTML tels quels, servis à côté. EN/FR de pessoas viendront après, depuis les mêmes JSON.
 
