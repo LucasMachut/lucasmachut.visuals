@@ -16,12 +16,19 @@ export default function SerieBody({ s, next, p, base = '', ui = UI_PT }) {
   // layout « planches » : des montages déjà composés (texte incrusté), empilés
   // et centrés, chacun à 90 % de la hauteur de l'écran. Pas de photo plein écran
   // au milieu dans ce cas : elle recadrerait un montage.
+  // Une série peut aussi mêler les deux : une photo marquée « planche » est
+  // empilée de la même façon, les autres gardent le rythme des plaques.
   const stacked = s.layout === 'planches';
+  const isMontage = (ph) => stacked || Boolean(ph.planche);
   // Rythme des plaques : une grande, puis deux côte à côte, et on recommence
   const groups = [];
-  for (let i = 0; i < s.photos.length;) {
-    const size = stacked || groups.length % 2 === 0 ? 1 : 2;
-    groups.push(s.photos.slice(i, i + size).map((ph, k) => ({ ...ph, index: i + k })));
+  for (let i = 0, beat = 0; i < s.photos.length;) {
+    const montage = isMontage(s.photos[i]);
+    const pair = !montage && beat % 2 === 1 && s.photos[i + 1] && !isMontage(s.photos[i + 1]);
+    const size = pair ? 2 : 1;
+    const photos = s.photos.slice(i, i + size).map((ph, k) => ({ ...ph, index: i + k }));
+    groups.push({ photos, layout: montage ? 'sp-stack' : pair ? 'sp-two' : `sp-one ${beat % 4 === 2 ? 'sp-one--right' : ''}` });
+    if (!montage) beat++;
     i += size;
   }
   const filmPoster = (s.photos[Math.floor(s.photos.length / 2)] || {}).src || s.hero;
@@ -60,10 +67,10 @@ export default function SerieBody({ s, next, p, base = '', ui = UI_PT }) {
         <section className="sp tb-wrap" aria-label={p.photos_eyebrow}>
           <p className="eyebrow"><i />{p.photos_eyebrow} · {s.photos.length}</p>
           {groups.map((g, gi) => (
-            <div key={gi} className={stacked ? 'sp-stack' : g.length === 1 ? `sp-one ${gi % 4 === 2 ? 'sp-one--right' : ''}` : 'sp-two'}>
-              {g.map((ph) => (
+            <div key={gi} className={g.layout}>
+              {g.photos.map((ph) => (
                 <button key={ph.index} className="plate sp-plate" data-lb={ph.index} data-edit={`photos.${ph.index}`}
-                  style={stacked && ph.w ? { '--ratio': ph.w / ph.h } : undefined}
+                  style={isMontage(ph) && ph.w ? { '--ratio': ph.w / ph.h } : undefined}
                   aria-label={`${s.title}, ${ui.photo} ${ph.index + 1}`}>
                   <span className="plate-line" />
                   <span className="plate-clip"><img data-drift src={ph.src} alt={ph.alt} width={ph.w} height={ph.h} loading="lazy" decoding="async" /></span>
