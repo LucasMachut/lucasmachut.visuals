@@ -7,6 +7,8 @@
 .clip { display: block; overflow: hidden; }
 /* Special Elite descend sous la ligne : le masque laisse passer les jambages */
 .tb-h1 .clip, .tb-contact-title .clip, .sh-title .clip { padding-bottom: .12em; }
+/* Titre en capitales : le masque laisse aussi passer les accents (Á, Ú), sans déplacer le titre */
+.sh-title .clip { padding-top: .22em; margin-top: -.22em; }
 .heroLine { display: block; will-change: transform; }
 .eyebrow.heroLine { display: flex; }
 .heroFade { opacity: 0; }

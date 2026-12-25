@@ -1,0 +1,79 @@
+{
+  "slug": "aniversario-no-barco",
+  "title": "Aniversário no barco",
+  "eyebrow": "Evento",
+  "type": "Evento",
+  "location": "Rio de Janeiro, RJ",
+  "year": "2026",
+  "cover": "/Projets-web/Fotos/aniversario-no-barco/destaque/aniversario-no-barco-04.jpg",
+  "hero": "/Projets-web/Fotos/aniversario-no-barco/destaque/aniversario-no-barco-15.jpg",
+  "lede": "De um ano inteiro, a memória guarda pouco. Fica o que a gente viveu sonhando de olhos abertos. Talvez fazer aniversário seja isso. Contar o que ficou. E com quem. E seguir praticando o Amor.",
+  "film": {
+    "video": "",
+    "poster": "",
+    "label": ""
+  },
+  "videos": [],
+  "photos": [
+    {
+      "src": "/Projets-web/Fotos/aniversario-no-barco/aniversario-no-barco-01.jpg",
+      "alt": ""
+    },
+    {
+      "src": "/Projets-web/Fotos/aniversario-no-barco/aniversario-no-barco-02.jpg",
+      "alt": ""
+    },
+    {
+      "src": "/Projets-web/Fotos/aniversario-no-barco/aniversario-no-barco-03.jpg",
+      "alt": ""
+    },
+    {
+      "src": "/Projets-web/Fotos/aniversario-no-barco/aniversario-no-barco-04.jpg",
+      "alt": ""
+    },
+    {
+      "src": "/Projets-web/Fotos/aniversario-no-barco/aniversario-no-barco-05.jpg",
+      "alt": ""
+    },
+    {
+      "src": "/Projets-web/Fotos/aniversario-no-barco/aniversario-no-barco-06.jpg",
+      "alt": ""
+    },
+    {
+      "src": "/Projets-web/Fotos/aniversario-no-barco/aniversario-no-barco-07.jpg",
+      "alt": ""
+    },
+    {
+      "src": "/Projets-web/Fotos/aniversario-no-barco/aniversario-no-barco-08.jpg",
+      "alt": ""
+    },
+    {
+      "src": "/Projets-web/Fotos/aniversario-no-barco/aniversario-no-barco-09.jpg",
+      "alt": ""
+    },
+    {
+      "src": "/Projets-web/Fotos/aniversario-no-barco/aniversario-no-barco-10.jpg",
+      "alt": ""
+    },
+    {
+      "src": "/Projets-web/Fotos/aniversario-no-barco/aniversario-no-barco-11.jpg",
+      "alt": ""
+    },
+    {
+      "src": "/Projets-web/Fotos/aniversario-no-barco/aniversario-no-barco-12.jpg",
+      "alt": ""
+    },
+    {
+      "src": "/Projets-web/Fotos/aniversario-no-barco/aniversario-no-barco-13.jpg",
+      "alt": ""
+    },
+    {
+      "src": "/Projets-web/Fotos/aniversario-no-barco/aniversario-no-barco-14.jpg",
+      "alt": ""
+    },
+    {
+      "src": "/Projets-web/Fotos/aniversario-no-barco/aniversario-no-barco-15.jpg",
+      "alt": ""
+    }
+  ]
+}
