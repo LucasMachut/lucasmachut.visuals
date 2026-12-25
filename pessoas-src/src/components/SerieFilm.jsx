@@ -1,9 +1,7 @@
 // Scroll film Koisei (setupFilm de l'Overview) : la section est épinglée, le
 // défilement fait avancer la vidéo, la barre et le minutage suivent.
-// Tant que film.video est vide, l'emplacement montre une photo fixe et le
-// libellé « Filme em breve », sans épinglage. Une série sans film ni libellé
-// (Ellis e Gui) garde la photo seule : pas de « Filme » écrit sur une page qui
-// n'en a pas.
+// Tant que film.video est vide, l'emplacement montre une photo fixe, seule et
+// sans épinglage : on n'annonce jamais un film à venir sur une page qui n'en a pas.
 import { useEffect, useRef } from 'react';
 
 const mmss = (t) => `${String(Math.floor(t / 60)).padStart(2, '0')}:${String(Math.floor(t % 60)).padStart(2, '0')}`;

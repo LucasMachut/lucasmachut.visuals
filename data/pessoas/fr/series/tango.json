@@ -1,7 +1,4 @@
 {
   "eyebrow": "Événement",
-  "type": "Événement",
-  "film": {
-    "label": "Film bientôt"
-  }
+  "type": "Événement"
 }

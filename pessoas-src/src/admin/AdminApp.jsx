@@ -350,7 +350,7 @@ export default function AdminApp() {
     const s = {
       slug, title, eyebrow: '', type: '', location: '', year: String(new Date().getFullYear()),
       cover: keys[0] || '', hero: keys[0] || '', lede: '',
-      film: { video: '', poster: '', label: 'Filme em breve' }, videos: [],
+      film: { video: '', poster: '', label: '' }, videos: [],
       photos: keys.map((k) => ({ src: k, alt: '' })),
     };
     setDocs((d) => ({ ...d, [S(slug)]: { base: null, data: s } }));

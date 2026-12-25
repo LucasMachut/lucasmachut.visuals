@@ -139,6 +139,8 @@
 .vf { position: relative; min-width: 0; border-radius: 4px; overflow: hidden; background: var(--terra); }
 .vf--wide { flex: 1778 1 0; aspect-ratio: 16 / 9; }
 .vf--short { flex: 562 1 0; aspect-ratio: 9 / 16; }
+/* Sans film à côté, les shorts rempliraient la largeur : pas plus hauts que l'écran */
+.sv-row:not(:has(.vf--wide)) .vf--short { max-width: 45vh; }
 @media (max-width: 767px) {
   .sv-row { gap: .75rem; }
   .vf--wide { flex-basis: 100%; }
