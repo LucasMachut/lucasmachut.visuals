@@ -10,42 +10,105 @@
   "lede": "Você nunca se vê olhando pra quem ama. Nem repara na mão que procura a do outro, sem pensar. São gestos que passam antes da gente notar. Um dia, quando a memória tiver apagado os detalhes, você vai se reencontrar numa imagem. E vai sentir de novo como era.",
   "film": {
     "video": "",
-    "poster": "",
+    "poster": "/Projets-web/Fotos/ellis-e-gui/ellis-e-gui-08.jpg",
     "label": ""
   },
   "videos": [],
-  "layout": "planches",
   "photos": [
     {
       "src": "/Projets-web/Fotos/ellis-e-gui/ellis-e-gui-planche-01.jpg",
-      "alt": ""
+      "alt": "",
+      "planche": true
     },
     {
       "src": "/Projets-web/Fotos/ellis-e-gui/ellis-e-gui-planche-02.jpg",
-      "alt": ""
+      "alt": "",
+      "planche": true
     },
     {
       "src": "/Projets-web/Fotos/ellis-e-gui/ellis-e-gui-planche-03.jpg",
-      "alt": ""
+      "alt": "",
+      "planche": true
     },
     {
       "src": "/Projets-web/Fotos/ellis-e-gui/ellis-e-gui-planche-04.jpg",
-      "alt": ""
+      "alt": "",
+      "planche": true
     },
     {
       "src": "/Projets-web/Fotos/ellis-e-gui/ellis-e-gui-planche-05.jpg",
-      "alt": ""
+      "alt": "",
+      "planche": true
     },
     {
       "src": "/Projets-web/Fotos/ellis-e-gui/ellis-e-gui-planche-06.jpg",
-      "alt": ""
+      "alt": "",
+      "planche": true
     },
     {
       "src": "/Projets-web/Fotos/ellis-e-gui/ellis-e-gui-planche-07.jpg",
-      "alt": ""
+      "alt": "",
+      "planche": true
     },
     {
       "src": "/Projets-web/Fotos/ellis-e-gui/ellis-e-gui-planche-08.jpg",
+      "alt": "",
+      "planche": true
+    },
+    {
+      "src": "/Projets-web/Fotos/ellis-e-gui/ellis-e-gui-01.jpg",
+      "alt": ""
+    },
+    {
+      "src": "/Projets-web/Fotos/ellis-e-gui/ellis-e-gui-02.jpg",
+      "alt": ""
+    },
+    {
+      "src": "/Projets-web/Fotos/ellis-e-gui/ellis-e-gui-03.jpg",
+      "alt": ""
+    },
+    {
+      "src": "/Projets-web/Fotos/ellis-e-gui/ellis-e-gui-04.jpg",
+      "alt": ""
+    },
+    {
+      "src": "/Projets-web/Fotos/ellis-e-gui/ellis-e-gui-05.jpg",
+      "alt": ""
+    },
+    {
+      "src": "/Projets-web/Fotos/ellis-e-gui/ellis-e-gui-06.jpg",
+      "alt": ""
+    },
+    {
+      "src": "/Projets-web/Fotos/ellis-e-gui/ellis-e-gui-07.jpg",
+      "alt": ""
+    },
+    {
+      "src": "/Projets-web/Fotos/ellis-e-gui/ellis-e-gui-08.jpg",
+      "alt": ""
+    },
+    {
+      "src": "/Projets-web/Fotos/ellis-e-gui/ellis-e-gui-09.jpg",
+      "alt": ""
+    },
+    {
+      "src": "/Projets-web/Fotos/ellis-e-gui/ellis-e-gui-10.jpg",
+      "alt": ""
+    },
+    {
+      "src": "/Projets-web/Fotos/ellis-e-gui/ellis-e-gui-11.jpg",
+      "alt": ""
+    },
+    {
+      "src": "/Projets-web/Fotos/ellis-e-gui/ellis-e-gui-12.jpg",
+      "alt": ""
+    },
+    {
+      "src": "/Projets-web/Fotos/ellis-e-gui/ellis-e-gui-13.jpg",
+      "alt": ""
+    },
+    {
+      "src": "/Projets-web/Fotos/ellis-e-gui/ellis-e-gui-14.jpg",
       "alt": ""
     }
   ]
