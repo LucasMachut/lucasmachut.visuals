@@ -203,6 +203,21 @@ function SectionsPanel({ data, onSections, onClose }) {
   );
 }
 
+// Les photos que le navigateur n'a pas pu lire, par leur nom (6 au plus, puis le compte)
+function RefusedToast({ names, added, onClose }) {
+  const n = names.length;
+  const list = names.slice(0, 6).join(', ') + (n > 6 ? ` et ${n - 6} autre${n > 7 ? 's' : ''}` : '');
+  return (
+    <div className="adm-toast adm-toast--err adm-toast--photos" role="alert">
+      {!added && 'Aucune photo ajoutée. '}
+      {n > 1 ? `${n} photos n'ont pas pu être lues` : "1 photo n'a pas pu être lue"}{'\u00a0'}: {list}.
+      {added > 0 && (added > 1 ? ` Les ${added} autres sont ajoutées.` : " L'autre est ajoutée.")}
+      {' '}Si Lightroom exporte encore, attends la fin et renvoie-{n > 1 ? 'les' : 'la'}.
+      <button type="button" className="adm-btn adm-btn--ghost adm-btn--bar" onClick={onClose}>Compris</button>
+    </div>
+  );
+}
+
 export default function AdminApp() {
   const [logged, setLogged] = useState(essai || !!gh.token());
   const [docs, setDocs] = useState(null);          // chemin → { base, data } (base null = nouveau fichier)
@@ -212,6 +227,7 @@ export default function AdminApp() {
   const [menu, setMenu] = useState(false);
   const [confirm, setConfirm] = useState(null);    // 'publish' | 'reset'
   const [status, setStatus] = useState('');
+  const [refused, setRefused] = useState(null);    // photos illisibles du dernier envoi : { names, added }
   const [urls, setUrls] = useState({});            // '/photos/…' → image locale (photos pas encore publiées)
   const blobs = useRef({});
   const timers = useRef({});
@@ -333,18 +349,28 @@ export default function AdminApp() {
   );
   const go = (hash) => { setMenu(false); location.hash = hash; };
 
+  // Renvoie les photos prêtes, dans l'ordre. Une photo illisible (export Lightroom
+  // pas fini, format inconnu) est laissée de côté et nommée à l'écran : elle
+  // n'empêche pas les autres d'entrer. La liste peut donc être vide.
   const addPhotos = async (files, folder, nameFor, progress) => {
-    const keys = [];
+    const keys = [], names = [];
+    setRefused(null);
     for (let i = 0; i < files.length; i++) {
       if (progress) progress(i + 1, files.length);
-      const p = await photos.prepare(files[i], folder, nameFor ? nameFor(i) : null);
-      await photos.put(p.path, p.blob).catch(() => {});
-      const key = '/' + p.path;
-      blobs.current[key] = p.blob;
-      keys.push(key);
-      const url = URL.createObjectURL(p.blob);
-      setUrls((u) => ({ ...u, [key]: url }));
+      try {
+        const p = await photos.prepare(files[i], folder, nameFor ? nameFor(keys.length) : null);
+        const url = URL.createObjectURL(p.blob);
+        await photos.put(p.path, p.blob).catch(() => {});
+        const key = '/' + p.path;
+        blobs.current[key] = p.blob;
+        keys.push(key);
+        setUrls((u) => ({ ...u, [key]: url }));
+      } catch (err) {
+        console.warn('[admin] photo illisible', files[i].name, err);
+        names.push(files[i].name);
+      }
     }
+    if (names.length) setRefused({ names, added: keys.length });
     return keys;
   };
 
@@ -354,6 +380,7 @@ export default function AdminApp() {
     for (let n = 2; taken.has(slug); n++) slug = `${photos.slug(title)}-${n}`;
     const stamp = Date.now().toString(36);
     const keys = chosen || await addPhotos(files, `photos/series/${slug}`, (i) => `${slug}-${pad(i + 1)}-${stamp}`, progress);
+    if (!keys.length) return;   // rien de lisible : pas de série vide, le panneau garde le titre
     const s = {
       slug, title, eyebrow: '', type: '', tipos: [], location: '', year: String(new Date().getFullYear()),
       cover: keys[0] || '', hero: keys[0] || '', lede: '',
@@ -410,7 +437,8 @@ export default function AdminApp() {
   };
   const onFieldPhoto = (path) => async (field, file) => {
     const [key] = await addPhotos([file], photos.FOLDER);
-    setField(path, field, key);
+    if (key) setField(path, field, key);
+    return !!key;
   };
 
   // Toucher un texte ou une photo de la page : ouvrir son panneau ; aucun lien ne quitte l'admin
@@ -534,7 +562,7 @@ export default function AdminApp() {
   } else if (e && e.kind === 'hero' && serie) {
     panel = <SerieHeroPanel s={serie} tipos={t.tipos} src={src} onS={onView(sPath)} onClose={() => setEditing(null)}
       shared={!pt && <Shared onPt={toPt} />}
-      onPhoto={async (f, field = 'hero') => { const [key] = await addPhotos([f], `photos/series/${where.slug}`); setField(sPath, field, key); }} />;
+      onPhoto={async (f, field = 'hero') => { const [key] = await addPhotos([f], `photos/series/${where.slug}`); if (key) setField(sPath, field, key); }} />;
   } else if (e && e.kind === 'photos' && serie && !pt) {
     panel = <SharedPanel title="Photos de la série" onPt={toPt} onClose={() => setEditing(null)} />;
   } else if (e && e.kind === 'photos' && serie) {
@@ -543,6 +571,7 @@ export default function AdminApp() {
       onAdd={async (files, progress) => {
         const stamp = Date.now().toString(36);
         const keys = await addPhotos(files, `photos/series/${where.slug}`, (i) => `${where.slug}-${stamp}-${pad(i + 1)}`, progress);
+        if (!keys.length) return;
         setDocs((d) => {
           const cur = d[sPath].data;
           const data = { ...cur, photos: [...cur.photos, ...keys.map((k) => ({ src: k, alt: '' }))] };
@@ -571,7 +600,7 @@ export default function AdminApp() {
         <div className="adm-actions">
           {diff.length > 0 && <span className="adm-count">{diff.length} changement{diff.length > 1 ? 's' : ''}</span>}
           {diff.length > 0 && <button type="button" className="adm-btn adm-btn--ghost adm-btn--bar" onClick={() => setConfirm('reset')}>Annuler</button>}
-          <button type="button" className="adm-btn" disabled={!diff.length} onClick={() => { setStatus(''); setConfirm('publish'); }}>Publier</button>
+          <button type="button" className="adm-btn" disabled={!diff.length} onClick={() => { setStatus(''); setRefused(null); setConfirm('publish'); }}>Publier</button>
         </div>
         {menu && (
           <nav className="adm-menu">
@@ -592,16 +621,17 @@ export default function AdminApp() {
         )}
       </header>
 
-      {staleRef.current.length > 0 && !status && (
+      {refused && <RefusedToast {...refused} onClose={() => setRefused(null)} />}
+      {staleRef.current.length > 0 && !status && !refused && (
         <div className="adm-toast adm-toast--err">
           Ton brouillon a été commencé avant une mise à jour du site : le publier remettrait l'ancienne version de ce qui a changé entre-temps. Regarde la liste dans « Publier », ou « Annuler » pour repartir de la version en ligne.
           <button type="button" className="adm-btn adm-btn--ghost adm-btn--bar" onClick={() => { staleRef.current = []; setStatus(' '); }}>Compris</button>
         </div>
       )}
-      {!pt && !status && !staleRef.current.length && (
+      {!pt && !status && !refused && !staleRef.current.length && (
         <div className="adm-lang-note">{lang === 'fr' ? 'Version française' : 'Version anglaise'} : touche un texte pour le traduire. Un texte pas encore traduit s'affiche en portugais.</div>
       )}
-      {status === 'done' && <div className="adm-toast">Publié. En ligne dans 3 à 5 minutes.{essai && ' (essai : rien n\'est parti)'}</div>}
+      {status === 'done' && !refused && <div className="adm-toast">Publié. En ligne dans 3 à 5 minutes.{essai && ' (essai : rien n\'est parti)'}</div>}
       {status.startsWith('error:') && <div className="adm-toast adm-toast--err">La publication a échoué : {status.slice(6)}. Tes changements sont gardés.</div>}
 
       <div className={`adm-preview adm-preview--${where.page}`} onClickCapture={onPreviewClick} onClick={() => setMenu(false)}>

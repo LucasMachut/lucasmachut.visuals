@@ -171,15 +171,15 @@ function PhotoField({ path, value, src, onPhoto, data, onChange }) {
     if (!file) return;
     setBusy(true);
     try {
-      await onPhoto(path, file);
-      if (spec) onChange(spec.path, undefined);   // nouvelle photo : cadrage remis au centre
+      const ok = await onPhoto(path, file);   // false : photo illisible, l'ancienne reste avec son cadrage
+      if (ok && spec) onChange(spec.path, undefined);   // nouvelle photo : cadrage remis au centre
     } finally { setBusy(false); }
   };
   const pickMobile = async (file) => {
     setBusyM(true);
     try {
-      await onPhoto(mPath, file);
-      if (spec && crop && crop.mobile) onChange(spec.path, { ...crop, mobile: undefined });
+      const ok = await onPhoto(mPath, file);
+      if (ok && spec && crop && crop.mobile) onChange(spec.path, { ...crop, mobile: undefined });
     } finally { setBusyM(false); }
   };
   // même geste avec une photo déjà en ligne

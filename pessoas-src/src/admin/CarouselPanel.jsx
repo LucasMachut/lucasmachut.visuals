@@ -26,7 +26,7 @@ function PhotoCard({ slide, n, src, open, onOpen, onChange, onRemove, onFiles })
   const takeMobile = (key) => onChange((x) => ({ ...x, src_mobile: key, crop: x.crop ? { ...x.crop, mobile: undefined } : undefined }));
   const file = async (f, then) => {
     setBusy(true);
-    try { const [key] = await onFiles([f]); then(key); } finally { setBusy(false); }
+    try { const [key] = await onFiles([f]); if (key) then(key); } finally { setBusy(false); }
   };
   return (
     <div className="adm-car-photo">

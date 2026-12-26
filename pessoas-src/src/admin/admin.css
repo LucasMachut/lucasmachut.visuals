@@ -70,6 +70,9 @@
   padding: .75rem 1.25rem; border-radius: 6px; box-shadow: 0 6px 24px rgba(31, 25, 20, .3); max-width: calc(100vw - 2rem);
 }
 .adm-toast--err { background: #8f2d1c; }
+/* photos illisibles : toute la largeur utile au téléphone, un nom très long passe à la ligne */
+.adm-toast--photos { width: max-content; max-width: min(520px, calc(100vw - 2rem)); overflow-wrap: anywhere; line-height: 1.45; }
+.adm-toast--photos .adm-btn { display: block; margin-top: .6rem; }
 
 .adm-modal { position: fixed; inset: 0; z-index: 230; background: rgba(31, 25, 20, .55); display: flex; align-items: center; justify-content: center; padding: 1rem; }
 .adm-modal-box { background: var(--lin); color: var(--terra); border-radius: 8px; padding: 1.5rem; width: min(480px, 100%); font-family: var(--f-read); }
