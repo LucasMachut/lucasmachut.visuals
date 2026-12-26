@@ -6,7 +6,7 @@
 import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { Segments, Arrow } from './Segments.jsx';
+import { Segments } from './Segments.jsx';
 import { pinPriority, scheduleRefresh } from './scroll.js';
 import Pic from './Pic.jsx';
 
@@ -75,16 +75,15 @@ export default function Oferta({ data }) {
             {data.cards.map((c, i) => (
               <article className="galCard" key={i}>
                 <span className="galNum">{pad(i + 1)}</span>
-                <div className="galFrame" data-edit={`oferta.cards.${i}.photo`}>
+                <a href={c.link.href} className="galFrame" data-edit={`oferta.cards.${i}.photo`}>
                   <div className="galLine" />
                   <div className="galClip">
                     <Pic className="galImg" src={c.photo} mobile={c.photo_mobile} alt={c.title}
                       style={c.crop ? { objectPosition: `${c.crop.x * 100}% ${c.crop.y * 100}%` } : undefined} />
                   </div>
-                </div>
+                </a>
                 <h3 className="galCard-title t-title" data-edit={`oferta.cards.${i}.title`}>{c.title}</h3>
                 <p className="galCard-text" data-edit={`oferta.cards.${i}.text`}>{c.text}</p>
-                <a href={c.link.href} className="u-link galCard-link" data-edit={`oferta.cards.${i}.link.label`}>{c.link.label} <Arrow size={14} /></a>
               </article>
             ))}
           </div>
