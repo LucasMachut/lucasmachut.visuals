@@ -4,6 +4,7 @@
 // shared : en FR et EN, le bloc « communs aux trois langues » ; le panneau ne
 // montre alors que ses textes, le reste se change en PT.
 import { useRef, useState } from 'react';
+import { LibraryPick } from './Library.jsx';
 import Sortable from './Sortable.jsx';
 
 function Panel({ title, onClose, children }) {
@@ -123,6 +124,7 @@ export function NewSeriePanel({ onCreate, onClose }) {
     <Panel title="Nouvelle série" onClose={onClose}>
       <Field label="Titre" value={title} onChange={setTitle} />
       <FilePick multiple label="Choisir les photos" busy={busy || (!title.trim() && 'Écris d\'abord le titre')} onFiles={go} />
+      <LibraryPick multiple disabled={!!busy || !title.trim()} onPick={(keys) => onCreate(title.trim(), [], null, keys)} />
       <p className="adm-help">Choisis toutes les photos d'un coup. La première sert de couverture et de hero ; tu pourras changer ça ensuite.</p>
     </Panel>
   );
@@ -135,7 +137,12 @@ export function SerieHeroPanel({ s, tipos = [], src, onS, onPhoto, onClose, shar
     <Panel title="Hero de la série" onClose={onClose}>
       <div className="adm-photo">
         <img src={src(s.hero)} alt="" />
-        {!shared && <FilePick label="Changer la photo" busy={busy} onFiles={async ([f]) => { setBusy('Préparation…'); try { await onPhoto(f, 'hero'); } finally { setBusy(''); } }} />}
+        {!shared && (
+          <div className="adm-row">
+            <FilePick label="Changer la photo" busy={busy} onFiles={async ([f]) => { setBusy('Préparation…'); try { await onPhoto(f, 'hero'); } finally { setBusy(''); } }} />
+            <LibraryPick disabled={!!busy} onPick={([k]) => onS({ ...s, hero: k })} />
+          </div>
+        )}
       </div>
       {!shared && (
         <div className="adm-mobile-pick">
@@ -144,6 +151,7 @@ export function SerieHeroPanel({ s, tipos = [], src, onS, onPhoto, onClose, shar
           <div className="adm-row">
             <FilePick label={s.hero_mobile ? 'Changer la photo téléphone' : 'Une autre photo pour le téléphone'} busy={busy}
               onFiles={async ([f]) => { setBusy('Préparation…'); try { await onPhoto(f, 'hero_mobile'); } finally { setBusy(''); } }} />
+            <LibraryPick disabled={!!busy} onPick={([k]) => onS({ ...s, hero_mobile: k })} />
             {s.hero_mobile && <button type="button" className="adm-btn adm-btn--ghost" onClick={() => onS({ ...s, hero_mobile: undefined })}>Reprendre celle de l'ordinateur</button>}
           </div>
         </div>
@@ -209,8 +217,12 @@ export function PhotosPanel({ s, index, src, onS, onAdd, onIndex, onClose }) {
             <Remove name={`photo ${i + 1}`} onYes={() => { onS({ ...s, photos: s.photos.filter((_, j) => j !== i) }); onIndex(null); }} />
           </>
         )} />
-        <FilePick multiple label="+ Ajouter des photos" busy={busy}
-          onFiles={async (files) => { try { await onAdd(files, (i, n) => setBusy(`Préparation ${i}/${n}…`)); } finally { setBusy(''); } }} />
+        <div className="adm-row">
+          <FilePick multiple label="+ Ajouter des photos" busy={busy}
+            onFiles={async (files) => { try { await onAdd(files, (i, n) => setBusy(`Préparation ${i}/${n}…`)); } finally { setBusy(''); } }} />
+          <LibraryPick multiple disabled={!!busy} taken={s.photos.map((p) => p.src)}
+            onPick={(keys) => onS({ ...s, photos: [...s.photos, ...keys.map((k) => ({ src: k, alt: '' }))] })} />
+        </div>
       </div>
     </Panel>
   );

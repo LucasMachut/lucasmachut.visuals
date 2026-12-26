@@ -8,6 +8,7 @@
 // montrent à la place le bloc « communs aux trois langues ».
 import { useEffect, useRef, useState } from 'react';
 import { get, kind, label, groupOf, itemText, GROUPS } from './fields.js';
+import { LibraryPick } from './Library.jsx';
 import Sortable from './Sortable.jsx';
 
 function segmentsToHtml(parts) {
@@ -131,7 +132,7 @@ function CropFrame({ src, ratio, label: name, value, onChange, wide }) {
 
 // Bloc « Photo téléphone » : par défaut le téléphone montre la même photo que
 // l'ordinateur ; on peut en choisir une autre (champ « …_mobile ») et revenir.
-function MobilePick({ value, src, onFile, onClear, busy }) {
+function MobilePick({ value, src, onFile, onKey, onClear, busy }) {
   const input = useRef(null);
   return (
     <div className="adm-mobile-pick">
@@ -143,6 +144,7 @@ function MobilePick({ value, src, onFile, onClear, busy }) {
         <button type="button" className="adm-btn adm-btn--ghost" disabled={busy} onClick={() => input.current.click()}>
           {busy ? 'Préparation…' : value ? 'Changer la photo téléphone' : 'Une autre photo pour le téléphone'}
         </button>
+        <LibraryPick disabled={busy} onPick={([k]) => onKey(k)} />
         {value && <button type="button" className="adm-btn adm-btn--ghost" onClick={onClear}>Reprendre celle de l'ordinateur</button>}
       </div>
     </div>
@@ -174,6 +176,15 @@ function PhotoField({ path, value, src, onPhoto, data, onChange }) {
       if (spec && crop && crop.mobile) onChange(spec.path, { ...crop, mobile: undefined });
     } finally { setBusyM(false); }
   };
+  // même geste avec une photo déjà en ligne
+  const takeKey = (key) => {
+    onChange(path, key);
+    if (spec) onChange(spec.path, undefined);
+  };
+  const takeMobileKey = (key) => {
+    onChange(mPath, key);
+    if (spec && crop && crop.mobile) onChange(spec.path, { ...crop, mobile: undefined });
+  };
   // le cadre « Téléphone » montre la photo téléphone quand il y en a une
   const frameSrc = (key) => src(key === 'mobile' && mobile ? mobile : value);
   return (
@@ -194,10 +205,13 @@ function PhotoField({ path, value, src, onPhoto, data, onChange }) {
         </>
       )}
       <input ref={input} type="file" accept="image/*" hidden onChange={pick} />
-      <button type="button" className="adm-btn" disabled={busy} onClick={() => input.current.click()}>
-        {busy ? 'Préparation…' : 'Changer la photo'}
-      </button>
-      {value && <MobilePick value={mobile} src={src} busy={busyM} onFile={pickMobile} onClear={() => onChange(mPath, undefined)} />}
+      <div className="adm-row">
+        <button type="button" className="adm-btn" disabled={busy} onClick={() => input.current.click()}>
+          {busy ? 'Préparation…' : 'Changer la photo'}
+        </button>
+        <LibraryPick disabled={busy} onPick={([k]) => takeKey(k)} />
+      </div>
+      {value && <MobilePick value={mobile} src={src} busy={busyM} onFile={pickMobile} onKey={takeMobileKey} onClear={() => onChange(mPath, undefined)} />}
     </div>
   );
 }
@@ -250,6 +264,7 @@ function SlidesField({ value, src, onChange, onPhotos }) {
     next.splice(to, 0, it);
     onChange(next);
   };
+  const setMobile = (k) => onChange(value.map((x, j) => (j === sel ? { ...x, src_mobile: k, crop: x.crop ? { ...x.crop, mobile: undefined } : x.crop } : x)));
   const add = async (e) => {
     const files = [...(e.target.files || [])];
     e.target.value = '';
@@ -288,14 +303,14 @@ function SlidesField({ value, src, onChange, onPhotos }) {
       )}
       {sel != null && value[sel] && (
         <MobilePick value={value[sel].src_mobile} src={src} busy={!!busy}
-          onFile={async (f) => {
-            const [k] = await onPhotos([f]);
-            onChange(value.map((x, j) => (j === sel ? { ...x, src_mobile: k, crop: x.crop ? { ...x.crop, mobile: undefined } : x.crop } : x)));
-          }}
+          onFile={async (f) => { const [k] = await onPhotos([f]); setMobile(k); }} onKey={setMobile}
           onClear={() => onChange(value.map((x, j) => (j === sel ? { ...x, src_mobile: undefined } : x)))} />
       )}
       <input ref={input} type="file" accept="image/*" multiple hidden onChange={add} />
-      <button type="button" className="adm-btn" disabled={!!busy} onClick={() => input.current.click()}>{busy || '+ Ajouter des photos'}</button>
+      <div className="adm-row">
+        <button type="button" className="adm-btn" disabled={!!busy} onClick={() => input.current.click()}>{busy || '+ Ajouter des photos'}</button>
+        <LibraryPick multiple disabled={!!busy} taken={value.map((x) => x.src)} onPick={(keys) => onChange([...value, ...keys.map((k) => ({ src: k }))])} />
+      </div>
     </div>
   );
 }

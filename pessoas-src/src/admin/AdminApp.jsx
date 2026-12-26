@@ -9,6 +9,7 @@ import * as photos from './photos.js';
 import { get, set, changed, label, GROUPS } from './fields.js';
 import { merge, setIn } from '../lib/translate.js';
 import Editor from './Editor.jsx';
+import { LibraryContext } from './Library.jsx';
 import Sortable from './Sortable.jsx';
 import { SeriesPanel, NewSeriePanel, SerieHeroPanel, PhotosPanel, VideosPanel, WhatsappPanel, Shared, SharedPanel } from './Panels.jsx';
 import HomeStage from '../components/HomeStage.jsx';
@@ -72,6 +73,8 @@ async function readJson(path) {
   if (!r.ok) { const e = new Error(String(r.status)); e.status = r.status; throw e; }
   return r.json();
 }
+
+const listPhotos = () => (essai ? fetch('/_astro/mini.json').then((r) => r.json()) : gh.listPhotos());
 
 // Les chaînes du JSON qui désignent une photo pas encore publiée → leur image locale
 function withLocalPhotos(o, urls) {
@@ -343,12 +346,12 @@ export default function AdminApp() {
     return keys;
   };
 
-  const createSerie = async (title, files, progress) => {
+  const createSerie = async (title, files, progress, chosen) => {
     let slug = photos.slug(title).replace(/^photo$/, 'serie');
     const taken = new Set([...t.series, ...RESERVED]);
     for (let n = 2; taken.has(slug); n++) slug = `${photos.slug(title)}-${n}`;
     const stamp = Date.now().toString(36);
-    const keys = await addPhotos(files, `photos/series/${slug}`, (i) => `${slug}-${pad(i + 1)}-${stamp}`, progress);
+    const keys = chosen || await addPhotos(files, `photos/series/${slug}`, (i) => `${slug}-${pad(i + 1)}-${stamp}`, progress);
     const s = {
       slug, title, eyebrow: '', type: '', tipos: [], location: '', year: String(new Date().getFullYear()),
       cover: keys[0] || '', hero: keys[0] || '', lede: '',
@@ -573,7 +576,9 @@ export default function AdminApp() {
         <Boundary key={where.page + (where.slug || '')}>{page}</Boundary>
       </div>
 
-      {panel}
+      <LibraryContext.Provider value={{ load: listPhotos, titles: Object.fromEntries(t.series.map((slug) => [slug, seriesTitle(slug)])) }}>
+        {panel}
+      </LibraryContext.Provider>
 
       {confirm && (
         <div className="adm-modal" onClick={(ev) => { if (ev.target === ev.currentTarget) setConfirm(null); }}>

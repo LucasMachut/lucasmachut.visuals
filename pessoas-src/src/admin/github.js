@@ -44,6 +44,12 @@ export async function readText(path) {
   return r.text();
 }
 
+// Toutes les photos du dépôt, telles qu'elles sont sur master
+export async function listPhotos() {
+  const t = await (await gh(`/git/trees/${BRANCH}:photos?recursive=1`)).json();
+  return t.tree.filter((f) => f.type === 'blob').map((f) => 'photos/' + f.path);
+}
+
 // files = [{ path, content }] pour du texte, [{ path, base64 }] pour une photo ;
 // un seul commit, au-dessus du dernier état de master
 export async function publish(files, message) {
