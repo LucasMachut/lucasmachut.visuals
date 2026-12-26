@@ -8,6 +8,8 @@ import * as gh from './github.js';
 import * as photos from './photos.js';
 import { get, set, changed, label, GROUPS } from './fields.js';
 import { merge, setIn } from '../lib/translate.js';
+import CarouselPanel from './CarouselPanel.jsx';
+import { join, split } from '../lib/carrousel.js';
 import Editor from './Editor.jsx';
 import { LibraryContext } from './Library.jsx';
 import Sortable from './Sortable.jsx';
@@ -27,7 +29,7 @@ const A = 'data/pessoas/accueil.json';
 const T = 'data/pessoas/trabalhos.json';
 const C = 'data/pessoas/contato.json';
 const S = (slug) => `data/pessoas/series/${slug}.json`;
-const SECTION_NAMES = { manifesto: 'Manifeste', film_dia: 'Film du jour', quem: 'Qui photographie', oferta: 'Offres', noite: 'Tombée de la nuit', film_noite: 'Film de nuit' };
+const SECTION_NAMES = { manifesto: 'Manifeste', film_dia: 'Film du jour', quem: 'Qui photographie', oferta: 'Offres', noite: 'Tombée de la nuit', film_noite: 'Carrousel' };
 // Adresses déjà prises sur le site : une nouvelle série ne peut pas s'appeler ainsi
 const RESERVED = ['index', 'portfolio', 'contato', 'contact', 'admin', 'lugares', 'en', 'fr', 'photos', 'videos', 'data', 'regard', 'fotos', 'hoteis'];
 const DRAFT_KEY = (path) => 'lm-admin-pessoas.draft:' + path;
@@ -375,6 +377,25 @@ export default function AdminApp() {
       return { kind: 'field', path, field: `${group}.${now}${f || (group === 'manifesto.lines' ? '' : '.title')}` };
     });
   };
+  // Carrousel : phrases et photos changent ensemble. Quand l'ordre ou le nombre des
+  // phrases change, les traductions sont rangées de la même façon.
+  const onGroups = (fn) => setDoc(A, (cur) => ({ ...cur, film_noite: join(cur.film_noite, fn(split(cur.film_noite))) }));
+  const onOrder = (fn, order) => {
+    onGroups(fn);
+    for (const l of ['fr', 'en']) {
+      const list = get(doc(TR(l, A)) || {}, 'film_noite.chapters');
+      if (list) setField(TR(l, A), 'film_noite.chapters', order.map((i) => (i == null ? null : list[i] ?? null)));
+    }
+  };
+  // La page derrière le panneau va à la phrase ouverte (une fois sa longueur recalculée)
+  const showPhrase = (i) => setTimeout(() => {
+    const sec = document.querySelector('#film2');
+    if (!sec) return;
+    const n = sec.querySelectorAll('.film-slide').length;
+    const at = Number(sec.dataset.starts.split(',')[i]) || 0;
+    const spacer = sec.parentElement;
+    scrollTo(0, spacer.getBoundingClientRect().top + scrollY + (spacer.offsetHeight - sec.offsetHeight) * (at + .5) / n);
+  }, 250);
   // Vidéo choisie : gardée telle quelle (pas de réduction) dans videos/source/,
   // envoyée à la publication ; l'Action la prépare ensuite.
   const onFieldVideo = (path) => async (field, file) => {
@@ -399,7 +420,12 @@ export default function AdminApp() {
     if (!el) return;
     e.stopPropagation();
     const v = el.getAttribute('data-edit');
-    if (where.page === 'accueil') setEditing({ kind: 'field', path: A, field: v });
+    if (where.page === 'accueil' && /^film_noite\.(slides|chapters)/.test(v)) {
+      // la phrase touchée ; en touchant la photo, celle qu'on voit à ce moment-là
+      const on = [...document.querySelectorAll('#film2 .chapter')].map((c) => Number(getComputedStyle(c).opacity));
+      const m = v.match(/^film_noite\.chapters\.(\d+)/);
+      setEditing({ kind: 'carousel', index: m ? Number(m[1]) : on.indexOf(Math.max(...on)) });
+    } else if (where.page === 'accueil') setEditing({ kind: 'field', path: A, field: v });
     else if (where.page === 'contato') setEditing({ kind: 'field', path: C, field: v });
     else if (where.page === 'trabalhos') {
       if (v.startsWith('card:')) setEditing({ kind: 'series', slug: v.slice(5) });
@@ -452,7 +478,7 @@ export default function AdminApp() {
   const serie = where.page === 'serie' ? view(S(where.slug)) : null;
   if (where.page === 'accueil') {
     const a = view(A);
-    const shape = JSON.stringify([a.sections, ...Object.keys(GROUPS).map((g) => (get(a, g) || []).length)]);
+    const shape = JSON.stringify([a.sections, ...Object.keys(GROUPS).filter((g) => g !== 'film_noite.chapters').map((g) => (get(a, g) || []).length)]);
     page = <Accueil key={shape} data={show(a)} />;
     title = 'Accueil';
     tools = <button type="button" className="adm-btn adm-btn--ghost adm-btn--bar" onClick={() => setEditing({ kind: 'sections' })}>Sections</button>;
@@ -485,11 +511,16 @@ export default function AdminApp() {
   const e = editing;
   const sPath = where.page === 'serie' ? S(where.slug) : null;
   let panel = null;
-  if (e && e.kind === 'field' && get(view(e.path), e.field) !== undefined) {
+  if (e && e.kind === 'carousel') {
+    panel = <CarouselPanel film={view(A).film_noite} index={e.index} src={src} shared={!pt && <Shared onPt={toPt} />}
+      onText={(i, v) => setText(A, `film_noite.chapters.${i}.title`, v)} onGroups={onGroups} onOrder={onOrder}
+      onFiles={(files, progress) => addPhotos(files, photos.FOLDER, null, progress)}
+      onIndex={(i) => { setEditing({ kind: 'carousel', index: i }); showPhrase(i); }} onClose={() => setEditing(null)} />;
+  } else if (e && e.kind === 'field' && get(view(e.path), e.field) !== undefined) {
     panel = <Editor path={e.field} data={view(e.path)} src={src} onChange={(f, v) => setText(e.path, f, v)}
       shared={!pt && <Shared onPt={toPt} />}
       onList={onList(e.path)} onOpen={openItem} onPhoto={onFieldPhoto(e.path)} onClose={() => setEditing(null)}
-      onPhotos={(files, progress) => addPhotos(files, photos.FOLDER, null, progress)} onVideo={onFieldVideo(e.path)} />;
+      onVideo={onFieldVideo(e.path)} />;
   } else if (e && e.kind === 'sections') {
     panel = pt ? <SectionsPanel data={doc(A)} onSections={(s) => setField(A, 'sections', s)} onClose={() => setEditing(null)} />
       : <SharedPanel title="Sections de la page" onPt={toPt} onClose={() => setEditing(null)} />;
@@ -525,6 +556,7 @@ export default function AdminApp() {
     panel = <WhatsappPanel c={view(C)} onC={onView(C)} onClose={() => setEditing(null)} shared={!pt && <Shared onPt={toPt} />} />;
   }
   const outline = e && e.kind === 'field' ? `[data-edit="${e.field}"]`
+    : e && e.kind === 'carousel' ? `[data-edit="film_noite.chapters.${e.index}.title"]`
     : e && e.kind === 'photos' && e.index != null ? `[data-edit="photos.${e.index}"]`
     : e && e.kind === 'series' && e.slug ? `[data-edit="card:${e.slug}"]` : '';
 

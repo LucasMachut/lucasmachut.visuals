@@ -216,3 +216,9 @@
   .adm-lib-grid { grid-template-columns: repeat(3, 1fr); }
   .adm-lib-foot .adm-btn { flex: 1; padding: .8rem; font-size: 14px; }
 }
+
+/* Carrousel : chaque photo de la phrase ouverte, avec ses gestes dessous */
+.adm-car-photo { display: flex; flex-direction: column; gap: .5rem; padding-bottom: .9rem; }
+.adm-car-photo > img { width: 100%; max-height: 220px; object-fit: contain; background: var(--lin-deep); border-radius: 4px; }
+/* Dans un panneau plus haut que l'écran, rien ne se tasse : on fait défiler */
+.adm-panel-body > * { flex-shrink: 0; }

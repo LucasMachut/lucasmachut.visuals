@@ -10,6 +10,7 @@ import { albumOf, inLibrary, miniOf } from '../lib/bibliotheque.js';
 export const LibraryContext = createContext({ load: async () => [], titles: {} });
 
 const NAMES = { accueil: 'Accueil', reserve: 'Réserve', 'reserve/ancien-accueil': 'Réserve : ancien accueil', 'reserve/forro': 'Réserve : forró', 'reserve/hoteis': 'Réserve : hôtels', 'reserve/teresopolis': 'Réserve : Teresópolis' };
+const ALL = 'toutes';
 const ORDER = ['accueil', 'series', 'reserve'];
 let lastAlbum = 'accueil';   // rouvrir là où l'on s'était arrêté
 
@@ -40,8 +41,9 @@ function Library({ multiple, taken, onPick, onClose }) {
   const name = (a) => NAMES[a] || titles[a.split('/')[1]] || a.split('/')[1];
   const albums = [...new Set((paths || []).map(albumOf))]
     .sort((a, b) => ORDER.indexOf(a.split('/')[0]) - ORDER.indexOf(b.split('/')[0]) || name(a).localeCompare(name(b)));
-  const current = albums.includes(album) ? album : albums[0];
-  const list = (paths || []).filter((p) => albumOf(p) === current);
+  const current = album === ALL || albums.includes(album) ? album : albums[0];
+  // « Toutes » : projet après projet, dans l'ordre de la liste
+  const list = (current === ALL ? albums : [current]).flatMap((a) => (paths || []).filter((p) => albumOf(p) === a));
   const pick = (p) => {
     const key = '/' + p;
     if (!multiple) { onPick([key]); onClose(); return; }
@@ -61,6 +63,7 @@ function Library({ multiple, taken, onPick, onClose }) {
             <label className="adm-field adm-lib-note">
               <span>Rangées dans</span>
               <select className="adm-input" value={current} onChange={(e) => { lastAlbum = e.target.value; setAlbum(lastAlbum); }}>
+                <option value={ALL}>Toutes ({paths.length})</option>
                 {albums.map((a) => <option key={a} value={a}>{name(a)} ({paths.filter((p) => albumOf(p) === a).length})</option>)}
               </select>
             </label>

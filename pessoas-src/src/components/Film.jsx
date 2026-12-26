@@ -7,6 +7,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Segments } from './Segments.jsx';
 import Pic, { isTall } from './Pic.jsx';
+import { startsOf } from '../lib/carrousel.js';
 import { pinPriority, scheduleRefresh } from './scroll.js';
 
 const ROMAN = ['Ⅰ', 'Ⅱ', 'Ⅲ', 'Ⅳ', 'Ⅴ', 'Ⅵ', 'Ⅶ', 'Ⅷ'];
@@ -30,6 +31,16 @@ const smooth = (x) => { const t = Math.min(1, Math.max(0, x)); return t * t * (3
 
 export default function Film({ id, data, variant = 'dia' }) {
   const root = useRef(null);
+  // La version affichée, relue à chaque image : dans l'admin, phrases et photos
+  // du carrousel changent sans que la section reparte de zéro.
+  const now = useRef(data);
+  now.current = data;
+  const count = data.slides ? data.slides.length : 0;
+  const mounted = useRef(false);
+  useEffect(() => {
+    if (mounted.current) scheduleRefresh();   // une photo de plus ou de moins : nouvelle longueur
+    mounted.current = true;
+  }, [count]);
 
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
@@ -78,10 +89,8 @@ export default function Film({ id, data, variant = 'dia' }) {
     }
 
     // Phrases liées aux photos : chacune entre et sort avec les siennes, qui se
-    // suivent dans l'ordre de la suite. Des photos ajoutées dans l'admin rejoignent
-    // la dernière phrase.
-    const linked = Boolean(data.slides && data.slides.length) && data.chapters.length > 0 && data.chapters.every((c) => c.photos > 0);
-    const starts = linked ? data.chapters.map((_, i) => data.chapters.slice(0, i).reduce((n, c) => n + c.photos, 0)) : [];
+    // suivent dans l'ordre de la suite.
+    const linked = startsOf(data).length > 0;
 
     let target = 0, cur = 0;
     // Avec une suite de photos, la longueur suit leur nombre (relu à chaque recalcul)
@@ -193,14 +202,15 @@ export default function Film({ id, data, variant = 'dia' }) {
           el.style.opacity = seen[i];
           el.style.visibility = i < top || seen[i] === 0 ? 'hidden' : 'visible';
         });
+        const starts = linked ? startsOf(now.current) : [], lines = linked ? sec.querySelectorAll('.chapter') : [];
         starts.forEach((a, i) => {
-          if (!ch[i]) return;
+          if (!lines[i]) return;
           const enter = smooth((at - a) / .22);
           const leave = i === starts.length - 1 ? 0 : smooth((at - starts[i + 1]) / .22 + 1);
           const o = enter * (1 - leave);
-          ch[i].style.opacity = o;
-          ch[i].style.visibility = o ? 'visible' : 'hidden';
-          ch[i].style.transform = `translateY(${(1 - enter) * 40 - leave * 40}px)`;
+          lines[i].style.opacity = o;
+          lines[i].style.visibility = o ? 'visible' : 'hidden';
+          lines[i].style.transform = `translateY(${(1 - enter) * 40 - leave * 40}px)`;
         });
       }
       if (imgs) {
@@ -230,12 +240,12 @@ export default function Film({ id, data, variant = 'dia' }) {
     <div className="pin-wrap">
     {/* Enveloppe : l'épinglage glisse la section dans un conteneur ; sans elle, React
         ne la retrouve plus à sa place quand l'admin la remplace, et tout l'écran tombe. */}
-      <section id={id} ref={root} className={`film film--${variant}${data.chapters.every((c) => c.photos > 0) ? ' film--texte' : ''}`} data-pin data-edit={data.slides && data.slides.length ? `${field}.slides` : `${field}.poster`}>
+      <section id={id} ref={root} className={`film film--${variant}${startsOf(data).length ? ' film--texte' : ''}`} data-pin data-starts={night ? startsOf(data).join() : undefined} data-edit={data.slides && data.slides.length ? `${field}.slides` : `${field}.poster`}>
         {(data.video || data.video_source)
           ? <video className="filmVid film-media" poster={data.poster} muted playsInline preload="auto" />
           : data.slides && data.slides.length
             ? data.slides.map((sl, i) => (
-              <Pic key={sl.src} className={`film-media film-slide${i === 0 ? ' is-on' : ''}`} src={sl.src} mobile={sl.src_mobile}
+              <Pic key={sl.src + i} className={`film-media film-slide${i === 0 ? ' is-on' : ''}`} src={sl.src} mobile={sl.src_mobile}
                 style={slideCrop(sl.crop)}
                 loading={i < 2 ? 'eager' : 'lazy'} />
             ))

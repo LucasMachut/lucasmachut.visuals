@@ -23,7 +23,7 @@ export function set(obj, path, value) {
 export const GROUPS = {
   'manifesto.lines': { one: 'ligne', add: 'Ajouter une ligne', make: () => [{ t: 'Nova linha' }] },
   'film_dia.chapters': { one: 'phrase', add: 'Ajouter une phrase', make: () => ({ kicker: 'Novo', title: [{ t: 'Nova frase' }] }) },
-  'film_noite.chapters': { one: 'phrase', add: 'Ajouter une phrase', make: () => ({ kicker: 'Novo', title: [{ t: 'Nova frase' }] }) },
+  'film_noite.chapters': { one: 'phrase' },   // modifié par son propre panneau (CarouselPanel)
   'oferta.cards': {
     one: 'offre', add: 'Ajouter une offre',
     make: (list) => ({ title: 'Nova oferta', text: 'Descrição', photo: (list[0] && list[0].photo) || '', link: { label: 'Ver trabalhos', href: '/portfolio' } }),
@@ -62,7 +62,7 @@ export function kind(value, path = '') {
 const NAMES = {
   seo: 'Référencement', hero: 'Hero', manifesto: 'Manifeste', film_dia: 'Film du jour', quem: 'Qui photographie', mirror: 'petite photo', caption: 'légende', oferta: 'Offres',
 
-  noite: 'Tombée de la nuit', film_noite: 'Film de nuit', fim: 'Pied de page',
+  noite: 'Tombée de la nuit', film_noite: 'Carrousel', fim: 'Pied de page',
   eyebrow: 'surtitre', kicker: 'surtitre', name: 'nom', subline: 'sous-ligne', vertical: 'texte vertical',
   scroll: '« Rolar »', lines: 'ligne', text: 'texte', link: 'lien', label: 'texte', title: 'titre',
   chapters: 'phrase', quote: 'citation', quote_by: 'auteur de la citation', hint: 'indication',
@@ -75,7 +75,7 @@ const NAMES = {
   photos: 'photos', videos: 'vidéos', crop: 'cadrage', video_source: 'nouvelle vidéo', photo_mobile: 'photo téléphone', poster_mobile: "photo d'attente téléphone", day_mobile: 'photo de jour téléphone', night_mobile: 'photo de nuit téléphone', hero_mobile: 'hero téléphone', src_mobile: 'photo téléphone', slides: 'suite de photos', day_crop: 'cadrage de la photo de jour', night_crop: 'cadrage de la photo de nuit', hidden: 'séries masquées', series: 'ordre des séries', cover: 'couverture', tipos: 'types de travaux', filter: 'menu des types', all: '« Tudo »',
 };
 const GROUP_NAMES = { 'manifesto.lines': 'Manifeste, lignes', 'film_dia.chapters': 'Film du jour, phrases',
-  'film_noite.chapters': 'Film de nuit, phrases', 'oferta.cards': 'Offres', sections: 'Sections' };
+  'film_noite.chapters': 'Carrousel, phrases', 'oferta.cards': 'Offres', sections: 'Sections' };
 
 // « manifesto.lines.1 » → « Manifeste, ligne 2 »
 export function label(path) {

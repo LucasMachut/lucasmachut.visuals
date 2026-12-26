@@ -16,7 +16,8 @@ function segmentsToHtml(parts) {
   return parts.map((p) => (p.em ? `<em>${esc(p.t)}</em>` : esc(p.t))).join('');
 }
 
-function htmlToSegments(root) {
+// lines : la phrase garde ses retours à la ligne (carrousel) ; ailleurs, ils deviennent des espaces
+function htmlToSegments(root, lines) {
   const out = [];
   const push = (t, em) => {
     if (!t) return;
@@ -27,19 +28,20 @@ function htmlToSegments(root) {
   const walk = (node, em) => {
     node.childNodes.forEach((n) => {
       if (n.nodeType === 3) push(n.nodeValue.replace(/ /g, ' '), em);
-      else if (n.nodeName === 'BR') push(' ', em);
+      else if (n.nodeName === 'BR') push(lines ? '\n' : ' ', em);
       else walk(n, em || n.nodeName === 'EM' || n.nodeName === 'I' || n.nodeName === 'U');
     });
   };
   walk(root, false);
+  if (lines && out.length) out[out.length - 1].t = out[out.length - 1].t.replace(/\n+$/, '');
   return out.length ? out : [{ t: '' }];
 }
 
-function SegmentsEditor({ value, onChange }) {
+export function SegmentsEditor({ value, onChange, lines = false }) {
   const ref = useRef(null);
   // Initialisé une fois par champ : réécrire pendant la frappe ferait sauter le curseur
   useEffect(() => { ref.current.innerHTML = segmentsToHtml(value); }, []);
-  const read = () => onChange(htmlToSegments(ref.current));
+  const read = () => onChange(htmlToSegments(ref.current, lines));
   const toggle = () => {
     const sel = window.getSelection();
     if (!sel.rangeCount || sel.isCollapsed || !ref.current.contains(sel.anchorNode)) return;
@@ -61,11 +63,15 @@ function SegmentsEditor({ value, onChange }) {
   return (
     <>
       <div ref={ref} className="adm-rich t-title" contentEditable suppressContentEditableWarning
-        onInput={read} onKeyDown={(e) => { if (e.key === 'Enter') e.preventDefault(); }} />
+        onInput={read} onKeyDown={(e) => {
+          if (e.key !== 'Enter') return;
+          e.preventDefault();
+          if (lines) document.execCommand('insertLineBreak');
+        }} />
       <button type="button" className="adm-btn adm-btn--ghost" onMouseDown={(e) => e.preventDefault()} onClick={toggle}>
         Mot en avant
       </button>
-      <p className="adm-help">Sélectionne un mot puis « Mot en avant » pour le souligner en terracotta. Même geste pour l'enlever.</p>
+      <p className="adm-help">Sélectionne un mot puis « Mot en avant » pour le souligner en terracotta. Même geste pour l'enlever.{lines && ' Entrée passe à la ligne.'}</p>
     </>
   );
 }
@@ -94,7 +100,7 @@ function cropSpec(path) {
 // Un cadre aux proportions de l'écran : on y glisse la photo, au doigt ou à la
 // souris, jusqu'à garder ce qu'on veut. x, y = part du débordement à gauche /
 // en haut (0,5 = centré), la même valeur que le site applique.
-function CropFrame({ src, ratio, label: name, value, onChange, wide }) {
+export function CropFrame({ src, ratio, label: name, value, onChange, wide }) {
   const box = useRef(null);
   const [nat, setNat] = useState(null);
   const v = { x: value?.x ?? .5, y: value?.y ?? .5 };
@@ -132,7 +138,7 @@ function CropFrame({ src, ratio, label: name, value, onChange, wide }) {
 
 // Bloc « Photo téléphone » : par défaut le téléphone montre la même photo que
 // l'ordinateur ; on peut en choisir une autre (champ « …_mobile ») et revenir.
-function MobilePick({ value, src, onFile, onKey, onClear, busy }) {
+export function MobilePick({ value, src, onFile, onKey, onClear, busy }) {
   const input = useRef(null);
   return (
     <div className="adm-mobile-pick">
@@ -252,69 +258,6 @@ function VideoField({ film, data, src, onVideo, onChange }) {
   );
 }
 
-// Suite de photos (film de nuit) : vignettes à glisser, retirer, ajouter
-function SlidesField({ value, src, onChange, onPhotos }) {
-  const input = useRef(null);
-  const [busy, setBusy] = useState('');
-  const [asking, setAsking] = useState(null);
-  const [sel, setSel] = useState(null);   // la photo dont on règle le cadrage
-  const move = (from, to) => {
-    const next = value.slice();
-    const [it] = next.splice(from, 1);
-    next.splice(to, 0, it);
-    onChange(next);
-  };
-  const setMobile = (k) => onChange(value.map((x, j) => (j === sel ? { ...x, src_mobile: k, crop: x.crop ? { ...x.crop, mobile: undefined } : x.crop } : x)));
-  const add = async (e) => {
-    const files = [...(e.target.files || [])];
-    e.target.value = '';
-    if (!files.length) return;
-    try {
-      const keys = await onPhotos(files, (i, n) => setBusy(`Préparation ${i}/${n}…`));
-      onChange([...value, ...keys.map((k) => ({ src: k }))]);
-    } finally { setBusy(''); }
-  };
-  return (
-    <div className="adm-group">
-      <p className="adm-help">Les photos passent l'une après l'autre au fil du défilement, dans cet ordre.</p>
-      <Sortable items={value} onMove={move} render={(sl, i) => (
-        <>
-          <button type="button" className={`adm-sort-text adm-thumb${i === sel ? ' is-current' : ''}`} onClick={() => setSel(i === sel ? null : i)}>
-            <img src={src(sl.src)} alt="" loading="lazy" /> Photo {i + 1} <small>{i === sel ? '· cadrage ouvert' : '· recadrer'}</small>
-          </button>
-          {asking === i ? (
-            <span className="adm-ask">Retirer « photo {i + 1} » ? <button type="button" onClick={() => { setAsking(null); onChange(value.filter((_, j) => j !== i)); }}>Oui</button>
-              <button type="button" onClick={() => setAsking(null)}>Non</button></span>
-          ) : <button type="button" className="adm-x" aria-label={`Retirer photo ${i + 1}`} disabled={value.length <= 1} onClick={() => setAsking(i)}>×</button>}
-        </>
-      )} />
-      {sel != null && value[sel] && (
-        <div className="adm-photo">
-          <span className="adm-photo-label">Photo {sel + 1} : glisse-la dans chaque cadre</span>
-          <div className="adm-crops">
-            {[['desktop', 'Ordinateur', 16 / 9], ['mobile', 'Téléphone', 375 / 812]].map(([key, name, ratio]) => (
-              <CropFrame key={key + (key === 'mobile' ? value[sel].src_mobile || '' : '')}
-                src={src(key === 'mobile' && value[sel].src_mobile ? value[sel].src_mobile : value[sel].src)} ratio={ratio} label={name} wide={ratio > 1}
-                value={value[sel].crop && value[sel].crop[key]}
-                onChange={(c) => onChange(value.map((x, j) => (j === sel ? { ...x, crop: { ...(x.crop || {}), [key]: c } } : x)))} />
-            ))}
-          </div>
-        </div>
-      )}
-      {sel != null && value[sel] && (
-        <MobilePick value={value[sel].src_mobile} src={src} busy={!!busy}
-          onFile={async (f) => { const [k] = await onPhotos([f]); setMobile(k); }} onKey={setMobile}
-          onClear={() => onChange(value.map((x, j) => (j === sel ? { ...x, src_mobile: undefined } : x)))} />
-      )}
-      <input ref={input} type="file" accept="image/*" multiple hidden onChange={add} />
-      <div className="adm-row">
-        <button type="button" className="adm-btn" disabled={!!busy} onClick={() => input.current.click()}>{busy || '+ Ajouter des photos'}</button>
-        <LibraryPick multiple disabled={!!busy} taken={value.map((x) => x.src)} onPick={(keys) => onChange([...value, ...keys.map((k) => ({ src: k }))])} />
-      </div>
-    </div>
-  );
-}
-
 function GroupList({ group, index, data, onList, onOpen }) {
   const list = get(data, group) || [];
   const g = GROUPS[group];
@@ -359,7 +302,7 @@ function GroupList({ group, index, data, onList, onOpen }) {
   );
 }
 
-export default function Editor({ path, data, onChange, onList, onOpen, onPhoto, onPhotos, onVideo, src, onClose, shared }) {
+export default function Editor({ path, data, onChange, onList, onOpen, onPhoto, onVideo, src, onClose, shared }) {
   const value = get(data, path);
   const k = kind(value, path);
   const grp = groupOf(path);
@@ -381,15 +324,14 @@ export default function Editor({ path, data, onChange, onList, onOpen, onPhoto, 
             onChange={(e) => onChange(path, e.target.value.split(' '))} />
         )}
         {k === 'segments' && <SegmentsEditor value={value} onChange={(v) => onChange(path, v)} />}
-        {shared && (k === 'photo' || /\.slides$/.test(path)) && shared}
+        {shared && k === 'photo' && shared}
         {!shared && onVideo && /^film_dia\.poster$/.test(path) && (
           <VideoField film={path.split('.')[0]} data={data} src={src} onVideo={onVideo} onChange={onChange} />
         )}
         {!shared && k === 'photo' && photos.map((p) => (
           <PhotoField key={p} path={p} value={get(data, p)} src={src} onPhoto={onPhoto} data={data} onChange={onChange} />
         ))}
-        {!shared && k === 'other' && /\.slides$/.test(path) && <SlidesField value={value} src={src} onChange={(v) => onChange(path, v)} onPhotos={onPhotos} />}
-        {k === 'other' && !grp && !/\.slides$/.test(path) && <p className="adm-help">Ce bloc se modifiera à une prochaine étape.</p>}
+        {k === 'other' && !grp && <p className="adm-help">Ce bloc se modifiera à une prochaine étape.</p>}
         {grp && !shared && <GroupList group={grp.group} index={grp.index} data={data} onList={onList} onOpen={onOpen} />}
         {grp && shared && k !== 'photo' && shared}
       </div>
