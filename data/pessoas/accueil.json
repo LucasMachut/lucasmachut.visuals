@@ -423,14 +423,10 @@
         }
       },
       {
-        "src": "/photos/series/tango/tango-27.jpg",
+        "src": "/photos/series/arpoador/bolhas-arpoador-06.jpg",
         "crop": {
-          "desktop": {
-            "x": 0.5,
-            "y": 0.3
-          },
           "mobile": {
-            "x": 0.1,
+            "x": 0,
             "y": 0.5
           }
         }
