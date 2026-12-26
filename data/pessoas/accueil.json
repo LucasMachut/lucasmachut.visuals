@@ -228,8 +228,9 @@
         },
         "crop": {
           "x": 0.5,
-          "y": 0
-        }
+          "y": 1
+        },
+        "photo_mobile": "/photos/series/pipa/pipa-07.jpg"
       },
       {
         "title": "Retiros e viagens",
@@ -368,40 +369,36 @@
     "quote_by": "",
     "slides": [
       {
-        "src": "/photos/accueil/festa-olhar-pb.jpg",
+        "src": "/photos/accueil/abraco-pb.jpg",
         "crop": {
-          "desktop": {
-            "x": 0.5,
-            "y": 1
-          },
           "mobile": {
-            "x": 0.72,
+            "x": 0.838,
             "y": 0.5
           }
         }
       },
       {
-        "src": "/photos/series/tango/tango-38.jpg",
+        "src": "/photos/series/ellis-e-gui/ellis-e-gui-09.jpg",
         "crop": {
+          "mobile": {
+            "x": 1,
+            "y": 0.5
+          },
           "desktop": {
             "x": 0.5,
-            "y": 0.4
-          },
-          "mobile": {
-            "x": 0.5,
-            "y": 0.5
+            "y": 0.411
           }
         }
       },
       {
-        "src": "/photos/series/tango/tango-20.jpg",
+        "src": "/photos/series/mujer-selvaje/mujer-selvaje-11.jpg",
         "crop": {
           "desktop": {
             "x": 0.5,
-            "y": 0.5
+            "y": 0.348
           },
           "mobile": {
-            "x": 0.46,
+            "x": 0,
             "y": 0.5
           }
         }
@@ -420,28 +417,28 @@
         }
       },
       {
-        "src": "/photos/accueil/festa-abraco-pb.jpg",
+        "src": "/photos/series/tango/tango-26.jpg",
         "crop": {
           "desktop": {
             "x": 0.5,
-            "y": 0.4
+            "y": 0.336
           },
           "mobile": {
-            "x": 0.3,
+            "x": 0.43,
             "y": 0.5
           }
         }
       },
       {
-        "src": "/photos/accueil/festa-riso-pb.jpg",
+        "src": "/photos/series/arpoador/bolhas-arpoador-04.jpg",
         "crop": {
+          "mobile": {
+            "x": 0.357,
+            "y": 0.5
+          },
           "desktop": {
             "x": 0.5,
-            "y": 0.24
-          },
-          "mobile": {
-            "x": 0.5,
-            "y": 0.5
+            "y": 0.758
           }
         }
       }
