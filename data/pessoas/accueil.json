@@ -52,15 +52,12 @@
     "vertical": "Rio de Janeiro · 2026",
     "scroll": "",
     "crop": {
-      "mobile": {
-        "x": 0.843,
-        "y": 0.5
-      },
       "desktop": {
         "x": 0.5,
         "y": 1
       }
-    }
+    },
+    "photo_mobile": "/photos/series/mujer-selvaje/mujer-selvaje-24.jpg"
   },
   "manifesto": {
     "eyebrow": "I · O que eu guardo",
