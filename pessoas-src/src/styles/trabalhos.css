@@ -131,12 +131,14 @@
 }
 @media (max-width: 480px) { .sl-meta { grid-template-columns: 1fr 1fr; gap: 1.5rem; } }
 
+/* Sans film entre les deux, les marges du texte et des photos ne s'additionnent pas */
+.sl + .sv, .sl + .sp { padding-top: 0; }
+
 /* ---------- Scroll film ---------- */
 .sfilm { position: relative; height: 100vh; height: 100lvh; overflow: hidden; background: var(--terra); }
 .sfilm-media { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .sfilm-chapter { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 0 1.5rem; }
 .sfilm-eyebrow { margin-bottom: 1rem; font-size: 12px; letter-spacing: .32em; text-transform: uppercase; color: var(--creme-2); text-shadow: 0 1px 18px rgba(26, 19, 14, .6); }
-.sfilm-title { font-family: var(--f-title); font-weight: 400; font-size: clamp(2rem, 4vw, 3.5rem); color: var(--creme); text-shadow: 0 2px 30px rgba(26, 19, 14, .5); }
 .sfilm-progress { position: absolute; bottom: 2rem; left: var(--pad); right: var(--pad); display: flex; align-items: center; gap: 1rem; }
 .sfilm-track { position: relative; flex: 1; height: 1px; background: rgba(237, 233, 223, .25); }
 .sfilm-bar { position: absolute; inset: 0; transform-origin: left; transform: scaleX(0); background: var(--creme); }

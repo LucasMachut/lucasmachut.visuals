@@ -55,7 +55,7 @@ export default function SerieBody({ s, next, p, base = '', ui = UI_PT }) {
             {s.lede && <p className="sl-lede" data-edit="lede">{s.lede}</p>}
           </div>
         </section>
-        {(!stacked || s.film.video) && <SerieFilm film={s.film} poster={filmPoster} eyebrow={p.film_eyebrow} />}
+        {s.film.video && <SerieFilm film={s.film} poster={filmPoster} eyebrow={p.film_eyebrow} />}
         {s.videos.length > 0 && (
           <section className="sv tb-wrap" aria-label={p.videos_eyebrow} data-edit="videos">
             <p className="eyebrow"><i />{p.videos_eyebrow}</p>
