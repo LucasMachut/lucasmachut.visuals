@@ -3,7 +3,7 @@
     "title": "Contact, Lucas Machut",
     "description": "Weddings, festivals, sessions and travel in Rio de Janeiro and wherever the story happens. Tell me the date, the place and the people."
   },
-  "nav": [{ "label": "Work" }, { "label": "Contact" }],
+  "nav": [{ "label": "Work" }, { "label": "About" }, { "label": "Contact" }],
   "nav_cta": { "label": "Begin" },
   "hero": {
     "eyebrow": "Contact",

@@ -14,6 +14,7 @@ import { SeriesPanel, NewSeriePanel, SerieHeroPanel, PhotosPanel, VideosPanel, W
 import HomeStage from '../components/HomeStage.jsx';
 import Manifesto from '../components/Manifesto.jsx';
 import Film from '../components/Film.jsx';
+import Quem from '../components/Quem.jsx';
 import Oferta from '../components/Oferta.jsx';
 import Nightfall from '../components/Nightfall.jsx';
 import Fim from '../components/Fim.jsx';
@@ -25,7 +26,7 @@ const A = 'data/pessoas/accueil.json';
 const T = 'data/pessoas/trabalhos.json';
 const C = 'data/pessoas/contato.json';
 const S = (slug) => `data/pessoas/series/${slug}.json`;
-const SECTION_NAMES = { manifesto: 'Manifeste', film_dia: 'Film du jour', oferta: 'Offres', noite: 'Tombée de la nuit', film_noite: 'Film de nuit' };
+const SECTION_NAMES = { manifesto: 'Manifeste', film_dia: 'Film du jour', quem: 'Qui photographie', oferta: 'Offres', noite: 'Tombée de la nuit', film_noite: 'Film de nuit' };
 // Adresses déjà prises sur le site : une nouvelle série ne peut pas s'appeler ainsi
 const RESERVED = ['index', 'portfolio', 'contato', 'contact', 'admin', 'lugares', 'en', 'fr', 'photos', 'videos', 'data', 'regard', 'fotos', 'hoteis'];
 const DRAFT_KEY = (path) => 'lm-admin-pessoas.draft:' + path;
@@ -139,6 +140,7 @@ function Login({ onDone }) {
 function Section({ id, data }) {
   if (id === 'manifesto') return <section id="journey" className="journey"><Manifesto data={data.manifesto} /></section>;
   if (id === 'film_dia') return <Film key={data.film_dia.video_source || data.film_dia.video} id="film1" variant="dia" data={data.film_dia} />;
+  if (id === 'quem') return <section id="quem" className="quem"><Quem data={data.quem} /></section>;
   if (id === 'oferta') return <Oferta data={data.oferta} />;
   if (id === 'noite') return <Nightfall key={JSON.stringify([data.noite.day, data.noite.night, data.noite.day_mobile, data.noite.night_mobile, data.noite.day_crop, data.noite.night_crop])} data={data.noite} />;
   if (id === 'film_noite') return <Film id="film2" variant="noite" data={data.film_noite} />;

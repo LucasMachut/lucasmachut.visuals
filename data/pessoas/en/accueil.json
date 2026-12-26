@@ -3,67 +3,273 @@
     "title": "Lucas Machut, photographer and filmmaker in Rio de Janeiro",
     "description": "Photography and film about people: weddings, festivals, sessions and travel. The bond, the movement, never the pose."
   },
-  "nav": [{ "label": "Work" }, { "label": "Contact" }],
-  "nav_cta": { "label": "Begin" },
+  "nav": [
+    {
+      "label": "Work"
+    },
+    {
+      "label": "About"
+    },
+    {
+      "label": "Contact"
+    }
+  ],
+  "nav_cta": {
+    "label": "Begin"
+  },
   "hero": {
-    "eyebrow": "Photographer and filmmaker · Rio de Janeiro",
-    "subline": "human, authentic, sensitive",
-    "scroll": "Scroll"
+    "eyebrow": "Photographer and filmmaker · Rio de Janeiro"
   },
   "manifesto": {
     "eyebrow": "I · What I keep",
     "lines": [
-      [{ "t": "Keeping alive what passes." }],
-      [{ "t": "A " }, { "t": "glance", "em": true }, { "t": ", a hug" }],
-      [{ "t": "no one was asked to pose for," }],
-      [{ "t": "the laugh before it " }, { "t": "fades", "em": true }, { "t": "." }]
+      [
+        {
+          "t": "Keeping alive what passes."
+        }
+      ],
+      [
+        {
+          "t": "A "
+        },
+        {
+          "t": "glance",
+          "em": true
+        },
+        {
+          "t": ", a hug"
+        }
+      ],
+      [
+        {
+          "t": "no one was asked to pose for,"
+        }
+      ],
+      [
+        {
+          "t": "the laugh before it "
+        },
+        {
+          "t": "fades",
+          "em": true
+        },
+        {
+          "t": "."
+        }
+      ]
     ],
     "text": "I photograph the bond between people. What you feel when you are there, and what comes back years later, looking at the image again. Never the pose: the movement, the spontaneous, the details that slip away.",
-    "link": { "label": "See the work" }
+    "link": {
+      "label": "See the work"
+    }
   },
   "film_dia": {
     "chapters": [
-      { "kicker": "A gesture", "title": [{ "t": "Before " }, { "t": "thinking", "em": true }, { "t": " of posing" }] },
-      { "kicker": "A glance", "title": [{ "t": "What passes between two " }, { "t": "people", "em": true }] },
-      { "kicker": "An instant", "title": [{ "t": "And what was " }, { "t": "kept", "em": true }] }
+      {
+        "kicker": "A gesture",
+        "title": [
+          {
+            "t": "Before "
+          },
+          {
+            "t": "thinking",
+            "em": true
+          },
+          {
+            "t": " of posing"
+          }
+        ]
+      },
+      {
+        "kicker": "A glance",
+        "title": [
+          {
+            "t": "What passes between two "
+          },
+          {
+            "t": "people",
+            "em": true
+          }
+        ]
+      },
+      {
+        "kicker": "An instant",
+        "title": [
+          {
+            "t": "And what was "
+          },
+          {
+            "t": "kept",
+            "em": true
+          }
+        ]
+      }
     ]
   },
+  "quem": {
+    "eyebrow": "II · Who takes the photos",
+    "lines": [
+      [
+        {
+          "t": "I'm "
+        },
+        {
+          "t": "Lucas",
+          "em": true
+        },
+        {
+          "t": "."
+        }
+      ]
+    ],
+    "paragraphs": [
+      "I'm French and I live in Rio. I came to travel around Brazil for a year and ended up staying.",
+      "Before that, I had kept an album from another trip here. I've lost count of how many times I've opened it. That is where I understood what a photo is for: feeling it again.",
+      "You don't need to know how to pose. I arrive, I listen, and I stay close."
+    ],
+    "caption": "With Richard, in Búzios",
+    "alt": "Lucas and Richard sitting in the sand, looking at each other and laughing, hands intertwined",
+    "mirror": {
+      "alt": "Self-portrait in the mirror, camera in hand"
+    }
+  },
   "oferta": {
-    "eyebrow": "II · What I do",
-    "title": [{ "t": "Four ways of " }, { "t": "being", "em": true }, { "t": " there" }],
+    "eyebrow": "III · What I do",
+    "title": [
+      {
+        "t": "Four ways of "
+      },
+      {
+        "t": "being",
+        "em": true
+      },
+      {
+        "t": " there"
+      }
+    ],
     "hint": "( scroll )",
     "cards": [
-      { "title": "Weddings and elopements", "text": "The whole day without posing, from the first hug to the last song.", "link": { "label": "See the work" } },
-      { "title": "Festivals and events", "text": "Flash, a long lens and attention: the interactions no one sees.", "link": { "label": "See the work" } },
-      { "title": "Sessions and portraits", "text": "Couples, families, the body set free. In nature, in motion.", "link": { "label": "See the work" } },
-      { "title": "Retreats and travel", "text": "Experiences, adventure, a place with people in it.", "link": { "label": "See the work" } }
+      {
+        "title": "Weddings and elopements",
+        "text": "The whole day without posing, from the first hug to the last song.",
+        "link": {
+          "label": "See the work"
+        }
+      },
+      {
+        "title": "Festivals and events",
+        "text": "Flash, a long lens and attention: the interactions no one sees.",
+        "link": {
+          "label": "See the work"
+        }
+      },
+      {
+        "title": "Sessions and portraits",
+        "text": "Couples, families, the body set free. In nature, in motion.",
+        "link": {
+          "label": "See the work"
+        }
+      },
+      {
+        "title": "Retreats and travel",
+        "text": "Experiences, adventure, a place with people in it.",
+        "link": {
+          "label": "See the work"
+        }
+      }
     ]
   },
   "noite": {
-    "kicker": "III · The bonds",
+    "kicker": "IV · The bonds",
     "lines": [
-      [{ "t": "What passes" }],
-      [{ "t": "between " }, { "t": "people", "em": true }]
+      [
+        {
+          "t": "What passes"
+        }
+      ],
+      [
+        {
+          "t": "between "
+        },
+        {
+          "t": "people",
+          "em": true
+        }
+      ]
     ]
   },
   "film_noite": {
     "chapters": [
-      { "kicker": "The bonds", "title": [{ "t": "Gestures no one " }, { "t": "planned", "em": true }] },
-      { "kicker": "Movement", "title": [{ "t": "Bodies in motion, feelings that are " }, { "t": "real", "em": true }] }
+      {
+        "kicker": "The bonds",
+        "title": [
+          {
+            "t": "Gestures no one "
+          },
+          {
+            "t": "planned",
+            "em": true
+          }
+        ]
+      },
+      {
+        "kicker": "Movement",
+        "title": [
+          {
+            "t": "Bodies in motion, feelings that are "
+          },
+          {
+            "t": "real",
+            "em": true
+          }
+        ]
+      }
     ],
     "quote": "In the end, it was never about how we look, but about who we are."
   },
   "fim": {
-    "eyebrow": "IV · Let's talk",
+    "eyebrow": "V · Let's talk",
     "lines": [
-      [{ "t": "Everything begins" }],
-      [{ "t": "with a " }, { "t": "conversation", "em": true }]
+      [
+        {
+          "t": "Everything begins"
+        }
+      ],
+      [
+        {
+          "t": "with a "
+        },
+        {
+          "t": "conversation",
+          "em": true
+        }
+      ]
     ],
-    "disc": { "label": "Begin" },
+    "disc": {
+      "label": "Begin"
+    },
     "columns": [
-      { "head": "Explore", "links": [{ "label": "Work" }, { "label": "Contact" }] },
-      { "head": "Elsewhere" },
-      { "links": [{ "href": "/en/hoteis" }] }
+      {
+        "head": "Explore",
+        "links": [
+          {
+            "label": "Work"
+          },
+          {
+            "label": "Contact"
+          }
+        ]
+      },
+      {
+        "head": "Elsewhere"
+      },
+      {
+        "links": [
+          {
+            "href": "/en/hoteis"
+          }
+        ]
+      }
     ],
     "vertical": "thank you",
     "bar_left": "© 2026 Lucas Machut · keeping alive what passes",

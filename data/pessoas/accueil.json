@@ -9,6 +9,10 @@
       "href": "/portfolio"
     },
     {
+      "label": "Sobre",
+      "href": "/#quem"
+    },
+    {
       "label": "Contato",
       "href": "/contato"
     }
@@ -23,6 +27,9 @@
     },
     {
       "id": "film_dia"
+    },
+    {
+      "id": "quem"
     },
     {
       "id": "oferta"
@@ -41,9 +48,9 @@
       "Lucas",
       "Machut"
     ],
-    "subline": "humano, autêntico, sensível",
+    "subline": "",
     "vertical": "Rio de Janeiro · 2026",
-    "scroll": "Rolar",
+    "scroll": "",
     "crop": {
       "mobile": {
         "x": 0.843,
@@ -150,8 +157,37 @@
       "duration": 14.3
     }
   },
+  "quem": {
+    "photo": "/photos/le-regard/lucas-e-richard.jpg",
+    "eyebrow": "II · Quem fotografa",
+    "lines": [
+      [
+        {
+          "t": "Eu sou o "
+        },
+        {
+          "t": "Lucas",
+          "em": true
+        },
+        {
+          "t": "."
+        }
+      ]
+    ],
+    "paragraphs": [
+      "Sou francês e moro no Rio. Vim viajar pelo Brasil por um ano e acabei ficando.",
+      "Antes disso, de uma outra viagem para cá, guardei um álbum. Já perdi a conta de quantas vezes o abri. Foi ali que entendi para que serve uma foto: sentir de novo.",
+      "Você não precisa saber posar. Eu chego, escuto, e fico por perto."
+    ],
+    "caption": "Com o Richard, em Búzios",
+    "alt": "Lucas e Richard sentados na areia, se olhando e rindo, de mãos entrelaçadas",
+    "mirror": {
+      "photo": "/photos/le-regard/autorretrato.jpg",
+      "alt": "Autorretrato no espelho, câmera na mão"
+    }
+  },
   "oferta": {
-    "eyebrow": "II · O que eu faço",
+    "eyebrow": "III · O que eu faço",
     "title": [
       {
         "t": "Quatro maneiras de "
@@ -209,7 +245,7 @@
     ]
   },
   "noite": {
-    "kicker": "III · Os laços",
+    "kicker": "IV · Os laços",
     "day": "/Projets-web/Fotos/site/ensaio-com-meu-amor-1-sur-1-2-mvwwt7jn.webp",
     "night": "/Projets-web/Fotos/site/ensaio-com-meu-amor-1-sur-1-3-mvwwri9a.webp",
     "lines": [
@@ -380,7 +416,7 @@
     ]
   },
   "fim": {
-    "eyebrow": "IV · Vamos conversar",
+    "eyebrow": "V · Vamos conversar",
     "lines": [
       [
         {

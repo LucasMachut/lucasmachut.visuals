@@ -40,11 +40,12 @@
 }
 .hero-name {
   font-family: var(--f-title); font-weight: 400; margin: 0;
-  font-size: clamp(2.2rem, 5.6vw, 5.8rem); line-height: 1; letter-spacing: .02em;
+  font-size: clamp(1.5rem, 2.3vw, 2.4rem); line-height: 1.1; letter-spacing: .02em;
   color: var(--creme); text-shadow: 0 2px 40px rgba(46, 38, 32, .35);
   text-transform: uppercase;
 }
-/* Lucas : « trop gros ». Le nom tient sur une ligne, à la moitié du corps Koisei. */
+/* Lucas : « beaucoup trop gros, je suis une personne beaucoup plus humble ».
+   Un nom discret, sur une ligne, sur ordinateur comme sur téléphone. */
 .hero-name .clip { display: inline-block; }
 .hero-name .clip + .clip { margin-left: .35em; }
 .hero-name .heroLine { display: block; }
@@ -55,7 +56,7 @@
    est plus claire en bas que la plaque sakura, sans elle la sous-ligne disparaît. */
 /* Le contraste se règle sur le texte, jamais par un voile sur la photo : crème plein,
    une ombre serrée qui détoure les lettres et une large qui les décolle de l'eau claire. */
-.eyebrow-hero, .hero-sub, .hero-scroll, .hero-vertical {
+.eyebrow-hero, .hero-name, .hero-sub, .hero-scroll, .hero-vertical {
   text-shadow: 0 0 1px rgba(46, 38, 32, .9), 0 0 6px rgba(46, 38, 32, .75), 0 0 14px rgba(46, 38, 32, .6), 0 0 28px rgba(46, 38, 32, .45);
 }
 .hero-scroll {
@@ -76,13 +77,11 @@
 .heroFade { opacity: 0; }
 @media (max-width: 767px) {
   .hero-vertical { display: none; }
-  /* Téléphone : le nom en très grand sur deux lignes, sur la roche sombre,
-     au-dessus du visage (en bas de l'écran il le cacherait). */
-  .hero-content { position: absolute; top: 31%; left: 0; right: 0; margin: 0; padding: 0 var(--pad); align-items: flex-start; text-align: left; }
+  /* Téléphone : le nom sur la roche sombre, au-dessus du visage
+     (en bas de l'écran il le cacherait). */
+  .hero-content { position: absolute; top: 42%; left: 0; right: 0; margin: 0; padding: 0 var(--pad); align-items: flex-start; text-align: left; }
   .eyebrow-hero { margin-bottom: .75rem; font-size: clamp(13px, 4vw, 18px); letter-spacing: 0; line-height: 1.4; text-transform: none; white-space: nowrap; }
-  .hero-name { font-size: 23.5vw; line-height: .95; letter-spacing: -.01em; margin-left: -.03em; }
-  .hero-name .clip { display: block; padding-top: .06em; }
-  .hero-name .clip + .clip { margin-left: 0; }
+  .hero-name { font-size: clamp(1.5rem, 7.4vw, 2.2rem); }
   .hero-rule { display: none; }
   .hero-sub { margin-top: .5rem; letter-spacing: 0; }
 }

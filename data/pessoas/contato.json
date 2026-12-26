@@ -5,6 +5,10 @@
   },
   "nav": [
     { "label": "Trabalhos", "href": "/portfolio" },
+    {
+      "label": "Sobre",
+      "href": "/#quem"
+    },
     { "label": "Contato", "href": "/contato" }
   ],
   "nav_cta": { "label": "Começar", "href": "/contato" },

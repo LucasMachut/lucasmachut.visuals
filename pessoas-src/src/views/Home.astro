@@ -9,6 +9,7 @@ import Base from '../layouts/Base.astro';
 import HomeStage from '../components/HomeStage.jsx';
 import Manifesto from '../components/Manifesto.jsx';
 import Film from '../components/Film.jsx';
+import Quem from '../components/Quem.jsx';
 import Oferta from '../components/Oferta.jsx';
 import Nightfall from '../components/Nightfall.jsx';
 import Fim from '../components/Fim.jsx';
@@ -29,6 +30,7 @@ const sections = (data.sections || []).filter((s) => !s.hidden);
         <section id="journey" class="journey"><Manifesto client:load data={data.manifesto} /></section>
       )}
       {s.id === 'film_dia' && <Film client:load id="film1" variant="dia" data={data.film_dia} />}
+      {s.id === 'quem' && <section id="quem" class="quem"><Quem client:load data={data.quem} /></section>}
       {s.id === 'oferta' && <Oferta client:load data={data.oferta} />}
       {s.id === 'noite' && <Nightfall client:load data={data.noite} />}
       {s.id === 'film_noite' && <Film client:load id="film2" variant="noite" data={data.film_noite} />}

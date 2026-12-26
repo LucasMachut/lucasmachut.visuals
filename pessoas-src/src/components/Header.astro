@@ -98,6 +98,11 @@ const langs = LANGS.map((l) => ({ l, href: pathIn(l, path), on: l === lang }));
     const open = nav.classList.toggle('is-open');
     burger.setAttribute('aria-expanded', String(open));
   });
+  // Un lien vers la page où l'on est déjà (/#quem) : le menu ouvert se referme
+  nav.querySelectorAll('.nav-sheet a').forEach((a) => a.addEventListener('click', () => {
+    nav.classList.remove('is-open');
+    burger.setAttribute('aria-expanded', 'false');
+  }));
   // Koisei : .nav--scrolled après 120 px. Le crème ne vaut que tant que la photo
   // fixe du hero est visible, c'est-à-dire avant que la section lin la recouvre.
   // Koisei passe aussi la nav en nuit de la tombée de la nuit (haut à 40 %)

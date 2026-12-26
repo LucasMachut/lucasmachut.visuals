@@ -285,13 +285,13 @@ export default function HomeStage({ hero, edit = false }) {
               <span className="clip" key={w}><span className="heroLine">{w}</span></span>
             ))}
           </h1>
-          <div className="heroFade hero-rule" />
-          <p className="heroFade hero-sub" data-edit="hero.subline">{hero.subline}</p>
+          {hero.subline && <div className="heroFade hero-rule" />}
+          {hero.subline && <p className="heroFade hero-sub" data-edit="hero.subline">{hero.subline}</p>}
         </div>
-        <div className="heroFade hero-scroll">
+        {hero.scroll && <div className="heroFade hero-scroll">
           <span data-edit="hero.scroll">{hero.scroll}</span>
           <div className="hero-scroll-line"><div /></div>
-        </div>
+        </div>}
         <div className="heroFade hero-vertical" data-edit="hero.vertical">{hero.vertical}</div>
       </section>
     </div>

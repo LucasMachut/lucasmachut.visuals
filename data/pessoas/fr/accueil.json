@@ -8,6 +8,9 @@
       "label": "Travaux"
     },
     {
+      "label": "À propos"
+    },
+    {
       "label": "Contact"
     }
   ],
@@ -15,9 +18,7 @@
     "label": "Commencer"
   },
   "hero": {
-    "eyebrow": "Photographe et filmmaker · Rio de Janeiro",
-    "subline": "humain, authentique, sensible",
-    "scroll": "Défiler"
+    "eyebrow": "Photographe et filmmaker · Rio de Janeiro"
   },
   "manifesto": {
     "eyebrow": "I · Ce que je garde",
@@ -105,8 +106,35 @@
       }
     ]
   },
+  "quem": {
+    "eyebrow": "II · Qui photographie",
+    "lines": [
+      [
+        {
+          "t": "Moi, c'est "
+        },
+        {
+          "t": "Lucas",
+          "em": true
+        },
+        {
+          "t": "."
+        }
+      ]
+    ],
+    "paragraphs": [
+      "Je suis français et je vis à Rio. Je suis venu voyager un an au Brésil, et j'ai fini par y rester.",
+      "Avant ça, d'un autre voyage ici, j'avais gardé un album. Je ne compte plus les fois où je l'ai ouvert. C'est là que j'ai compris à quoi sert une photo : ressentir à nouveau.",
+      "Pas besoin de savoir poser. J'arrive, j'écoute, et je reste tout près."
+    ],
+    "caption": "Avec Richard, à Búzios",
+    "alt": "Lucas et Richard assis dans le sable, se regardent en riant, les mains mêlées",
+    "mirror": {
+      "alt": "Autoportrait au miroir, l'appareil à la main"
+    }
+  },
   "oferta": {
-    "eyebrow": "II · Ce que je fais",
+    "eyebrow": "III · Ce que je fais",
     "title": [
       {
         "t": "Quatre façons d'"
@@ -152,7 +180,7 @@
     ]
   },
   "noite": {
-    "kicker": "III · Les liens",
+    "kicker": "IV · Les liens",
     "lines": [
       [
         {
@@ -200,7 +228,7 @@
     "quote": "Au fond, ça n'a jamais été une question de comment on apparaît, mais de qui on est."
   },
   "fim": {
-    "eyebrow": "IV · Parlons-en",
+    "eyebrow": "V · Parlons-en",
     "lines": [
       [
         {
