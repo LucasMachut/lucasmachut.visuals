@@ -8,8 +8,8 @@
    la barre repliée, où l'on voyait la section suivante. */
 .film { position: relative; height: 100vh; height: 100lvh; overflow: hidden; z-index: 20; background: var(--terra); }
 .film-media { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-/* Suite de photos du film de nuit : une seule visible, fondu de l'une à l'autre */
-.film-slide { opacity: 0; transition: opacity .8s var(--ease); object-position: var(--pos-wide, 50% 50%); }
+/* Suite de photos du film de nuit : fondu de l'une à l'autre mené par le défilement (Film.jsx) */
+.film-slide { opacity: 0; object-position: var(--pos-wide, 50% 50%); }
 @media (max-aspect-ratio: 1/1) { .film-slide { object-position: var(--pos-tall, 50% 50%); } }
 .film-slide.is-on { opacity: 1; }
 .filmDark { position: absolute; inset: 0; pointer-events: none; background: var(--terra-deep); opacity: 0; }

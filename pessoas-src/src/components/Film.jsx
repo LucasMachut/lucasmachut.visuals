@@ -16,6 +16,15 @@ const pad = (n) => String(Math.floor(n)).padStart(2, '0');
 const pos = (c) => (c ? `${(c.x ?? .5) * 100}% ${(c.y ?? .5) * 100}%` : '50% 50%');
 const slideCrop = (crop) => (crop ? { '--pos-wide': pos(crop.desktop), '--pos-tall': pos(crop.mobile) } : undefined);
 
+// Suite de photos : longueur de défilement donnée à chaque photo (en % d'écran),
+// part de cette longueur occupée par le fondu, et vitesse maximale de passage
+// (photos par seconde) : un grand coup de molette ou de pouce ne fait plus défiler
+// la suite en rafale, elle rattrape le geste en douceur.
+const SLIDE_LEN = { desktop: 65, mobile: 55 };
+const SLIDE_FADE = .6;
+const SLIDE_SPEED = 1.5;
+const smooth = (x) => { const t = Math.min(1, Math.max(0, x)); return t * t * (3 - 2 * t); };
+
 export default function Film({ id, data, variant = 'dia' }) {
   const root = useRef(null);
 
@@ -66,8 +75,13 @@ export default function Film({ id, data, variant = 'dia' }) {
     }
 
     let target = 0, cur = 0;
-    const pinLen = isMobile ? '250%' : variant === 'dia' ? '400%' : '350%';
-    const tl = gsap.timeline({ scrollTrigger: { trigger: sec, start: 'top top', end: '+=' + pinLen, pin: true, anticipatePin: 1, scrub: 1, refreshPriority: pinPriority(sec),
+    // Avec une suite de photos, la longueur suit leur nombre (relu à chaque recalcul)
+    const pinLen = () => {
+      const base = isMobile ? 250 : variant === 'dia' ? 400 : 350;
+      const n = sec.querySelectorAll('.film-slide').length;
+      return `+=${Math.max(base, n * (isMobile ? SLIDE_LEN.mobile : SLIDE_LEN.desktop))}%`;
+    };
+    const tl = gsap.timeline({ scrollTrigger: { trigger: sec, start: 'top top', end: pinLen, pin: true, anticipatePin: 1, scrub: 1, refreshPriority: pinPriority(sec),
       onUpdate: (s) => { target = s.progress; } } });
 
     if (variant === 'dia') {
@@ -153,15 +167,23 @@ export default function Film({ id, data, variant = 'dia' }) {
       video.src = data.video_source || data.video;
     }
 
-    const loop = () => {
+    let at = -1; // place dans la suite de photos, de 0 à leur nombre
+    const loop = (_time, delta) => {
       cur += (target - cur) * .1;
       bar.style.transform = `scaleX(${cur})`;
-      // Suite de photos (data.slides) : chacune son tour, en fondu, au fil du défilement
+      // Suite de photos (data.slides) : le défilement mène le fondu. La photo suivante
+      // monte par-dessus la précédente, qui reste pleine dessous : jamais de creux sombre.
       // relues à chaque image : dans l'admin, la suite change (ordre, ajout) sans recharger
       const slides = sec.querySelectorAll('.film-slide');
       if (slides.length) {
-        const on = Math.min(slides.length - 1, Math.floor(cur * slides.length));
-        slides.forEach((el, i) => el.classList.toggle('is-on', i === on));
+        const want = cur * slides.length, max = SLIDE_SPEED * Math.min(delta, 100) / 1000;
+        at = at < 0 ? want : at + Math.max(-max, Math.min(max, want - at));
+        const seen = [...slides].map((_, i) => (i === 0 ? 1 : smooth((at - i) / SLIDE_FADE + .5)));
+        const top = seen.lastIndexOf(1); // tout ce qui est dessous est couvert
+        slides.forEach((el, i) => {
+          el.style.opacity = seen[i];
+          el.style.visibility = i < top || seen[i] === 0 ? 'hidden' : 'visible';
+        });
       }
       if (imgs) {
         canvas._draw(Math.round(cur * (fr.count - 1)));
