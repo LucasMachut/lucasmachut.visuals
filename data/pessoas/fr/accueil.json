@@ -205,7 +205,15 @@
         "kicker": "",
         "title": [
           {
-            "t": "Il existe une version de toi gardée dans la mémoire de quelqu'un. \nUne que tu as "
+            "t": "Il existe une version de toi gardée \ndans la mémoire de quelqu'un."
+          }
+        ]
+      },
+      {
+        "kicker": "",
+        "title": [
+          {
+            "t": "Une que tu as "
           },
           {
             "t": "déjà oubliée",
@@ -227,7 +235,23 @@
             "em": true
           },
           {
-            "t": ", un après-midi quelconque, \nune phrase que tu ne te souviens même pas d'avoir dite."
+            "t": ","
+          }
+        ]
+      },
+      {
+        "kicker": "",
+        "title": [
+          {
+            "t": "un après-midi quelconque,"
+          }
+        ]
+      },
+      {
+        "kicker": "",
+        "title": [
+          {
+            "t": "une phrase que tu ne te souviens \nmême pas d'avoir dite."
           }
         ]
       },
@@ -250,14 +274,14 @@
         "kicker": "",
         "title": [
           {
-            "t": "Mais les autres gardent "
+            "t": "Mais les autres gardent \n"
           },
           {
             "t": "des morceaux de nous",
             "em": true
           },
           {
-            "t": ". \nEt nous gardons des morceaux d'eux."
+            "t": "."
           }
         ]
       },
@@ -265,7 +289,23 @@
         "kicker": "",
         "title": [
           {
-            "t": "On se sauve dans l'autre. \nC'est pour ça que je "
+            "t": "Et nous gardons \ndes morceaux d'eux."
+          }
+        ]
+      },
+      {
+        "kicker": "",
+        "title": [
+          {
+            "t": "On se sauve dans l'autre."
+          }
+        ]
+      },
+      {
+        "kicker": "",
+        "title": [
+          {
+            "t": "C'est pour ça que je "
           },
           {
             "t": "photographie",

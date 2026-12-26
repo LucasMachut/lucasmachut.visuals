@@ -205,7 +205,15 @@
         "kicker": "",
         "title": [
           {
-            "t": "There is a version of you kept in someone's memory. \nOne you have "
+            "t": "There is a version of you kept \nin someone's memory."
+          }
+        ]
+      },
+      {
+        "kicker": "",
+        "title": [
+          {
+            "t": "One you have "
           },
           {
             "t": "already forgotten",
@@ -227,7 +235,23 @@
             "em": true
           },
           {
-            "t": ", some ordinary afternoon, \na sentence you don't even remember saying."
+            "t": ","
+          }
+        ]
+      },
+      {
+        "kicker": "",
+        "title": [
+          {
+            "t": "some ordinary afternoon,"
+          }
+        ]
+      },
+      {
+        "kicker": "",
+        "title": [
+          {
+            "t": "a sentence you don't even \nremember saying."
           }
         ]
       },
@@ -250,14 +274,14 @@
         "kicker": "",
         "title": [
           {
-            "t": "But others keep "
+            "t": "But others keep \n"
           },
           {
             "t": "pieces of us",
             "em": true
           },
           {
-            "t": ". \nAnd we keep pieces of them."
+            "t": "."
           }
         ]
       },
@@ -265,7 +289,23 @@
         "kicker": "",
         "title": [
           {
-            "t": "We are saved in each other. \nThat is why I "
+            "t": "And we keep \npieces of them."
+          }
+        ]
+      },
+      {
+        "kicker": "",
+        "title": [
+          {
+            "t": "We are saved in each other."
+          }
+        ]
+      },
+      {
+        "kicker": "",
+        "title": [
+          {
+            "t": "That is why I "
           },
           {
             "t": "photograph",

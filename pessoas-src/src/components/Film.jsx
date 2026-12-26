@@ -25,8 +25,8 @@ const SLIDE_LEN = { desktop: 65, mobile: 55 };
 const SLIDE_FADE = .6;
 const SLIDE_SPEED = 1.5;
 // Quand chaque phrase dit combien de photos elle tient (chapters[].photos), il faut
-// le temps de la lire : un peu plus de défilement par photo.
-const READ_LEN = { desktop: 90, mobile: 75 };
+// le temps de la lire. Phrases courtes, une par photo : même longueur que SLIDE_LEN.
+const READ_LEN = { desktop: 65, mobile: 55 };
 const smooth = (x) => { const t = Math.min(1, Math.max(0, x)); return t * t * (3 - 2 * t); };
 
 export default function Film({ id, data, variant = 'dia' }) {

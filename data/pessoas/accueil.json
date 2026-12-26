@@ -288,7 +288,16 @@
         "kicker": "",
         "title": [
           {
-            "t": "Tem uma versão sua guardada na memória de alguém. \nUma que você "
+            "t": "Tem uma versão sua guardada \nna memória de alguém."
+          }
+        ],
+        "photos": 1
+      },
+      {
+        "kicker": "",
+        "title": [
+          {
+            "t": "Uma que você "
           },
           {
             "t": "já esqueceu",
@@ -311,7 +320,25 @@
             "em": true
           },
           {
-            "t": ", uma tarde qualquer, \numa frase que você nem lembra de ter dito."
+            "t": ","
+          }
+        ],
+        "photos": 1
+      },
+      {
+        "kicker": "",
+        "title": [
+          {
+            "t": "uma tarde qualquer,"
+          }
+        ],
+        "photos": 1
+      },
+      {
+        "kicker": "",
+        "title": [
+          {
+            "t": "uma frase que você nem lembra \nde ter dito."
           }
         ],
         "photos": 1
@@ -336,23 +363,41 @@
         "kicker": "",
         "title": [
           {
-            "t": "Mas os outros guardam "
+            "t": "Mas os outros guardam \n"
           },
           {
             "t": "pedaços da gente",
             "em": true
           },
           {
-            "t": ". \nE a gente guarda pedaços deles."
+            "t": "."
           }
         ],
-        "photos": 2
+        "photos": 1
       },
       {
         "kicker": "",
         "title": [
           {
-            "t": "A gente se salva no outro. \nÉ por isso que eu "
+            "t": "E a gente guarda \npedaços deles."
+          }
+        ],
+        "photos": 1
+      },
+      {
+        "kicker": "",
+        "title": [
+          {
+            "t": "A gente se salva no outro."
+          }
+        ],
+        "photos": 1
+      },
+      {
+        "kicker": "",
+        "title": [
+          {
+            "t": "É por isso que eu "
           },
           {
             "t": "fotografo",
@@ -378,6 +423,32 @@
         }
       },
       {
+        "src": "/photos/series/tango/tango-27.jpg",
+        "crop": {
+          "desktop": {
+            "x": 0.5,
+            "y": 0.3
+          },
+          "mobile": {
+            "x": 0.1,
+            "y": 0.5
+          }
+        }
+      },
+      {
+        "src": "/photos/accueil/festa-riso-pb.jpg",
+        "crop": {
+          "desktop": {
+            "x": 0.5,
+            "y": 0.24
+          },
+          "mobile": {
+            "x": 0.5,
+            "y": 0.5
+          }
+        }
+      },
+      {
         "src": "/photos/series/ellis-e-gui/ellis-e-gui-09.jpg",
         "crop": {
           "mobile": {
@@ -387,6 +458,19 @@
           "desktop": {
             "x": 0.5,
             "y": 0.411
+          }
+        }
+      },
+      {
+        "src": "/photos/series/tango/tango-38.jpg",
+        "crop": {
+          "desktop": {
+            "x": 0.5,
+            "y": 0.4
+          },
+          "mobile": {
+            "x": 0.5,
+            "y": 0.5
           }
         }
       },
@@ -404,14 +488,14 @@
         }
       },
       {
-        "src": "/photos/accueil/evento-balthazar-noite-16-sur-38-mxm54n8h.webp",
+        "src": "/photos/reserve/forro/forro-31.jpg",
         "crop": {
           "desktop": {
             "x": 0.5,
-            "y": 0
+            "y": 0.4
           },
           "mobile": {
-            "x": 0.732,
+            "x": 0.62,
             "y": 0.5
           }
         }
@@ -430,17 +514,31 @@
         }
       },
       {
+        "src": "/photos/series/arpoador/bolhas-arpoador-02.jpg",
+        "crop": {
+          "desktop": {
+            "x": 0.5,
+            "y": 0.2
+          },
+          "mobile": {
+            "x": 0.4,
+            "y": 0.5
+          }
+        }
+      },
+      {
         "src": "/photos/series/arpoador/bolhas-arpoador-04.jpg",
         "crop": {
           "mobile": {
-            "x": 0.357,
+            "x": 0.4,
             "y": 0.5
           },
           "desktop": {
             "x": 0.5,
             "y": 0.758
           }
-        }
+        },
+        "src_mobile": "/photos/series/arpoador/bolhas-arpoador-06.jpg"
       }
     ]
   },
