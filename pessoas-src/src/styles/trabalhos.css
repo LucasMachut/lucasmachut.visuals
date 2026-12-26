@@ -179,6 +179,11 @@
 .sp-plate { width: fit-content; max-width: 100%; }
 .sp-plate .plate-clip > img { width: auto; max-width: 100%; max-height: 88vh; max-height: 88svh; }
 .sp-two .sp-plate { margin: 0 auto; }
+/* Dimensions connues au build : le cadre prend sa taille finale avant le
+   chargement (sinon il se réduit à un petit carré vide). Mêmes limites que
+   ci-dessus : la colonne, 88 % de l'écran en hauteur, la taille du fichier. */
+.sp-one .sp-sized, .sp-two .sp-sized { width: min(100%, var(--w), calc(88vh * var(--ratio))); width: min(100%, var(--w), calc(88svh * var(--ratio))); }
+.sp-sized .plate-clip > img { width: 100%; max-height: none; }
 .sp-one { width: min(100%, 58vw); margin: 0 0 12vh; }
 .sp-one--right { margin-left: auto; }
 .sp-two { display: grid; grid-template-columns: 1fr 1fr; gap: 6vw; align-items: start; margin-bottom: 12vh; }

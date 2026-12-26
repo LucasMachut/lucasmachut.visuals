@@ -69,8 +69,8 @@ export default function SerieBody({ s, next, p, base = '', ui = UI_PT }) {
           {groups.map((g, gi) => (
             <div key={gi} className={g.layout}>
               {g.photos.map((ph) => (
-                <button key={ph.index} className="plate sp-plate" data-lb={ph.index} data-edit={`photos.${ph.index}`}
-                  style={isMontage(ph) && ph.w ? { '--ratio': ph.w / ph.h } : undefined}
+                <button key={ph.index} className={`plate sp-plate${ph.w ? ' sp-sized' : ''}`} data-lb={ph.index} data-edit={`photos.${ph.index}`}
+                  style={ph.w ? { '--ratio': ph.w / ph.h, '--w': `${ph.w}px` } : undefined}
                   aria-label={`${s.title}, ${ui.photo} ${ph.index + 1}`}>
                   <span className="plate-line" />
                   <span className="plate-clip"><img data-drift src={ph.src} alt={ph.alt} width={ph.w} height={ph.h} loading="lazy" decoding="async" /></span>
