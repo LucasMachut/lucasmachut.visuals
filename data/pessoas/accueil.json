@@ -404,14 +404,14 @@
         }
       },
       {
-        "src": "/photos/accueil/abraco-pb.jpg",
+        "src": "/photos/accueil/evento-balthazar-noite-16-sur-38-mxm54n8h.webp",
         "crop": {
           "desktop": {
             "x": 0.5,
-            "y": 0.5
+            "y": 0
           },
           "mobile": {
-            "x": 0.841,
+            "x": 0.732,
             "y": 0.5
           }
         }
