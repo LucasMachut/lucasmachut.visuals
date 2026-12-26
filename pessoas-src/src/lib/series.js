@@ -24,7 +24,26 @@ export function publishedSeries(lang = 'pt') {
 // réserve la place de l'image avant son chargement et la page ne saute plus.
 const SITE = fileURLToPath(new URL('../../../', import.meta.url));
 function withSizes(s) {
-  return { ...s, photos: s.photos.map((p) => ({ ...p, ...jpegSize(p.src) })) };
+  return { ...s, photos: s.photos.map((p) => ({ ...p, ...jpegSize(p.src), ...(p.src_mobile ? { mobile_size: mobileSize(p.src_mobile) } : {}) })) };
+}
+// La version téléphone vient souvent de l'admin, donc en WebP
+function mobileSize(src) {
+  const size = /\.webp$/i.test(src) ? webpSize(src) : jpegSize(src);
+  return size.w ? size : null;
+}
+function webpSize(src) {
+  const file = SITE + decodeURIComponent(src).replace(/^\//, '');
+  if (!existsSync(file)) return {};
+  const fd = openSync(file, 'r');
+  try {
+    const b = Buffer.alloc(30);
+    if (readSync(fd, b, 0, 30, 0) < 30 || b.toString('latin1', 8, 12) !== 'WEBP') return {};
+    const type = b.toString('latin1', 12, 16);
+    if (type === 'VP8 ') return { w: b.readUInt16LE(26) & 0x3FFF, h: b.readUInt16LE(28) & 0x3FFF };
+    if (type === 'VP8X') return { w: b.readUIntLE(24, 3) + 1, h: b.readUIntLE(27, 3) + 1 };
+    if (type === 'VP8L') { const v = b.readUInt32LE(21); return { w: (v & 0x3FFF) + 1, h: ((v >>> 14) & 0x3FFF) + 1 }; }
+    return {};
+  } finally { closeSync(fd); }
 }
 function jpegSize(src) {
   const file = SITE + decodeURIComponent(src).replace(/^\//, '');

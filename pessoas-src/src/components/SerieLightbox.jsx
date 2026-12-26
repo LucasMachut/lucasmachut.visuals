@@ -3,6 +3,7 @@
 // Gestes : glisser gauche/droite (pointer events, marche au doigt), flèches,
 // clavier ← → ; fermer par ✕, Échap ou un glissement vers le bas.
 import { useEffect, useRef, useState } from 'react';
+import { pick } from './Pic.jsx';
 
 export default function SerieLightbox({ photos, labels }) {
   const [i, setI] = useState(-1);
@@ -50,7 +51,7 @@ export default function SerieLightbox({ photos, labels }) {
   return (
     <div className="lb" role="dialog" aria-modal="true" aria-label={labels.dialog}>
       <div className="lb-stage" onPointerDown={down} onPointerUp={up} onPointerCancel={() => (start.current = null)}>
-        <img key={p.src} className="lb-img" src={p.src} alt={p.alt} draggable="false" />
+        <img key={p.src} className="lb-img" src={pick(p.src, p.src_mobile)} alt={p.alt} draggable="false" />
       </div>
       <button className="lb-close" onClick={() => setI(-1)} aria-label={labels.close}>
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"><path d="M5 5l14 14M19 5L5 19" /></svg>

@@ -568,6 +568,8 @@ export default function AdminApp() {
   } else if (e && e.kind === 'photos' && serie) {
     panel = <PhotosPanel s={serie} index={e.index} src={src} onS={(x) => setDoc(sPath, x)}
       onIndex={(i) => setEditing({ kind: 'photos', index: i })} onClose={() => setEditing(null)}
+      onFile={async (f) => (await addPhotos([f], `photos/series/${where.slug}`))[0]}
+      onMobile={(photo, key) => setDoc(sPath, (cur) => ({ ...cur, photos: cur.photos.map((x) => (x.src === photo ? { ...x, src_mobile: key } : x)) }))}
       onAdd={async (files, progress) => {
         const stamp = Date.now().toString(36);
         const keys = await addPhotos(files, `photos/series/${where.slug}`, (i) => `${where.slug}-${stamp}-${pad(i + 1)}`, progress);

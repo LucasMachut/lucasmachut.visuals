@@ -31,6 +31,15 @@ export default function SerieBody({ s, next, p, base = '', ui = UI_PT }) {
     if (!montage) beat++;
     i += size;
   }
+  // Le cadre prend les proportions de la photo montrée. Avec une version téléphone,
+  // il a donc deux tailles, choisies en CSS comme la photo (.sp-mob, règle TALL).
+  const frame = (ph) => {
+    if (!ph.w) return {};
+    if (!ph.src_mobile) return { cls: ' sp-sized', style: { '--ratio': ph.w / ph.h, '--w': `${ph.w}px` } };
+    if (!ph.mobile_size) return {};
+    const m = ph.mobile_size;
+    return { cls: ' sp-sized sp-mob', style: { '--ratio-d': ph.w / ph.h, '--w-d': `${ph.w}px`, '--ratio-m': m.w / m.h, '--w-m': `${m.w}px` } };
+  };
   const filmPoster = (s.photos[Math.floor(s.photos.length / 2)] || {}).src || s.hero;
 
   return (
@@ -69,11 +78,11 @@ export default function SerieBody({ s, next, p, base = '', ui = UI_PT }) {
           {groups.map((g, gi) => (
             <div key={gi} className={g.layout}>
               {g.photos.map((ph) => (
-                <button key={ph.index} className={`plate sp-plate${ph.w ? ' sp-sized' : ''}`} data-lb={ph.index} data-edit={`photos.${ph.index}`}
-                  style={ph.w ? { '--ratio': ph.w / ph.h, '--w': `${ph.w}px` } : undefined}
+                <button key={ph.index} className={`plate sp-plate${frame(ph).cls || ''}`} data-lb={ph.index} data-edit={`photos.${ph.index}`}
+                  style={frame(ph).style}
                   aria-label={`${s.title}, ${ui.photo} ${ph.index + 1}`}>
                   <span className="plate-line" />
-                  <span className="plate-clip"><img data-drift src={ph.src} alt={ph.alt} width={ph.w} height={ph.h} loading="lazy" decoding="async" /></span>
+                  <span className="plate-clip"><Pic data-drift src={ph.src} mobile={ph.src_mobile} mobileSize={ph.mobile_size} alt={ph.alt} width={ph.w} height={ph.h} loading="lazy" /></span>
                 </button>
               ))}
             </div>

@@ -21,7 +21,7 @@
    met l'image à 1.15 pour la faire dériver : retiré). */
 .plate { position: relative; display: block; }
 .plate-clip { display: block; position: relative; overflow: hidden; border-radius: 4px; }
-.plate-clip > img { display: block; width: 100%; height: auto; }
+.plate-clip img { display: block; width: 100%; height: auto; }
 .plate-line {
   display: block; position: absolute; inset: -10px; z-index: 2; pointer-events: none;
   border: 1px solid var(--line); border-radius: 4px;
@@ -177,13 +177,16 @@
 /* Une photo verticale ne dépasse pas l'écran : elle rapetisse en entier
    (88vh de haut au plus) et le cadre se resserre autour d'elle. */
 .sp-plate { width: fit-content; max-width: 100%; }
-.sp-plate .plate-clip > img { width: auto; max-width: 100%; max-height: 88vh; max-height: 88svh; }
+.sp-plate .plate-clip img { width: auto; max-width: 100%; max-height: 88vh; max-height: 88svh; }
 .sp-two .sp-plate { margin: 0 auto; }
+/* Photo avec sa version téléphone : le cadre suit celle qui est montrée (TALL, Pic.jsx) */
+.sp-mob { --ratio: var(--ratio-d); --w: var(--w-d); }
+@media (max-aspect-ratio: 1/1) { .sp-mob { --ratio: var(--ratio-m); --w: var(--w-m); } }
 /* Dimensions connues au build : le cadre prend sa taille finale avant le
    chargement (sinon il se réduit à un petit carré vide). Mêmes limites que
    ci-dessus : la colonne, 88 % de l'écran en hauteur, la taille du fichier. */
 .sp-one .sp-sized, .sp-two .sp-sized { width: min(100%, var(--w), calc(88vh * var(--ratio))); width: min(100%, var(--w), calc(88svh * var(--ratio))); }
-.sp-sized .plate-clip > img { width: 100%; max-height: none; }
+.sp-sized .plate-clip img { width: 100%; max-height: none; }
 .sp-one { width: min(100%, 58vw); margin: 0 0 12vh; }
 .sp-one--right { margin-left: auto; }
 .sp-two { display: grid; grid-template-columns: 1fr 1fr; gap: 6vw; align-items: start; margin-bottom: 12vh; }
@@ -198,7 +201,7 @@
    l'écran chacun ; sur un écran étroit, c'est la largeur qui limite. */
 .sp-stack { margin-bottom: 6vh; }
 .sp-stack .sp-plate { margin: 0 auto; width: min(100%, calc(90vh * var(--ratio, .8))); width: min(100%, calc(90svh * var(--ratio, .8))); }
-.sp-stack .plate-clip > img { width: 100%; max-height: none; }
+.sp-stack .plate-clip img { width: 100%; max-height: none; }
 
 /* ---------- Série suivante ---------- */
 .sn { padding-top: 6vh; padding-bottom: 16vh; border-top: 1px solid var(--line); }

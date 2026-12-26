@@ -54,10 +54,10 @@ function PhotoCard({ slide, n, src, open, onOpen, onChange, onRemove, onFiles })
               );
             })}
           </div>
-          <MobilePick value={slide.src_mobile} src={src} busy={busy} onFile={(f) => file(f, takeMobile)} onKey={takeMobile}
-            onClear={() => onChange((x) => ({ ...x, src_mobile: undefined }))} />
         </>
       )}
+      <MobilePick value={slide.src_mobile} src={src} busy={busy} onFile={(f) => file(f, takeMobile)} onKey={takeMobile}
+        onClear={() => onChange((x) => ({ ...x, src_mobile: undefined }))} />
     </div>
   );
 }

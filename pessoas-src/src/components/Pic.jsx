@@ -9,12 +9,13 @@ export const isTall = () => typeof matchMedia !== 'undefined' && matchMedia(TALL
 // La bonne photo pour l'écran du moment (WebGL : hero, tombée de la nuit)
 export const pick = (desktop, mobile) => (mobile && isTall() ? mobile : desktop);
 
-export default function Pic({ src, mobile, className, alt = '', style, loading, decoding = 'async', fetchpriority, ...rest }) {
+// mobileSize : { w, h } de la version téléphone, pour réserver sa place avant le chargement
+export default function Pic({ src, mobile, mobileSize, className, alt = '', style, loading, decoding = 'async', fetchpriority, ...rest }) {
   const img = <img className={className} src={src} alt={alt} style={style} loading={loading} decoding={decoding} fetchpriority={fetchpriority} {...rest} />;
   if (!mobile || mobile === src) return img;
   return (
     <picture style={{ display: 'contents' }}>
-      <source media={TALL} srcSet={mobile} />
+      <source media={TALL} srcSet={mobile} width={mobileSize && mobileSize.w} height={mobileSize && mobileSize.h} />
       {img}
     </picture>
   );

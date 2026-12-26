@@ -4,6 +4,7 @@
 // shared : en FR et EN, le bloc « communs aux trois langues » ; le panneau ne
 // montre alors que ses textes, le reste se change en PT.
 import { useRef, useState } from 'react';
+import { MobilePick } from './Editor.jsx';
 import { LibraryPick } from './Library.jsx';
 import Sortable from './Sortable.jsx';
 
@@ -182,9 +183,12 @@ export function SerieHeroPanel({ s, tipos = [], src, onS, onPhoto, onClose, shar
   );
 }
 
-// Photos d'une série : ordre, retirer, ajouter, couverture, hero
-export function PhotosPanel({ s, index, src, onS, onAdd, onIndex, onClose }) {
+// Photos d'une série : ordre, retirer, ajouter, couverture, hero, photo téléphone.
+// onFile(f) : prépare une photo de l'appareil et renvoie son adresse (rien si illisible) ;
+// onMobile(photo, adresse) : sa version téléphone, ou undefined pour l'enlever.
+export function PhotosPanel({ s, index, src, onS, onAdd, onFile, onMobile, onIndex, onClose }) {
   const [busy, setBusy] = useState('');
+  const [busyM, setBusyM] = useState(false);
   const move = (from, to) => {
     const next = s.photos.slice();
     const [it] = next.splice(from, 1);
@@ -206,6 +210,11 @@ export function PhotosPanel({ s, index, src, onS, onAdd, onIndex, onClose }) {
               {s.hero === cur.src ? 'C\'est le hero' : 'Prendre comme hero'}
             </button>
           </div>
+          <MobilePick value={cur.src_mobile} src={src} busy={busyM} onKey={(k) => onMobile(cur.src, k)} onClear={() => onMobile(cur.src, undefined)}
+            onFile={async (f) => {
+              setBusyM(true);
+              try { const k = await onFile(f); if (k) onMobile(cur.src, k); } finally { setBusyM(false); }
+            }} />
         </div>
       )}
       <div className="adm-group">
