@@ -47,6 +47,40 @@ RewriteRule ^parador/?$             /lugares/portfolio [R=301,L]
 RewriteRule ^bolhas-arpoador/?$         /arpoador [R=301,L]
 RewriteRule ^(en|fr)/bolhas-arpoador/?$ /$1/arpoador [R=301,L]
 
+# 2c. Photos rangées dans un seul dossier, photos/ (12.2026). Les anciennes
+#     adresses renvoient vers la nouvelle, seulement si l'ancien fichier
+#     n'est plus là : une adresse qui marche encore n'est jamais touchée.
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^Projets-web/Fotos/bolhas-arpoador/(?:destaque/)?([^/]+)$ /photos/series/arpoador/$1 [R=301,L]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^Projets-web/Fotos/site/([^/]+)$ /photos/accueil/$1 [R=301,L]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^Projets-web/Fotos/(forro|teresopolis|hoteis)/(?:destaque/)?([^/]+)$ /photos/reserve/$1/$2 [R=301,L]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^Projets-web/Fotos/([^/]+)/(?:destaque/)?([^/]+)$ /photos/series/$1/$2 [R=301,L]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^Projets-web/Fotos/([^/]+)$ /photos/reserve/$1 [R=301,L]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^Projets-web/Villa.Egeu/([^/]+)$ /photos/hotels/villa-egeu/$1 [R=301,L]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^Projets-web/Villa.Balthazar/([^/]+)$ /photos/hotels/villa-balthazar/$1 [R=301,L]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^Projets-web/Sempre.Vivo/([^/]+)$ /photos/hotels/sempre-vivo/$1 [R=301,L]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^photos/lugares/([^/]+)$ /photos/hotels/page-hotels/$1 [R=301,L]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^photos/le-regard/(?:mesa/|tirages/)?(abraco-pb|autorretrato|bolhas-salto|casal-deitado|casamento|chave-porta|dunas-bracos|ensaio|hero-corpo-mar|lucas-e-richard|retiro|tango-casal|tango-danca)\.jpg$ /photos/accueil/$1.jpg [R=301,L]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^photos/le-regard/(.+)$ /photos/reserve/ancien-accueil/$1 [R=301,L]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^photos/hero-piscine\.jpg$ /photos/hotels/page-hotels/hero-piscine.jpg [R=301,L]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^photos/hero-poster\.jpg$ /photos/accueil/hero-poster.jpg [R=301,L]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^photos/(lucas|regard)\.jpg$ /photos/reserve/$1.jpg [R=301,L]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^photos/(Logo.blanc.casse\.png|logo-lucas-machut-fonce\.png|leti\.jpg|lucas_foto\.jpg|richard_endormi\.jpg|richard_miroir\.jpg)$ /photos/marque/$1 [R=301,L]
+
 # 3. Internally serve the .html file when a clean URL is requested
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteCond %{REQUEST_FILENAME}\.html -f

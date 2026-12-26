@@ -6,8 +6,8 @@
   "tipos": ["festivais"],
   "location": "Rio de Janeiro, RJ",
   "year": "2026",
-  "cover": "/Projets-web/Fotos/aniversario-no-barco/destaque/aniversario-no-barco-04.jpg",
-  "hero": "/Projets-web/Fotos/aniversario-no-barco/destaque/aniversario-no-barco-15.jpg",
+  "cover": "/photos/series/aniversario-no-barco/aniversario-no-barco-04.jpg",
+  "hero": "/photos/series/aniversario-no-barco/aniversario-no-barco-15.jpg",
   "lede": "De um ano inteiro, a memória guarda pouco. Fica o que a gente viveu sonhando de olhos abertos. Talvez fazer aniversário seja isso. Contar o que ficou. E com quem. E seguir praticando o Amor.",
   "film": {
     "video": "",
@@ -18,35 +18,35 @@
   "layout": "planches",
   "photos": [
     {
-      "src": "/Projets-web/Fotos/aniversario-no-barco/aniversario-no-barco-planche-01.jpg",
+      "src": "/photos/series/aniversario-no-barco/aniversario-no-barco-planche-01.jpg",
       "alt": ""
     },
     {
-      "src": "/Projets-web/Fotos/aniversario-no-barco/aniversario-no-barco-planche-02.jpg",
+      "src": "/photos/series/aniversario-no-barco/aniversario-no-barco-planche-02.jpg",
       "alt": ""
     },
     {
-      "src": "/Projets-web/Fotos/aniversario-no-barco/aniversario-no-barco-planche-03.jpg",
+      "src": "/photos/series/aniversario-no-barco/aniversario-no-barco-planche-03.jpg",
       "alt": ""
     },
     {
-      "src": "/Projets-web/Fotos/aniversario-no-barco/aniversario-no-barco-planche-04.jpg",
+      "src": "/photos/series/aniversario-no-barco/aniversario-no-barco-planche-04.jpg",
       "alt": ""
     },
     {
-      "src": "/Projets-web/Fotos/aniversario-no-barco/aniversario-no-barco-planche-05.jpg",
+      "src": "/photos/series/aniversario-no-barco/aniversario-no-barco-planche-05.jpg",
       "alt": ""
     },
     {
-      "src": "/Projets-web/Fotos/aniversario-no-barco/aniversario-no-barco-planche-06.jpg",
+      "src": "/photos/series/aniversario-no-barco/aniversario-no-barco-planche-06.jpg",
       "alt": ""
     },
     {
-      "src": "/Projets-web/Fotos/aniversario-no-barco/aniversario-no-barco-planche-07.jpg",
+      "src": "/photos/series/aniversario-no-barco/aniversario-no-barco-planche-07.jpg",
       "alt": ""
     },
     {
-      "src": "/Projets-web/Fotos/aniversario-no-barco/aniversario-no-barco-planche-08.jpg",
+      "src": "/photos/series/aniversario-no-barco/aniversario-no-barco-planche-08.jpg",
       "alt": ""
     }
   ]

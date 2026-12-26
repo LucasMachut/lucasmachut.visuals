@@ -1024,7 +1024,7 @@ body:not(:has(.hero, .project-hero)) .header:not(.scrolled) .nav__lang-link + .n
 .s-regard {
   position: relative;
   background-color: #1F1812;
-  background-image: url('../photos/le-regard/chave-porta.jpg');
+  background-image: url('../photos/accueil/chave-porta.jpg');
   background-size: 70% auto;
   background-position: center;
   background-repeat: no-repeat;

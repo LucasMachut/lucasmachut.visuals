@@ -6,8 +6,8 @@
   "tipos": ["ensaios", "viagens"],
   "location": "Itaúnas, ES",
   "year": "",
-  "cover": "/Projets-web/Fotos/dunas-itaunas/destaque/dunas-itaunas-08.jpg",
-  "hero": "/Projets-web/Fotos/dunas-itaunas/destaque/dunas-itaunas-08.jpg",
+  "cover": "/photos/series/dunas-itaunas/dunas-itaunas-08.jpg",
+  "hero": "/photos/series/dunas-itaunas/dunas-itaunas-08.jpg",
   "lede": "",
   "film": {
     "video": "",
@@ -17,67 +17,67 @@
   "videos": [],
   "photos": [
     {
-      "src": "/Projets-web/Fotos/dunas-itaunas/dunas-itaunas-01.jpg",
+      "src": "/photos/series/dunas-itaunas/dunas-itaunas-01.jpg",
       "alt": ""
     },
     {
-      "src": "/Projets-web/Fotos/dunas-itaunas/dunas-itaunas-03.jpg",
+      "src": "/photos/series/dunas-itaunas/dunas-itaunas-03.jpg",
       "alt": ""
     },
     {
-      "src": "/Projets-web/Fotos/dunas-itaunas/dunas-itaunas-04.jpg",
+      "src": "/photos/series/dunas-itaunas/dunas-itaunas-04.jpg",
       "alt": ""
     },
     {
-      "src": "/Projets-web/Fotos/dunas-itaunas/dunas-itaunas-08.jpg",
+      "src": "/photos/series/dunas-itaunas/dunas-itaunas-08.jpg",
       "alt": ""
     },
     {
-      "src": "/Projets-web/Fotos/dunas-itaunas/dunas-itaunas-11.jpg",
+      "src": "/photos/series/dunas-itaunas/dunas-itaunas-11.jpg",
       "alt": ""
     },
     {
-      "src": "/Projets-web/Fotos/dunas-itaunas/dunas-itaunas-13.jpg",
+      "src": "/photos/series/dunas-itaunas/dunas-itaunas-13.jpg",
       "alt": ""
     },
     {
-      "src": "/Projets-web/Fotos/dunas-itaunas/dunas-itaunas-17.jpg",
+      "src": "/photos/series/dunas-itaunas/dunas-itaunas-17.jpg",
       "alt": ""
     },
     {
-      "src": "/Projets-web/Fotos/dunas-itaunas/dunas-itaunas-20.jpg",
+      "src": "/photos/series/dunas-itaunas/dunas-itaunas-20.jpg",
       "alt": ""
     },
     {
-      "src": "/Projets-web/Fotos/dunas-itaunas/dunas-itaunas-21.jpg",
+      "src": "/photos/series/dunas-itaunas/dunas-itaunas-21.jpg",
       "alt": ""
     },
     {
-      "src": "/Projets-web/Fotos/dunas-itaunas/dunas-itaunas-22.jpg",
+      "src": "/photos/series/dunas-itaunas/dunas-itaunas-22.jpg",
       "alt": ""
     },
     {
-      "src": "/Projets-web/Fotos/dunas-itaunas/dunas-itaunas-24.jpg",
+      "src": "/photos/series/dunas-itaunas/dunas-itaunas-24.jpg",
       "alt": ""
     },
     {
-      "src": "/Projets-web/Fotos/dunas-itaunas/dunas-itaunas-27.jpg",
+      "src": "/photos/series/dunas-itaunas/dunas-itaunas-27.jpg",
       "alt": ""
     },
     {
-      "src": "/Projets-web/Fotos/dunas-itaunas/dunas-itaunas-28.jpg",
+      "src": "/photos/series/dunas-itaunas/dunas-itaunas-28.jpg",
       "alt": ""
     },
     {
-      "src": "/Projets-web/Fotos/dunas-itaunas/dunas-itaunas-31.jpg",
+      "src": "/photos/series/dunas-itaunas/dunas-itaunas-31.jpg",
       "alt": ""
     },
     {
-      "src": "/Projets-web/Fotos/dunas-itaunas/dunas-itaunas-34.jpg",
+      "src": "/photos/series/dunas-itaunas/dunas-itaunas-34.jpg",
       "alt": ""
     },
     {
-      "src": "/Projets-web/Fotos/dunas-itaunas/dunas-itaunas-36.jpg",
+      "src": "/photos/series/dunas-itaunas/dunas-itaunas-36.jpg",
       "alt": ""
     }
   ]

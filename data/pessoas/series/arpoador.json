@@ -6,12 +6,12 @@
   "tipos": ["viagens"],
   "location": "Rio de Janeiro, RJ",
   "year": "2026",
-  "cover": "/Projets-web/Fotos/arpoador/destaque/arpoador-08.jpg",
-  "hero": "/Projets-web/Fotos/arpoador/arpoador-25-hero.jpg",
+  "cover": "/photos/series/arpoador/arpoador-08.jpg",
+  "hero": "/photos/series/arpoador/arpoador-25-hero.jpg",
   "lede": "No fim da tarde, no Arpoador, alguém solta bolhas de sabão e a praia inteira para um instante. Crianças correm atrás, estranhos riem juntos, o Dois Irmãos fica do outro lado da bolha. Nada foi combinado: eu só estava lá, perto o bastante para guardar o que durou poucos segundos.",
   "film": {
     "video": "",
-    "poster": "/Projets-web/Fotos/arpoador/arpoador-36.jpg",
+    "poster": "/photos/series/arpoador/arpoador-36.jpg",
     "label": ""
   },
   "videos": [
@@ -28,187 +28,187 @@
   ],
   "photos": [
     {
-      "src": "/Projets-web/Fotos/arpoador/arpoador-planche-01.jpg",
+      "src": "/photos/series/arpoador/arpoador-planche-01.jpg",
       "alt": "",
       "planche": true
     },
     {
-      "src": "/Projets-web/Fotos/arpoador/arpoador-planche-02.jpg",
+      "src": "/photos/series/arpoador/arpoador-planche-02.jpg",
       "alt": "",
       "planche": true
     },
     {
-      "src": "/Projets-web/Fotos/arpoador/arpoador-planche-03.jpg",
+      "src": "/photos/series/arpoador/arpoador-planche-03.jpg",
       "alt": "",
       "planche": true
     },
     {
-      "src": "/Projets-web/Fotos/arpoador/arpoador-planche-04.jpg",
+      "src": "/photos/series/arpoador/arpoador-planche-04.jpg",
       "alt": "",
       "planche": true
     },
     {
-      "src": "/Projets-web/Fotos/arpoador/arpoador-planche-05.jpg",
+      "src": "/photos/series/arpoador/arpoador-planche-05.jpg",
       "alt": "",
       "planche": true
     },
     {
-      "src": "/Projets-web/Fotos/arpoador/arpoador-planche-06.jpg",
+      "src": "/photos/series/arpoador/arpoador-planche-06.jpg",
       "alt": "",
       "planche": true
     },
     {
-      "src": "/Projets-web/Fotos/arpoador/arpoador-planche-07.jpg",
+      "src": "/photos/series/arpoador/arpoador-planche-07.jpg",
       "alt": "",
       "planche": true
     },
     {
-      "src": "/Projets-web/Fotos/arpoador/arpoador-planche-08.jpg",
+      "src": "/photos/series/arpoador/arpoador-planche-08.jpg",
       "alt": "",
       "planche": true
     },
     {
-      "src": "/Projets-web/Fotos/bolhas-arpoador/bolhas-arpoador-17.jpg",
+      "src": "/photos/series/arpoador/bolhas-arpoador-17.jpg",
       "alt": ""
     },
     {
-      "src": "/Projets-web/Fotos/bolhas-arpoador/bolhas-arpoador-16.jpg",
+      "src": "/photos/series/arpoador/bolhas-arpoador-16.jpg",
       "alt": ""
     },
     {
-      "src": "/Projets-web/Fotos/bolhas-arpoador/bolhas-arpoador-15.jpg",
+      "src": "/photos/series/arpoador/bolhas-arpoador-15.jpg",
       "alt": ""
     },
     {
-      "src": "/Projets-web/Fotos/bolhas-arpoador/bolhas-arpoador-14.jpg",
+      "src": "/photos/series/arpoador/bolhas-arpoador-14.jpg",
       "alt": ""
     },
     {
-      "src": "/Projets-web/Fotos/bolhas-arpoador/bolhas-arpoador-13.jpg",
+      "src": "/photos/series/arpoador/bolhas-arpoador-13.jpg",
       "alt": ""
     },
     {
-      "src": "/Projets-web/Fotos/bolhas-arpoador/bolhas-arpoador-12.jpg",
+      "src": "/photos/series/arpoador/bolhas-arpoador-12.jpg",
       "alt": ""
     },
     {
-      "src": "/Projets-web/Fotos/bolhas-arpoador/bolhas-arpoador-11.jpg",
+      "src": "/photos/series/arpoador/bolhas-arpoador-11.jpg",
       "alt": ""
     },
     {
-      "src": "/Projets-web/Fotos/bolhas-arpoador/bolhas-arpoador-10.jpg",
+      "src": "/photos/series/arpoador/bolhas-arpoador-10.jpg",
       "alt": ""
     },
     {
-      "src": "/Projets-web/Fotos/bolhas-arpoador/bolhas-arpoador-09.jpg",
+      "src": "/photos/series/arpoador/bolhas-arpoador-09.jpg",
       "alt": ""
     },
     {
-      "src": "/Projets-web/Fotos/bolhas-arpoador/bolhas-arpoador-08.jpg",
+      "src": "/photos/series/arpoador/bolhas-arpoador-08.jpg",
       "alt": ""
     },
     {
-      "src": "/Projets-web/Fotos/bolhas-arpoador/bolhas-arpoador-07.jpg",
+      "src": "/photos/series/arpoador/bolhas-arpoador-07.jpg",
       "alt": ""
     },
     {
-      "src": "/Projets-web/Fotos/bolhas-arpoador/bolhas-arpoador-06.jpg",
+      "src": "/photos/series/arpoador/bolhas-arpoador-06.jpg",
       "alt": ""
     },
     {
-      "src": "/Projets-web/Fotos/bolhas-arpoador/bolhas-arpoador-05.jpg",
+      "src": "/photos/series/arpoador/bolhas-arpoador-05.jpg",
       "alt": ""
     },
     {
-      "src": "/Projets-web/Fotos/bolhas-arpoador/bolhas-arpoador-04.jpg",
+      "src": "/photos/series/arpoador/bolhas-arpoador-04.jpg",
       "alt": ""
     },
     {
-      "src": "/Projets-web/Fotos/bolhas-arpoador/bolhas-arpoador-03.jpg",
+      "src": "/photos/series/arpoador/bolhas-arpoador-03.jpg",
       "alt": ""
     },
     {
-      "src": "/Projets-web/Fotos/bolhas-arpoador/bolhas-arpoador-02.jpg",
+      "src": "/photos/series/arpoador/bolhas-arpoador-02.jpg",
       "alt": ""
     },
     {
-      "src": "/Projets-web/Fotos/bolhas-arpoador/bolhas-arpoador-01.jpg",
+      "src": "/photos/series/arpoador/bolhas-arpoador-01.jpg",
       "alt": ""
     },
     {
-      "src": "/Projets-web/Fotos/arpoador/arpoador-37.jpg",
+      "src": "/photos/series/arpoador/arpoador-37.jpg",
       "alt": ""
     },
     {
-      "src": "/Projets-web/Fotos/arpoador/arpoador-36.jpg",
+      "src": "/photos/series/arpoador/arpoador-36.jpg",
       "alt": ""
     },
     {
-      "src": "/Projets-web/Fotos/arpoador/arpoador-32.jpg",
+      "src": "/photos/series/arpoador/arpoador-32.jpg",
       "alt": ""
     },
     {
-      "src": "/Projets-web/Fotos/arpoador/arpoador-31.jpg",
+      "src": "/photos/series/arpoador/arpoador-31.jpg",
       "alt": ""
     },
     {
-      "src": "/Projets-web/Fotos/arpoador/arpoador-28.jpg",
+      "src": "/photos/series/arpoador/arpoador-28.jpg",
       "alt": ""
     },
     {
-      "src": "/Projets-web/Fotos/arpoador/arpoador-27.jpg",
+      "src": "/photos/series/arpoador/arpoador-27.jpg",
       "alt": ""
     },
     {
-      "src": "/Projets-web/Fotos/arpoador/arpoador-24.jpg",
+      "src": "/photos/series/arpoador/arpoador-24.jpg",
       "alt": ""
     },
     {
-      "src": "/Projets-web/Fotos/arpoador/arpoador-23.jpg",
+      "src": "/photos/series/arpoador/arpoador-23.jpg",
       "alt": ""
     },
     {
-      "src": "/Projets-web/Fotos/arpoador/arpoador-20.jpg",
+      "src": "/photos/series/arpoador/arpoador-20.jpg",
       "alt": ""
     },
     {
-      "src": "/Projets-web/Fotos/arpoador/arpoador-19.jpg",
+      "src": "/photos/series/arpoador/arpoador-19.jpg",
       "alt": ""
     },
     {
-      "src": "/Projets-web/Fotos/arpoador/arpoador-17.jpg",
+      "src": "/photos/series/arpoador/arpoador-17.jpg",
       "alt": ""
     },
     {
-      "src": "/Projets-web/Fotos/arpoador/arpoador-16.jpg",
+      "src": "/photos/series/arpoador/arpoador-16.jpg",
       "alt": ""
     },
     {
-      "src": "/Projets-web/Fotos/arpoador/arpoador-14.jpg",
+      "src": "/photos/series/arpoador/arpoador-14.jpg",
       "alt": ""
     },
     {
-      "src": "/Projets-web/Fotos/arpoador/arpoador-12.jpg",
+      "src": "/photos/series/arpoador/arpoador-12.jpg",
       "alt": ""
     },
     {
-      "src": "/Projets-web/Fotos/arpoador/arpoador-08.jpg",
+      "src": "/photos/series/arpoador/arpoador-08.jpg",
       "alt": ""
     },
     {
-      "src": "/Projets-web/Fotos/arpoador/arpoador-07.jpg",
+      "src": "/photos/series/arpoador/arpoador-07.jpg",
       "alt": ""
     },
     {
-      "src": "/Projets-web/Fotos/arpoador/arpoador-04.jpg",
+      "src": "/photos/series/arpoador/arpoador-04.jpg",
       "alt": ""
     },
     {
-      "src": "/Projets-web/Fotos/arpoador/arpoador-03.jpg",
+      "src": "/photos/series/arpoador/arpoador-03.jpg",
       "alt": ""
     },
     {
-      "src": "/Projets-web/Fotos/arpoador/arpoador-02.jpg",
+      "src": "/photos/series/arpoador/arpoador-02.jpg",
       "alt": ""
     }
   ]

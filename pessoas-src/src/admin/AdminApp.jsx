@@ -207,7 +207,7 @@ export default function AdminApp() {
   const [menu, setMenu] = useState(false);
   const [confirm, setConfirm] = useState(null);    // 'publish' | 'reset'
   const [status, setStatus] = useState('');
-  const [urls, setUrls] = useState({});            // '/Projets-web/…' → image locale (photos pas encore publiées)
+  const [urls, setUrls] = useState({});            // '/photos/…' → image locale (photos pas encore publiées)
   const blobs = useRef({});
   const timers = useRef({});
   const staleRef = useRef([]);   // brouillons d'ancien format, commencés avant une mise à jour du site
@@ -348,7 +348,7 @@ export default function AdminApp() {
     const taken = new Set([...t.series, ...RESERVED]);
     for (let n = 2; taken.has(slug); n++) slug = `${photos.slug(title)}-${n}`;
     const stamp = Date.now().toString(36);
-    const keys = await addPhotos(files, `Projets-web/Fotos/${slug}`, (i) => `${slug}-${pad(i + 1)}-${stamp}`, progress);
+    const keys = await addPhotos(files, `photos/series/${slug}`, (i) => `${slug}-${pad(i + 1)}-${stamp}`, progress);
     const s = {
       slug, title, eyebrow: '', type: '', tipos: [], location: '', year: String(new Date().getFullYear()),
       cover: keys[0] || '', hero: keys[0] || '', lede: '',
@@ -500,7 +500,7 @@ export default function AdminApp() {
   } else if (e && e.kind === 'hero' && serie) {
     panel = <SerieHeroPanel s={serie} tipos={t.tipos} src={src} onS={onView(sPath)} onClose={() => setEditing(null)}
       shared={!pt && <Shared onPt={toPt} />}
-      onPhoto={async (f, field = 'hero') => { const [key] = await addPhotos([f], `Projets-web/Fotos/${where.slug}`); setField(sPath, field, key); }} />;
+      onPhoto={async (f, field = 'hero') => { const [key] = await addPhotos([f], `photos/series/${where.slug}`); setField(sPath, field, key); }} />;
   } else if (e && e.kind === 'photos' && serie && !pt) {
     panel = <SharedPanel title="Photos de la série" onPt={toPt} onClose={() => setEditing(null)} />;
   } else if (e && e.kind === 'photos' && serie) {
@@ -508,7 +508,7 @@ export default function AdminApp() {
       onIndex={(i) => setEditing({ kind: 'photos', index: i })} onClose={() => setEditing(null)}
       onAdd={async (files, progress) => {
         const stamp = Date.now().toString(36);
-        const keys = await addPhotos(files, `Projets-web/Fotos/${where.slug}`, (i) => `${where.slug}-${stamp}-${pad(i + 1)}`, progress);
+        const keys = await addPhotos(files, `photos/series/${where.slug}`, (i) => `${where.slug}-${stamp}-${pad(i + 1)}`, progress);
         setDocs((d) => {
           const cur = d[sPath].data;
           const data = { ...cur, photos: [...cur.photos, ...keys.map((k) => ({ src: k, alt: '' }))] };

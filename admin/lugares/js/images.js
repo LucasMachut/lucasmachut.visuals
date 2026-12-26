@@ -4,7 +4,7 @@
 
 import * as store from './store.js';
 
-export const FOLDER = 'Projets-web/Fotos';
+export const FOLDER = 'photos/hotels/page-hotels';
 const MAX = 2000;
 
 export function slug(s) {

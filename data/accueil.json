@@ -10,11 +10,11 @@
       {
         "alt": "Véu preto ao vento, na areia",
         "cadrage": "53% 45%",
-        "foto": "photos/le-regard/veu-preto-praia.jpg"
+        "foto": "photos/reserve/ancien-accueil/veu-preto-praia.jpg"
       }
     ],
     "foto_telefone": {
-      "foto": "photos/le-regard/mobile/m-01.jpg",
+      "foto": "photos/reserve/ancien-accueil/mobile/m-01.jpg",
       "alt": "Autorretrato no espelho, câmera na mão",
       "viseur": "14% 18% 44% 18%"
     }
@@ -25,22 +25,22 @@
       {
         "alt": "Abraço, preto e branco",
         "cadrage": "69% 28%",
-        "foto": "photos/le-regard/abraco-pb.jpg"
+        "foto": "photos/accueil/abraco-pb.jpg"
       },
       {
-        "foto": "photos/le-regard/casal-deitado.jpg",
+        "foto": "photos/accueil/casal-deitado.jpg",
         "alt": "Casal deitado, um beijo na testa",
         "cadrage": "50% 50%"
       }
     ],
     "foto_telefone": {
-      "foto": "photos/le-regard/mobile/m-02.jpg",
+      "foto": "photos/reserve/ancien-accueil/mobile/m-02.jpg",
       "alt": "Abraço, preto e branco",
       "viseur": "10% 16% 50% 22%"
     },
     "serie_telefone": [
       {
-        "foto": "photos/le-regard/mobile/q/casal.jpg",
+        "foto": "photos/reserve/ancien-accueil/mobile/q/casal.jpg",
         "alt": "Casal deitado, um beijo na testa"
       }
     ]
@@ -49,13 +49,13 @@
     "texto": "Cada pessoa carrega o seu próprio mundo, a sua maneira de enxergar a vida.\nQuando filmo ou fotografo, não estou só fazendo imagens: tento transmitir esse mundo, o que se passa dentro da pessoa naquele instante.\n\nSabendo que a gente nunca entra por completo no mundo do outro.\n*A imagem é uma tentativa de ponte entre nossos mundos.*",
     "fotos_grande": [
       {
-        "foto": "photos/le-regard/dois-olhares.jpg",
+        "foto": "photos/reserve/ancien-accueil/dois-olhares.jpg",
         "alt": "Dois rostos lado a lado, muito perto",
         "cadrage": "56% 46%"
       }
     ],
     "foto_telefone": {
-      "foto": "photos/le-regard/mobile/m-03.jpg",
+      "foto": "photos/reserve/ancien-accueil/mobile/m-03.jpg",
       "alt": "Flor branca junto à boca",
       "viseur": "8% 24% 60% 24%"
     },
@@ -67,40 +67,40 @@
       {
         "alt": "Flor branca junto à boca",
         "cadrage": "66% 23%",
-        "foto": "photos/le-regard/flor-branca.jpg"
+        "foto": "photos/reserve/ancien-accueil/flor-branca.jpg"
       },
       {
-        "foto": "photos/le-regard/silhueta-flores.jpg",
+        "foto": "photos/reserve/ancien-accueil/silhueta-flores.jpg",
         "alt": "Silhueta de costas com flores vermelhas",
         "cadrage": "54% 46%"
       },
       {
-        "foto": "photos/le-regard/bracos-palmeiras.jpg",
+        "foto": "photos/reserve/ancien-accueil/bracos-palmeiras.jpg",
         "alt": "Braços abertos sob as palmeiras",
         "cadrage": "64% 48%"
       },
       {
-        "foto": "photos/le-regard/rosto-agua.jpg",
+        "foto": "photos/reserve/ancien-accueil/rosto-agua.jpg",
         "alt": "Rosto na superfície da água",
         "cadrage": "50% 44%"
       }
     ],
     "foto_telefone": {
-      "foto": "photos/le-regard/mobile/m-04.jpg",
+      "foto": "photos/reserve/ancien-accueil/mobile/m-04.jpg",
       "alt": "Silhueta de costas com flores vermelhas",
       "viseur": "14% 22% 46% 30%"
     },
     "serie_telefone": [
       {
-        "foto": "photos/le-regard/mobile/q/veu.jpg",
+        "foto": "photos/reserve/ancien-accueil/mobile/q/veu.jpg",
         "alt": "Véu preto ao vento, na areia"
       },
       {
-        "foto": "photos/le-regard/mobile/q/palmeiras.jpg",
+        "foto": "photos/reserve/ancien-accueil/mobile/q/palmeiras.jpg",
         "alt": "Braços abertos sob as palmeiras"
       },
       {
-        "foto": "photos/le-regard/mobile/q/agua.jpg",
+        "foto": "photos/reserve/ancien-accueil/mobile/q/agua.jpg",
         "alt": "Rosto na superfície da água"
       }
     ]
@@ -111,31 +111,31 @@
       {
         "alt": "Crianças brincando com bolhas de sabão no Arpoador",
         "cadrage": "64% 42%",
-        "foto": "/Projets-web/Fotos/bolhasarpoador2-3-sur-17.webp"
+        "foto": "/photos/reserve/bolhasarpoador2-3-sur-17.webp"
       },
       {
-        "foto": "photos/le-regard/areia-maos.jpg",
+        "foto": "photos/reserve/ancien-accueil/areia-maos.jpg",
         "alt": "Areia escorrendo entre as mãos",
         "cadrage": "58% 50%"
       },
       {
         "alt": "Mão adormecida sobre o lençol, anel",
         "cadrage": "38% 60%",
-        "foto": "photos/le-regard/anel-cama.jpg"
+        "foto": "photos/reserve/ancien-accueil/anel-cama.jpg"
       }
     ],
     "foto_telefone": {
-      "foto": "photos/le-regard/mobile/v/maos-agua.jpg",
+      "foto": "photos/reserve/ancien-accueil/mobile/v/maos-agua.jpg",
       "alt": "Mãos tocando a água no crepúsculo",
       "viseur": "30% 20% 36% 20%"
     },
     "serie_telefone": [
       {
-        "foto": "/Projets-web/Fotos/img_5748.webp",
+        "foto": "/photos/reserve/img_5748.webp",
         "alt": "Areia escorrendo entre as mãos"
       },
       {
-        "foto": "/Projets-web/Fotos/img_5719.webp",
+        "foto": "/photos/reserve/img_5719.webp",
         "alt": "Mão adormecida sobre o lençol, anel"
       }
     ]
@@ -144,33 +144,33 @@
     "titulo": "No fundo, nunca foi sobre como a gente aparece, *e sim sobre quem a gente é*.",
     "fotos_grande": [
       {
-        "foto": "photos/le-regard/bandeira-riso.jpg",
+        "foto": "photos/reserve/ancien-accueil/bandeira-riso.jpg",
         "alt": "Riso sob a bandeira ao sol",
         "cadrage": "50% 40%"
       },
       {
-        "foto": "photos/le-regard/chapeu-verde.jpg",
+        "foto": "photos/reserve/ancien-accueil/chapeu-verde.jpg",
         "alt": "Chapéu de palha e folhagem",
         "cadrage": "60% 40%"
       },
       {
-        "foto": "photos/le-regard/lampada-bar.jpg",
+        "foto": "photos/reserve/ancien-accueil/lampada-bar.jpg",
         "alt": "Copo e abajur, fim de noite",
         "cadrage": "56% 50%"
       }
     ],
     "foto_telefone": {
-      "foto": "photos/le-regard/mobile/v/bandeira.jpg",
+      "foto": "photos/reserve/ancien-accueil/mobile/v/bandeira.jpg",
       "alt": "Riso sob a bandeira ao sol",
       "viseur": "8% 22% 58% 26%"
     },
     "serie_telefone": [
       {
-        "foto": "photos/le-regard/mobile/q/chapeu.jpg",
+        "foto": "photos/reserve/ancien-accueil/mobile/q/chapeu.jpg",
         "alt": "Chapéu de palha e folhagem"
       },
       {
-        "foto": "photos/le-regard/mobile/q/lampada.jpg",
+        "foto": "photos/reserve/ancien-accueil/mobile/q/lampada.jpg",
         "alt": "Copo e abajur, fim de noite"
       }
     ]
@@ -178,7 +178,7 @@
   "respiracao": {
     "fotos_grande": [
       {
-        "foto": "photos/le-regard/riso-pedras.jpg",
+        "foto": "photos/reserve/ancien-accueil/riso-pedras.jpg",
         "alt": "Riso de braços abertos entre as pedras",
         "cadrage": "44% 44%"
       }
@@ -187,12 +187,12 @@
   "autorretrato": {
     "fotos_grande": [
       {
-        "foto": "photos/le-regard/autorretrato.jpg",
+        "foto": "photos/accueil/autorretrato.jpg",
         "alt": "Autorretrato no espelho, câmera na mão",
         "cadrage": "50% 44%"
       },
       {
-        "foto": "photos/le-regard/janela-montanha.jpg",
+        "foto": "photos/reserve/ancien-accueil/janela-montanha.jpg",
         "alt": "De costas na janela, a montanha atrás do vidro",
         "cadrage": "54% 50%"
       }
@@ -201,27 +201,27 @@
   "album": {
     "tirages": [
       {
-        "foto": "photos/le-regard/mobile/v/t-olhares.jpg",
+        "foto": "photos/reserve/ancien-accueil/mobile/v/t-olhares.jpg",
         "alt": "Dois rostos lado a lado, muito perto",
         "sens": "h"
       },
       {
-        "foto": "photos/le-regard/mobile/v/t-janela.jpg",
+        "foto": "photos/reserve/ancien-accueil/mobile/v/t-janela.jpg",
         "alt": "De costas na janela, a montanha atrás do vidro",
         "sens": "v"
       },
       {
-        "foto": "photos/le-regard/mobile/v/t-pedras.jpg",
+        "foto": "photos/reserve/ancien-accueil/mobile/v/t-pedras.jpg",
         "alt": "Riso de braços abertos entre as pedras",
         "sens": "h"
       },
       {
-        "foto": "photos/le-regard/mobile/v/t-homem.jpg",
+        "foto": "photos/reserve/ancien-accueil/mobile/v/t-homem.jpg",
         "alt": "Retrato ao pé das pedras, camisa preta",
         "sens": "v"
       },
       {
-        "foto": "photos/le-regard/mobile/v/t-mar.jpg",
+        "foto": "photos/reserve/ancien-accueil/mobile/v/t-mar.jpg",
         "alt": "Um corpo deitado na espuma, ao pé da falésia",
         "sens": "h"
       }
@@ -246,13 +246,13 @@
     "texto": "Mesmo ali eu procuro vida: uma presença, um movimento, alguém que faz o espaço respirar.",
     "fotos_grande": [
       {
-        "foto": "photos/le-regard/chave-porta.jpg",
+        "foto": "photos/accueil/chave-porta.jpg",
         "alt": "Uma presença num quarto de hotel",
         "cadrage": "52% 50%"
       }
     ],
     "foto_telefone": {
-      "foto": "photos/le-regard/mobile/m-09-hoteis.jpg",
+      "foto": "photos/reserve/ancien-accueil/mobile/m-09-hoteis.jpg",
       "alt": "Uma presença num quarto de hotel",
       "viseur": "44% 30% 28% 22%"
     }
@@ -261,13 +261,13 @@
     "titulo": "Tudo começa com *uma conversa*.",
     "fotos_grande": [
       {
-        "foto": "photos/le-regard/hero-corpo-mar.jpg",
+        "foto": "photos/accueil/hero-corpo-mar.jpg",
         "alt": "Um corpo deitado na espuma, ao pé da falésia",
         "cadrage": "55% 90%"
       }
     ],
     "foto_telefone": {
-      "foto": "photos/le-regard/mobile/m-10-contato.jpg",
+      "foto": "photos/reserve/ancien-accueil/mobile/m-10-contato.jpg",
       "alt": "Flores na mão, à beira do mar",
       "viseur": "30% 10% 36% 40%"
     }

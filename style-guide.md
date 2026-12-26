@@ -164,7 +164,7 @@ Texte du paragraphe…
 
 ## 8. Logo
 
-- Fichier source web : `photos/Logo blanc casse.png` (logo blanc cassé sur fond sombre).
+- Fichier source web : `photos/marque/Logo blanc casse.png` (logo blanc cassé sur fond sombre).
 - Sur fond clair PDF : version sombre `#1F1812` à exporter, ou texte « Lucas Machut » composé en Newsreader 400 + « VISUALS » en Inter Tight 500 majuscules letter-spacing 0.22 em juste en dessous.
 - Taille minimum lisible : 24 mm de large sur A4.
 

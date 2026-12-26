@@ -1,7 +1,7 @@
 """Compress photos for the web.
 
 Reads JPG/JPEG files from Site/Projets/<sub>/ and writes optimized versions
-to Site/Projets-web/<sub>/ — same filenames, but resized to MAX_DIM and
+to Site/photos/ (see DESTINATIONS) — same filenames, but resized to MAX_DIM and
 re-encoded at QUALITY. Originals are never touched.
 
 Skips files that already exist in the output (so re-runs only process new
@@ -26,7 +26,15 @@ EXTENSIONS = {".jpg", ".jpeg"}
 
 SITE_DIR = Path(__file__).resolve().parent.parent
 SRC_ROOT = SITE_DIR / "Projets"
-DST_ROOT = SITE_DIR / "Projets-web"
+DST_ROOT = SITE_DIR / "photos"
+
+# Dossier de Projets/ -> dossier de photos/. Un dossier absent de cette liste
+# (série retirée, par exemple) n'est jamais envoyé vers le site.
+DESTINATIONS = {
+    "Villa Balthazar": "hotels/villa-balthazar",
+    "Fotos/bolhas-arpoador": "series/arpoador",
+    "Fotos/teresopolis": "reserve/teresopolis",
+}
 
 
 def human_bytes(n: int) -> str:
@@ -70,7 +78,10 @@ def main() -> int:
     for src in SRC_ROOT.rglob("*"):
         if src.is_file() and src.suffix.lower() in EXTENSIONS:
             rel = src.relative_to(SRC_ROOT)
-            dst = DST_ROOT / rel
+            folder = DESTINATIONS.get(rel.parent.as_posix())
+            if folder is None:
+                continue
+            dst = DST_ROOT / folder / rel.name
             photos.append((src, dst))
 
     if not photos:

@@ -78,8 +78,9 @@ def main():
             ]
             print('  %-14s %d en vitrine' % (serie.get('slug', '?'), len(names)))
         else:
-            serie.pop('destaque', None)
-            print('  %-14s pas de dossier destaque, on garde les premières'
+            # Depuis le rangement dans photos/ (12.2026), plus de dossier
+            # `destaque` : la liste déjà inscrite dans fotos.json fait foi.
+            print('  %-14s pas de dossier destaque, liste inchangée'
                   % serie.get('slug', '?'))
 
     with io.open('data/fotos.json', 'w', encoding='utf-8') as fh:

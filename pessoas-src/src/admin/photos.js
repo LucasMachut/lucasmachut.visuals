@@ -2,7 +2,7 @@
 // (IndexedDB) jusqu'à « Publier », puis envoyées dans le même commit.
 // Réduction seulement : 2000 px au plus, aucun filtre, aucun grain ajouté.
 
-export const FOLDER = 'Projets-web/Fotos/site';
+export const FOLDER = 'photos/accueil';
 const MAX = 2000;
 const DB = 'lm-admin-pessoas';
 const STORE = 'photos';
@@ -51,7 +51,7 @@ export function slug(s) {
 // Une photo du téléphone (souvent 5 à 15 Mo) → WebP (JPEG si le navigateur ne
 // sait pas écrire le WebP), 2000 px au plus sur le grand côté.
 // folder / name : rangement choisi (une nouvelle série range ses photos dans
-// son propre dossier) ; sinon Projets-web/Fotos/site/<nom du fichier>-<horodatage>.
+// son propre dossier) ; sinon photos/accueil/<nom du fichier>-<horodatage>.
 export async function prepare(file, folder = FOLDER, name = null) {
   let bmp;
   try { bmp = await createImageBitmap(file, { imageOrientation: 'from-image' }); }

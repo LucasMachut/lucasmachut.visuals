@@ -42,7 +42,7 @@
     }
   ],
   "hero": {
-    "photo": "/photos/le-regard/hero-corpo-mar.jpg",
+    "photo": "/photos/accueil/hero-corpo-mar.jpg",
     "eyebrow": "Fotógrafo e filmmaker · Rio de Janeiro",
     "name": [
       "Lucas",
@@ -109,7 +109,7 @@
   "film_dia": {
     "video": "/videos/header_scroll.mp4",
     "video_mobile": "/videos/header_mobile.mp4",
-    "poster": "/photos/hero-poster.jpg",
+    "poster": "/photos/accueil/hero-poster.jpg",
     "chapters": [
       {
         "kicker": "Um gesto",
@@ -158,7 +158,7 @@
     }
   },
   "quem": {
-    "photo": "/photos/le-regard/lucas-e-richard.jpg",
+    "photo": "/photos/accueil/lucas-e-richard.jpg",
     "eyebrow": "II · Quem fotografa",
     "lines": [
       [
@@ -182,7 +182,7 @@
     "caption": "Com o Richard, em Búzios",
     "alt": "Lucas e Richard sentados na areia, se olhando e rindo, de mãos entrelaçadas",
     "mirror": {
-      "photo": "/photos/le-regard/autorretrato.jpg",
+      "photo": "/photos/accueil/autorretrato.jpg",
       "alt": "Autorretrato no espelho, câmera na mão"
     }
   },
@@ -205,7 +205,7 @@
       {
         "title": "Casamentos e elopements",
         "text": "O dia inteiro sem pose, do primeiro abraço à última música.",
-        "photo": "/photos/le-regard/tirages/casamento.jpg",
+        "photo": "/photos/accueil/casamento.jpg",
         "link": {
           "label": "Ver trabalhos",
           "href": "/portfolio?tipo=casamentos"
@@ -214,7 +214,7 @@
       {
         "title": "Festivais e eventos",
         "text": "Flash, teleobjetiva e atenção: as interações que ninguém vê.",
-        "photo": "/photos/le-regard/mesa/tango-danca.jpg",
+        "photo": "/photos/accueil/tango-danca.jpg",
         "link": {
           "label": "Ver trabalhos",
           "href": "/portfolio?tipo=festivais"
@@ -223,7 +223,7 @@
       {
         "title": "Ensaios e retratos",
         "text": "Casais, famílias, o corpo livre. Na natureza, em movimento.",
-        "photo": "/photos/le-regard/tirages/ensaio.jpg",
+        "photo": "/photos/accueil/ensaio.jpg",
         "link": {
           "label": "Ver trabalhos",
           "href": "/portfolio?tipo=ensaios"
@@ -236,7 +236,7 @@
       {
         "title": "Retiros e viagens",
         "text": "Experiências, aventura, o lugar com gente dentro.",
-        "photo": "/photos/le-regard/tirages/retiro.jpg",
+        "photo": "/photos/accueil/retiro.jpg",
         "link": {
           "label": "Ver trabalhos",
           "href": "/portfolio?tipo=viagens"
@@ -246,8 +246,8 @@
   },
   "noite": {
     "kicker": "IV · Os laços",
-    "day": "/Projets-web/Fotos/site/ensaio-com-meu-amor-1-sur-1-2-mvwwt7jn.webp",
-    "night": "/Projets-web/Fotos/site/ensaio-com-meu-amor-1-sur-1-3-mvwwri9a.webp",
+    "day": "/photos/accueil/ensaio-com-meu-amor-1-sur-1-2-mvwwt7jn.webp",
+    "night": "/photos/accueil/ensaio-com-meu-amor-1-sur-1-3-mvwwri9a.webp",
     "lines": [
       [
         {
@@ -283,7 +283,7 @@
   },
   "film_noite": {
     "video": "",
-    "poster": "/photos/le-regard/mesa/tango-casal.jpg",
+    "poster": "/photos/accueil/tango-casal.jpg",
     "chapters": [
       {
         "kicker": "Os laços",
@@ -314,10 +314,10 @@
     "quote_by": "",
     "slides": [
       {
-        "src": "/photos/le-regard/mesa/tango-casal.jpg"
+        "src": "/photos/accueil/tango-casal.jpg"
       },
       {
-        "src": "/photos/le-regard/abraco-pb.jpg",
+        "src": "/photos/accueil/abraco-pb.jpg",
         "crop": {
           "mobile": {
             "x": 0.841,
@@ -330,7 +330,7 @@
         }
       },
       {
-        "src": "/photos/le-regard/casal-deitado.jpg",
+        "src": "/photos/accueil/casal-deitado.jpg",
         "crop": {
           "mobile": {
             "x": 0.186,
@@ -339,7 +339,7 @@
         }
       },
       {
-        "src": "/photos/le-regard/mesa/bolhas-salto.jpg",
+        "src": "/photos/accueil/bolhas-salto.jpg",
         "crop": {
           "mobile": {
             "x": 0.768,
@@ -352,17 +352,17 @@
         }
       },
       {
-        "src": "/photos/le-regard/mesa/dunas-bracos.jpg",
+        "src": "/photos/accueil/dunas-bracos.jpg",
         "crop": {
           "desktop": {
             "x": 0.5,
             "y": 0.405
           }
         },
-        "src_mobile": "/Projets-web/Fotos/site/9a3a8237-mxmaixou.jpg"
+        "src_mobile": "/photos/accueil/9a3a8237-mxmaixou.jpg"
       },
       {
-        "src": "/Projets-web/Fotos/site/louis-e-marco-1-sur-1-mvwwx46u.webp",
+        "src": "/photos/accueil/louis-e-marco-1-sur-1-mvwwx46u.webp",
         "crop": {
           "mobile": {
             "x": 0.608,
@@ -371,17 +371,17 @@
         }
       },
       {
-        "src": "/Projets-web/Fotos/site/img-5719-mvwx6crx.jpg",
+        "src": "/photos/accueil/img-5719-mvwx6crx.jpg",
         "crop": {
           "mobile": {
             "x": 0.638,
             "y": 0.5
           }
         },
-        "src_mobile": "/Projets-web/Fotos/site/carroussel-1-sur-1-8-mxm5956d.webp"
+        "src_mobile": "/photos/accueil/carroussel-1-sur-1-8-mxm5956d.webp"
       },
       {
-        "src": "/Projets-web/Fotos/site/bolhasarpoador2-5-sur-17-mvxsa4mp.jpg",
+        "src": "/photos/accueil/bolhasarpoador2-5-sur-17-mvxsa4mp.jpg",
         "crop": {
           "desktop": {
             "x": 0.5,
@@ -390,10 +390,10 @@
         }
       },
       {
-        "src": "/Projets-web/Fotos/site/evento-balthazar-noite-1-sur-38-mxm54mxb.webp"
+        "src": "/photos/accueil/evento-balthazar-noite-1-sur-38-mxm54mxb.webp"
       },
       {
-        "src": "/Projets-web/Fotos/site/evento-balthazar-noite-16-sur-38-mxm54n8h.webp",
+        "src": "/photos/accueil/evento-balthazar-noite-16-sur-38-mxm54n8h.webp",
         "crop": {
           "mobile": {
             "x": 0.755,
@@ -402,7 +402,7 @@
         }
       },
       {
-        "src": "/Projets-web/Fotos/site/evento-balthazar-noite-20-sur-38-mxm54njh.webp",
+        "src": "/photos/accueil/evento-balthazar-noite-20-sur-38-mxm54njh.webp",
         "crop": {
           "mobile": {
             "x": 0.2,
@@ -411,7 +411,7 @@
         }
       },
       {
-        "src": "/Projets-web/Fotos/site/evento-balthazar-noite-26-sur-38-mxm54nv3.webp"
+        "src": "/photos/accueil/evento-balthazar-noite-26-sur-38-mxm54nv3.webp"
       }
     ]
   },
@@ -476,7 +476,7 @@
     ],
     "vertical": "obrigado",
     "wordmark": "Lucas Machut",
-    "logo": "/photos/logo-lucas-machut-fonce.png",
+    "logo": "/photos/marque/logo-lucas-machut-fonce.png",
     "bar_left": "© 2026 Lucas Machut · guardar vivo o que passa",
     "bar_right": "Rio de Janeiro · Brasil"
   }

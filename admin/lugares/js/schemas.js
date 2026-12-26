@@ -13,8 +13,6 @@
    objet), soit `field` (chaque élément est une valeur).
    ============================================================ */
 
-import { FOLDER } from './images.js';
-
 const hintTexte = 'Ligne vide = nouveau paragraphe (sur téléphone, le texte se remplace au défilement). ' +
   'Simple retour à la ligne = sur téléphone, la phrase passe en dessous. ' +
   'Une ligne entière *entre astérisques* = italique rose sur téléphone.';
@@ -37,7 +35,7 @@ const accueil = {
   label: 'Accueil — textes et photos',
   file: 'data/accueil.json',
   page: 'index.html',
-  folder: () => FOLDER,
+  folder: () => 'photos/accueil',
   note: 'Un seul texte sert au grand écran et au téléphone. Après « Publier », le site se met à jour en 2 à 4 minutes.',
   fields: [
     { label: 'Ouverture (téléphone)', name: 'abertura', widget: 'object', fields: [
@@ -93,7 +91,7 @@ const fotos = {
   note: 'Ajoute, supprime ou réordonne les séries et leurs photos.',
   folder: (path, data) => {
     const s = data.series && data.series[path[1]];
-    return FOLDER + '/' + ((s && s.slug) || 'serie') + (path[2] === 'destaque' ? '/destaque' : '');
+    return 'photos/series/' + ((s && s.slug) || 'serie');
   },
   fields: [
     { label: 'Séries', name: 'series', widget: 'list', label_singular: 'Série',
