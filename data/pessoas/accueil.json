@@ -158,7 +158,7 @@
     }
   },
   "quem": {
-    "photo": "/photos/accueil/lucas-e-richard.jpg",
+    "photo": "/photos/accueil/lucas-camera.jpg",
     "eyebrow": "II · Quem fotografa",
     "lines": [
       [
@@ -180,10 +180,11 @@
       "Você não precisa saber posar. Eu chego, escuto, e fico por perto."
     ],
     "caption": "",
-    "alt": "Lucas e Richard sentados na areia, se olhando e rindo, de mãos entrelaçadas",
+    "alt": "Lucas sorrindo para quem olha, câmera na mão",
     "mirror": {
-      "photo": "/photos/accueil/img-6397-my4moeen.jpg",
-      "alt": "Autorretrato no espelho, câmera na mão"
+      "photo": "",
+      "alt": "",
+      "caption": ""
     }
   },
   "oferta": {

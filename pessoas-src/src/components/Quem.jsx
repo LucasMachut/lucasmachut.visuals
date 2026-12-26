@@ -1,4 +1,4 @@
-// Quem fotografa (#quem) : qui est Lucas, avec Richard, entre le film et les offres.
+// Quem fotografa (#quem) : Lucas en grand ; une petite photo sous le texte est possible (mirror).
 // Les photos sont montrées entières, jamais recadrées. Même montée des lignes
 // que le manifeste.
 import { useEffect, useRef } from 'react';
@@ -37,7 +37,7 @@ export default function Quem({ data }) {
     <div ref={root} className="quem-inner">
       <figure className="quem-photo">
         <img src={data.photo} alt={data.alt} loading="lazy" decoding="async" data-edit="quem.photo" />
-        <figcaption data-edit="quem.caption">{data.caption}</figcaption>
+        {data.caption && <figcaption data-edit="quem.caption">{data.caption}</figcaption>}
       </figure>
       <div className="quem-head">
         <p className="eyebrow" data-edit="quem.eyebrow"><i />{data.eyebrow}</p>
@@ -45,7 +45,12 @@ export default function Quem({ data }) {
       </div>
       <div className="quem-text">
         {data.paragraphs.map((p, i) => p && <p key={i} data-edit={`quem.paragraphs.${i}`}>{p}</p>)}
-        {mirror && mirror.photo && <img className="quem-mirror" src={mirror.photo} alt={mirror.alt} loading="lazy" decoding="async" data-edit="quem.mirror.photo" />}
+        {mirror && mirror.photo && (
+          <figure className="quem-mirror">
+            <img src={mirror.photo} alt={mirror.alt} loading="lazy" decoding="async" data-edit="quem.mirror.photo" />
+            {mirror.caption && <figcaption data-edit="quem.mirror.caption">{mirror.caption}</figcaption>}
+          </figure>
+        )}
       </div>
     </div>
   );

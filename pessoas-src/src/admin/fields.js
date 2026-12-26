@@ -60,7 +60,7 @@ export function kind(value, path = '') {
 }
 
 const NAMES = {
-  seo: 'Référencement', hero: 'Hero', manifesto: 'Manifeste', film_dia: 'Film du jour', quem: 'Qui photographie', mirror: 'autoportrait', caption: 'légende', oferta: 'Offres',
+  seo: 'Référencement', hero: 'Hero', manifesto: 'Manifeste', film_dia: 'Film du jour', quem: 'Qui photographie', mirror: 'petite photo', caption: 'légende', oferta: 'Offres',
 
   noite: 'Tombée de la nuit', film_noite: 'Film de nuit', fim: 'Pied de page',
   eyebrow: 'surtitre', kicker: 'surtitre', name: 'nom', subline: 'sous-ligne', vertical: 'texte vertical',
