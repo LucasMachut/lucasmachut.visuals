@@ -5,7 +5,7 @@ import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Lines } from './Segments.jsx';
-import { pinPriority, scheduleRefresh } from './scroll.js';
+import { holdOptions, scheduleRefresh } from './scroll.js';
 import { cropFor } from './HomeStage.jsx';
 import Pic, { pick, isTall } from './Pic.jsx';
 
@@ -25,8 +25,7 @@ export default function Nightfall({ data }) {
       sec.style.background = 'var(--terra)';
       gsap.set([kicker, title], { opacity: 1, color: 'var(--creme)' });
     } else {
-      tl = gsap.timeline({ scrollTrigger: { trigger: sec, start: 'top top', end: '+=200%', pin: true, anticipatePin: 1, scrub: 1,
-        refreshPriority: pinPriority(sec) } });
+      tl = gsap.timeline({ scrollTrigger: { ...holdOptions(sec, '+=200%'), scrub: 1 } });
       tl.fromTo(sec.querySelector('.dissolveWrap'), { clipPath: 'inset(11vh 24vw)' }, { clipPath: 'inset(0vh 0vw)', ease: 'none', duration: 40 }, 0)
         .fromTo(kicker, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 8 }, 8)
         .fromTo(title, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 10 }, 10)
@@ -81,10 +80,14 @@ export default function Nightfall({ data }) {
       fit();
       // Photos sans colorSpace, comme au hero : pixels rendus tels quels, sans contraste ajouté.
       const loader = new THREE.TextureLoader();
+      // Premier rendu dès que les deux photos sont là : préparer l'effet et envoyer les
+      // photos à la carte graphique prend du temps, et tombait en plein défilement,
+      // juste avant l'arrivée sur la section.
+      const loaded = () => { fit(); ready = Math.min(2, ready + 1); if (alive && ready === 2) renderer.render(scene, cam); };
       // version téléphone (day_mobile, night_mobile) sur un écran plus haut que large
       const loadBoth = () => {
-        loader.load(pick(data.day, data.day_mobile), (t) => { dUni.uA.value = t; aAsp = t.image.width / t.image.height; fit(); ready = Math.min(2, ready + 1); });
-        loader.load(pick(data.night, data.night_mobile), (t) => { dUni.uB.value = t; bAsp = t.image.width / t.image.height; fit(); ready = Math.min(2, ready + 1); });
+        loader.load(pick(data.day, data.day_mobile), (t) => { dUni.uA.value = t; aAsp = t.image.width / t.image.height; loaded(); });
+        loader.load(pick(data.night, data.night_mobile), (t) => { dUni.uB.value = t; bAsp = t.image.width / t.image.height; loaded(); });
       };
       let tall = isTall();
       loadBoth();
@@ -111,7 +114,7 @@ export default function Nightfall({ data }) {
   }, []);
 
   return (
-    <div className="pin-wrap">
+    <div className="pin-wrap pin-wrap--sticky" style={{ '--pin': 200 }}>
     {/* Enveloppe : l'épinglage glisse la section dans un conteneur ; sans elle, React
         ne la retrouve plus à sa place quand l'admin la remplace, et tout l'écran tombe. */}
       <section id="nightfall" ref={root} className="nightfall" data-pin>

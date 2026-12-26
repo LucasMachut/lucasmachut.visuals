@@ -8,7 +8,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Segments } from './Segments.jsx';
 import Pic, { isTall } from './Pic.jsx';
 import { startsOf } from '../lib/carrousel.js';
-import { pinPriority, scheduleRefresh } from './scroll.js';
+import { holdOptions, scheduleRefresh } from './scroll.js';
 
 const ROMAN = ['Ⅰ', 'Ⅱ', 'Ⅲ', 'Ⅳ', 'Ⅴ', 'Ⅵ', 'Ⅶ', 'Ⅷ'];
 const pad = (n) => String(Math.floor(n)).padStart(2, '0');
@@ -94,12 +94,12 @@ export default function Film({ id, data, variant = 'dia' }) {
 
     let target = 0, cur = 0;
     // Avec une suite de photos, la longueur suit leur nombre (relu à chaque recalcul)
+    // Au téléphone, elle vient de l'enveloppe (--pin, plus bas).
     const pinLen = () => {
-      const base = isMobile ? 250 : variant === 'dia' ? 400 : 350;
       const n = sec.querySelectorAll('.film-slide').length;
-      return `+=${Math.max(base, n * (linked ? READ_LEN : SLIDE_LEN)[isMobile ? 'mobile' : 'desktop'])}%`;
+      return `+=${Math.max(variant === 'dia' ? 400 : 350, n * (linked ? READ_LEN : SLIDE_LEN).desktop)}%`;
     };
-    const tl = gsap.timeline({ scrollTrigger: { trigger: sec, start: 'top top', end: pinLen, pin: true, anticipatePin: 1, scrub: 1, refreshPriority: pinPriority(sec),
+    const tl = gsap.timeline({ scrollTrigger: { ...holdOptions(sec, pinLen), scrub: 1,
       onUpdate: (s) => { target = s.progress; } } });
 
     if (variant === 'dia') {
@@ -236,8 +236,10 @@ export default function Film({ id, data, variant = 'dia' }) {
 
   const night = variant === 'noite';
   const field = night ? 'film_noite' : 'film_dia';
+  // longueur de défilement au téléphone, en % d'écran
+  const pin = Math.max(250, count * (startsOf(data).length ? READ_LEN : SLIDE_LEN).mobile);
   return (
-    <div className="pin-wrap">
+    <div className={`pin-wrap${night || !(data.video || data.video_source) ? ' pin-wrap--sticky' : ''}`} style={{ '--pin': pin }}>
     {/* Enveloppe : l'épinglage glisse la section dans un conteneur ; sans elle, React
         ne la retrouve plus à sa place quand l'admin la remplace, et tout l'écran tombe. */}
       <section id={id} ref={root} className={`film film--${variant}${startsOf(data).length ? ' film--texte' : ''}`} data-pin data-starts={night ? startsOf(data).join() : undefined} data-edit={data.slides && data.slides.length ? `${field}.slides` : `${field}.poster`}>

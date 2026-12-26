@@ -2,6 +2,13 @@
    Valeurs Koisei ; titres en Special Elite réduits de 0,7 comme le manifeste
    pour garder la longueur de ligne d'origine. */
 
+/* ---------- Sections figées au téléphone (scroll.js, holdOptions) ---------- */
+/* L'enveloppe donne la longueur de défilement (--pin, en % d'écran), la section reste collée en haut. */
+@media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
+  .pin-wrap--sticky { height: calc((100 + var(--pin)) * 1vh); height: calc((100 + var(--pin)) * 1lvh); }
+  .pin-wrap--sticky > [data-pin] { position: sticky; top: 0; }
+}
+
 /* ---------- Scroll films (#film1, #film2) ---------- */
 /* Plein écran épinglé : 100lvh, la hauteur de l'écran barre de Safari repliée.
    En 100svh (barre affichée), il restait une bande en bas sur iPhone une fois
@@ -146,7 +153,12 @@
   .gallery-progress { display: none; }
   /* Une offre par écran : la photo bord à bord, la suivante glisse par-dessus.
      68px = hauteur de la nav une fois la page défilée. */
-  .galTrack { display: block; padding: 0; }
+  .galTrack { --hold: 60vh; --hold: 60svh; display: block; padding: 0; }
+  /* Temps d'arrêt : chaque offre reste seule à l'écran le temps de --hold avant que la
+     suivante monte. En margin-top sur la suivante (un margin-bottom la décollerait trop
+     tôt), et ::after pour la dernière. */
+  .galCard + .galCard { margin-top: var(--hold); }
+  .galTrack::after { content: ''; display: block; height: var(--hold); }
   .galCard, .galCard:last-child {
     position: sticky; top: 68px; width: 100%; height: calc(100vh - 68px); height: calc(100svh - 68px);
     padding: 0 0 1.75rem; box-sizing: border-box; display: flex; flex-direction: column; background: var(--lin);
