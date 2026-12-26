@@ -76,7 +76,15 @@
 .heroFade { opacity: 0; }
 @media (max-width: 767px) {
   .hero-vertical { display: none; }
-  .eyebrow-hero { font-size: 13px; letter-spacing: .16em; line-height: 1.6; }
+  /* Téléphone : le nom en très grand sur deux lignes, sur la roche sombre,
+     au-dessus du visage (en bas de l'écran il le cacherait). */
+  .hero-content { position: absolute; top: 31%; left: 0; right: 0; margin: 0; padding: 0 var(--pad); align-items: flex-start; text-align: left; }
+  .eyebrow-hero { margin-bottom: .75rem; font-size: clamp(13px, 4vw, 18px); letter-spacing: 0; line-height: 1.4; text-transform: none; white-space: nowrap; }
+  .hero-name { font-size: 23.5vw; line-height: .95; letter-spacing: -.01em; margin-left: -.03em; }
+  .hero-name .clip { display: block; padding-top: .06em; }
+  .hero-name .clip + .clip { margin-left: 0; }
+  .hero-rule { display: none; }
+  .hero-sub { margin-top: .5rem; letter-spacing: 0; }
 }
 
 /* ---------- Journey : manifeste (#journey) ---------- */

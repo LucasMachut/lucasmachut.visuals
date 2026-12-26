@@ -74,9 +74,11 @@ export default function HomeStage({ hero, edit = false }) {
     }
 
     function heroEntrance() {
+      // téléphone : la photo arrive seule, le nom monte ensuite
+      const wait = isMobile ? .9 : 0;
       if (heroPlane) gsap.fromTo(heroPlane.scale, { x: W * 1.12, y: H * 1.12 }, { x: W, y: H, duration: 2.4, ease: 'power2.out' });
-      gsap.fromTo(el.querySelectorAll('.heroLine'), { yPercent: 110, rotate: 2 }, { yPercent: 0, rotate: 0, duration: 1.1, ease: 'power4.out', stagger: .12, delay: .35 });
-      gsap.fromTo(el.querySelectorAll('.heroFade'), { opacity: 0 }, { opacity: 1, duration: 1, delay: 1, stagger: .1 });
+      gsap.fromTo(el.querySelectorAll('.heroLine'), { yPercent: 110, rotate: 2 }, { yPercent: 0, rotate: 0, duration: 1.1, ease: 'power4.out', stagger: .12, delay: .35 + wait });
+      gsap.fromTo(el.querySelectorAll('.heroFade'), { opacity: 0 }, { opacity: 1, duration: 1, delay: 1 + wait, stagger: .1 });
       if (dustMat) gsap.to(dustMat, { opacity: .8, duration: 1.6, delay: .8 });
     }
 

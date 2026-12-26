@@ -47,16 +47,27 @@ const langs = LANGS.map((l) => ({ l, href: pathIn(l, path), on: l === lang }));
   .nav--night { color: var(--creme); }
   .nav--night.nav--scrolled .nav-shell { background: rgba(46, 38, 32, .82); }
   .nav-mark { font-family: var(--f-title); font-size: 14px; letter-spacing: .2em; }
-  .nav-links { display: flex; align-items: center; gap: 2rem; font-size: 12px; letter-spacing: .12em; }
+  .nav-links { display: flex; align-items: center; gap: 2rem; font-size: 14px; font-weight: 500; letter-spacing: .06em; }
   .nav-pill {
     border: 1px solid rgba(46, 38, 32, .4); border-radius: 9999px; padding: .625rem 1.25rem;
     letter-spacing: .08em; transition: background .35s, color .35s, border-color .35s;
   }
   .nav--night .nav-pill { border-color: rgba(237, 233, 223, .3); }
   .nav-pill:hover { background: var(--terra); color: var(--lin); border-color: var(--terra); }
+  /* Sur une photo : crème plein, un peu plus grand et plus gras, avec l'ombre serrée
+     du texte du hero (pas de voile sur la photo). La pilule est pleine : son filet
+     disparaissait sur le sable. */
+  .nav--night .nav-mark, .nav--night .nav-links > a:not(.nav-pill), .nav--night .nav-links .nav-langs {
+    text-shadow: 0 0 1px rgba(46, 38, 32, .9), 0 0 6px rgba(46, 38, 32, .75), 0 0 14px rgba(46, 38, 32, .6), 0 0 28px rgba(46, 38, 32, .45);
+  }
+  .nav--night .nav-burger svg { filter: drop-shadow(0 0 1px rgba(46, 38, 32, .9)) drop-shadow(0 0 5px rgba(46, 38, 32, .7)); }
+  .nav--night .nav-pill { background: var(--creme); border-color: var(--creme); color: var(--terra); }
+  .nav--night .nav-pill:hover { background: var(--terra); border-color: var(--terra); color: var(--creme); }
+  .nav.is-open .nav-mark { text-shadow: none; }
+  .nav.is-open .nav-burger svg { filter: none; }
   /* PT · FR · EN : petites lettres, la langue active soulignée terracotta */
-  .nav-langs { display: inline-flex; align-items: center; gap: .55rem; font-family: var(--f-ui, 'Space Grotesk', sans-serif); font-size: 11px; letter-spacing: .14em; }
-  .nav-lang { opacity: .6; padding: .25rem 0; border-bottom: 1px solid transparent; transition: opacity .3s; }
+  .nav-langs { display: inline-flex; align-items: center; gap: .55rem; font-family: var(--f-ui, 'Space Grotesk', sans-serif); font-size: 13px; letter-spacing: .08em; }
+  .nav-lang { opacity: .85; padding: .25rem 0; border-bottom: 1px solid transparent; transition: opacity .3s; }
   .nav-lang:hover { opacity: 1; }
   .nav-lang.is-on { opacity: 1; border-bottom-color: var(--terracotta); }
   .nav-sep { opacity: .5; }

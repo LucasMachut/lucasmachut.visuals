@@ -35,7 +35,10 @@ export default function Oferta({ data }) {
       });
     };
 
-    if (reduced || isMobile) {
+    // Téléphone : une offre par écran, chaque carte recouvre la précédente (CSS, position: sticky)
+    if (isMobile) return undefined;
+
+    if (reduced) {
       track.classList.add('is-swipe');
       const onSwipe = () => {
         const max = track.scrollWidth - track.clientWidth;

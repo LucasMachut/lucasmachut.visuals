@@ -145,6 +145,7 @@
     ],
     "frames": {
       "path": "/videos/header_scroll_frames/f-{n}.jpg",
+      "path_tall": "/videos/header_scroll_frames_tall/f-{n}.webp",
       "count": 172,
       "duration": 14.3
     }

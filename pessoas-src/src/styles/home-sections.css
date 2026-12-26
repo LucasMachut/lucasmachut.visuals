@@ -43,7 +43,12 @@
 .film-track { position: relative; flex: 1; height: 1px; background: rgba(237, 233, 223, .25); }
 .filmBar { position: absolute; inset: 0; background: var(--creme); transform: scaleX(0); transform-origin: left; }
 .filmTime { font-size: 12px; letter-spacing: .1em; font-variant-numeric: tabular-nums; color: rgba(237, 233, 223, .8); }
-@media (max-width: 767px) { .film-roman { display: none; } }
+@media (max-width: 767px) {
+  .film-roman { display: none; }
+  /* Film du jour : la phrase en bas et en grand, le geste reste visible */
+  .film--dia .chapter { justify-content: flex-end; align-items: flex-start; text-align: left; padding: 0 var(--pad) 6.5rem; }
+  .film--dia .chapter-title { font-size: clamp(2rem, 9.6vw, 3rem); line-height: 1.08; }
+}
 
 /* ---------- Offres : galerie horizontale (#gallery) ---------- */
 .gallery { position: relative; z-index: 20; background: var(--lin); overflow: hidden; }
@@ -97,8 +102,25 @@
 @media (max-width: 767px) {
   .gallery-hint { display: none; }
   /* pas d'épinglage au téléphone : la section prend sa hauteur, le titre ne passe plus sous la nav */
-  .gallery-inner { height: auto; padding: 6rem 0 3rem; }
-  .galCard { --sq: 74vw; }
+  .gallery { overflow: visible; }
+  .gallery-inner { display: block; height: auto; padding: 6rem 0 0; }
+  .gallery-title { font-size: clamp(2.2rem, 10.5vw, 3.2rem); line-height: 1.05; }
+  .gallery-progress { display: none; }
+  /* Une offre par écran : la photo bord à bord, la suivante glisse par-dessus.
+     68px = hauteur de la nav une fois la page défilée. */
+  .galTrack { display: block; padding: 0; }
+  .galCard, .galCard:last-child {
+    position: sticky; top: 68px; width: 100%; height: calc(100vh - 68px); height: calc(100svh - 68px);
+    padding: 0 0 1.75rem; box-sizing: border-box; display: flex; flex-direction: column; background: var(--lin);
+  }
+  .galFrame { flex: 1; min-height: 0; width: 100%; height: auto; margin: 0 0 1.5rem; }
+  .galLine { display: none; }
+  .galClip { border-radius: 0; }
+  .galNum { display: none; }
+  .galCard-title { margin: 0; padding: 0 var(--pad); font-size: clamp(1.7rem, 7.8vw, 2.4rem); line-height: 1.1; }
+  .galCard-text { margin-top: .6rem; padding: 0 var(--pad); font-size: 17px; line-height: 1.45; }
+  .galCard-link { align-self: flex-start; margin: .5rem var(--pad) 0; padding: .75rem 0; font-size: 14px; letter-spacing: .04em; }
+  .galCard-link::after { bottom: .5rem; transform: scaleX(1); }
 }
 
 /* ---------- Tombée de la nuit (#nightfall) ---------- */

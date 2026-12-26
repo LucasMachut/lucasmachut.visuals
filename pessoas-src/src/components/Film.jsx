@@ -96,7 +96,9 @@ export default function Film({ id, data, variant = 'dia' }) {
       onSize = size;
       addEventListener('resize', size);
       imgs = new Array(fr.count);
-      const url = (i) => fr.path.replace('{n}', String(i + 1).padStart(3, '0'));
+      // téléphone tenu droit : images 9:16 recadrées plan par plan, quand le film en a
+      const path = (fr.path_tall && isTall()) ? fr.path_tall : fr.path;
+      const url = (i) => path.replace('{n}', String(i + 1).padStart(3, '0'));
       const load = () => {
         const order = [];
         for (let i = 0; i < fr.count; i += 4) order.push(i);
