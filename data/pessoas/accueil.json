@@ -101,6 +101,7 @@
   },
   "film_dia": {
     "video": "/videos/header_scroll.mp4",
+    "video_mobile": "/videos/header_mobile.mp4",
     "poster": "/photos/hero-poster.jpg",
     "chapters": [
       {
@@ -145,7 +146,6 @@
     ],
     "frames": {
       "path": "/videos/header_scroll_frames/f-{n}.jpg",
-      "path_tall": "/videos/header_scroll_frames_tall/f-{n}.webp",
       "count": 172,
       "duration": 14.3
     }

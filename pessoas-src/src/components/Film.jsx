@@ -31,6 +31,34 @@ export default function Film({ id, data, variant = 'dia' }) {
     const ch = sec.querySelectorAll('.chapter'), roms = sec.querySelectorAll('.romNum');
     const q = sec.querySelector('.quote'), dark = sec.querySelector('.filmDark');
 
+    // Téléphone, film du jour (Lucas) : pas de défilement piloté. Le film entier, à
+    // l'horizontale, part seul quand on arrive dessus et s'arrête quand on le quitte ;
+    // les phrases se relaient sous l'image. Si le téléphone refuse la lecture
+    // automatique (économie d'énergie), les boutons du lecteur apparaissent.
+    const simple = sec.querySelector('.film-simple');
+    if (isMobile && simple) {
+      simple.muted = true;
+      simple.setAttribute('muted', '');
+      const say = () => {
+        const i = simple.duration ? Math.min(ch.length - 1, Math.floor(simple.currentTime / simple.duration * ch.length)) : 0;
+        ch.forEach((el, k) => el.classList.toggle('is-on', k === i));
+      };
+      say();
+      simple.addEventListener('timeupdate', say);
+      const src = data.video_source || data.video_mobile || data.video;
+      const near = new IntersectionObserver(([e]) => { if (e.isIntersecting && !simple.src) simple.src = src; }, { rootMargin: '800px' });
+      const seen = new IntersectionObserver(([e]) => {
+        if (e.intersectionRatio >= .5) {
+          if (!simple.src) simple.src = src;
+          if (reduced) simple.controls = true;
+          else simple.play().catch((err) => { if (err.name === 'NotAllowedError') simple.controls = true; });
+        } else simple.pause();
+      }, { threshold: [0, .5] });
+      near.observe(simple);
+      seen.observe(simple);
+      return () => { near.disconnect(); seen.disconnect(); simple.removeEventListener('timeupdate', say); };
+    }
+
     if (reduced) {
       if (video) video.src = data.video_source || data.video;
       gsap.set(ch[0], { autoAlpha: 1 });
@@ -96,9 +124,7 @@ export default function Film({ id, data, variant = 'dia' }) {
       onSize = size;
       addEventListener('resize', size);
       imgs = new Array(fr.count);
-      // téléphone tenu droit : images 9:16 recadrées plan par plan, quand le film en a
-      const path = (fr.path_tall && isTall()) ? fr.path_tall : fr.path;
-      const url = (i) => path.replace('{n}', String(i + 1).padStart(3, '0'));
+      const url = (i) => fr.path.replace('{n}', String(i + 1).padStart(3, '0'));
       const load = () => {
         const order = [];
         for (let i = 0; i < fr.count; i += 4) order.push(i);
@@ -174,6 +200,7 @@ export default function Film({ id, data, variant = 'dia' }) {
                 loading={i < 2 ? 'eager' : 'lazy'} />
             ))
             : <Pic className="film-media" src={data.poster} mobile={data.poster_mobile} />}
+        {!night && (data.video || data.video_source) && <video className="film-simple" poster={data.poster_mobile || data.poster} muted loop playsInline preload="none" />}
         {data.frames && <canvas className="film-media film-canvas" hidden aria-hidden="true" />}
         {night && <div className="filmDark" />}
         {data.chapters.map((c, i) => (

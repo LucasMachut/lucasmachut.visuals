@@ -43,10 +43,19 @@
 .film-track { position: relative; flex: 1; height: 1px; background: rgba(237, 233, 223, .25); }
 .filmBar { position: absolute; inset: 0; background: var(--creme); transform: scaleX(0); transform-origin: left; }
 .filmTime { font-size: 12px; letter-spacing: .1em; font-variant-numeric: tabular-nums; color: rgba(237, 233, 223, .8); }
+.film-simple { display: none; }
 @media (max-width: 767px) {
   .film-roman { display: none; }
-  /* Film du jour : la phrase en bas et en grand, le geste reste visible */
-  .film--dia .chapter { justify-content: flex-end; align-items: flex-start; text-align: left; padding: 0 var(--pad) 6.5rem; }
+  /* Film du jour : une vidéo simple, entière, bord à bord ; la phrase dessous */
+  .film--dia { height: auto; background: var(--lin); display: grid; padding: 1rem 0 2rem; }
+  .film--dia .film-media, .film--dia .film-progress { display: none; }
+  .film--dia .film-simple { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: var(--terra); }
+  .film--dia .chapter {
+    position: static; grid-row: 2; grid-column: 1; justify-content: flex-start; align-items: flex-start; text-align: left;
+    padding: 1.75rem var(--pad) 0; transition: opacity .6s var(--ease), visibility .6s;
+  }
+  .film--dia .chapter.is-on { opacity: 1; visibility: visible; }
+  .film--dia .chapter-kicker, .film--dia .chapter-title { color: var(--terra); text-shadow: none; }
   .film--dia .chapter-title { font-size: clamp(2rem, 9.6vw, 3rem); line-height: 1.08; }
 }
 

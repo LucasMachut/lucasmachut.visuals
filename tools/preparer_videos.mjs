@@ -9,6 +9,7 @@
 //   - suite d'images pour le téléphone : 12 par seconde, 720 px carré
 //     (videos/scroll/<nom>-frames/f-001.jpg…), recadrée au centre qu'elle soit
 //     horizontale ou verticale ;
+//   - vidéo simple et légère pour le téléphone (videos/scroll/<nom>-mobile.mp4) ;
 //   - photo d'attente tirée de la première image (videos/scroll/<nom>-poster.jpg) ;
 // puis le film pointe vers ces fichiers et le fichier d'origine est retiré du
 // dépôt (trop lourd pour être servi). Sans video_source, rien ne se passe.
@@ -43,10 +44,13 @@ for (const key of FILMS) {
     '-g', '5', '-keyint_min', '5', '-sc_threshold', '0', '-bf', '0', '-pix_fmt', 'yuv420p', '-movflags', '+faststart',
     join(dossier, `${nom}.mp4`)]);
   ffmpeg(['-i', source, '-vf', "fps=12,scale='if(gt(a,1),-2,720)':'if(gt(a,1),720,-2)',crop=720:720", '-q:v', '6', join(images, 'f-%03d.jpg')]);
+  ffmpeg(['-i', source, '-an', '-vf', "scale='min(1080,iw)':-2", '-c:v', 'libx264', '-preset', 'slow', '-crf', '25',
+    '-pix_fmt', 'yuv420p', '-movflags', '+faststart', join(dossier, `${nom}-mobile.mp4`)]);
   ffmpeg(['-i', source, '-frames:v', '1', '-vf', "scale='min(1600,iw)':-2", '-q:v', '3', join(dossier, `${nom}-poster.jpg`)]);
 
   const count = readdirSync(images).filter((f) => f.endsWith('.jpg')).length;
   film.video = `/videos/scroll/${nom}.mp4`;
+  film.video_mobile = `/videos/scroll/${nom}-mobile.mp4`;
   film.poster = `/videos/scroll/${nom}-poster.jpg`;
   film.frames = { path: `/videos/scroll/${nom}-frames/f-{n}.jpg`, count, duration: Math.round(duree(join(dossier, `${nom}.mp4`)) * 10) / 10 };
   delete film.video_source;
