@@ -3,7 +3,10 @@
   "title": "Pipa",
   "eyebrow": "Ensaio",
   "type": "Ensaio",
-  "tipos": ["ensaios", "viagens"],
+  "tipos": [
+    "ensaios",
+    "viagens"
+  ],
   "location": "Pipa, RN",
   "year": "",
   "cover": "/Projets-web/Fotos/pipa/destaque/pipa-03.jpg",
@@ -16,14 +19,6 @@
   },
   "videos": [],
   "photos": [
-    {
-      "src": "/Projets-web/Fotos/pipa/pipa-01.jpg",
-      "alt": ""
-    },
-    {
-      "src": "/Projets-web/Fotos/pipa/pipa-02.jpg",
-      "alt": ""
-    },
     {
       "src": "/Projets-web/Fotos/pipa/pipa-03.jpg",
       "alt": ""
@@ -49,15 +44,7 @@
       "alt": ""
     },
     {
-      "src": "/Projets-web/Fotos/pipa/pipa-10.jpg",
-      "alt": ""
-    },
-    {
       "src": "/Projets-web/Fotos/pipa/pipa-11.jpg",
-      "alt": ""
-    },
-    {
-      "src": "/Projets-web/Fotos/pipa/pipa-12.jpg",
       "alt": ""
     },
     {
@@ -73,27 +60,7 @@
       "alt": ""
     },
     {
-      "src": "/Projets-web/Fotos/pipa/pipa-16.jpg",
-      "alt": ""
-    },
-    {
       "src": "/Projets-web/Fotos/pipa/pipa-17.jpg",
-      "alt": ""
-    },
-    {
-      "src": "/Projets-web/Fotos/pipa/pipa-18.jpg",
-      "alt": ""
-    },
-    {
-      "src": "/Projets-web/Fotos/pipa/pipa-19.jpg",
-      "alt": ""
-    },
-    {
-      "src": "/Projets-web/Fotos/pipa/pipa-20.jpg",
-      "alt": ""
-    },
-    {
-      "src": "/Projets-web/Fotos/pipa/pipa-21.jpg",
       "alt": ""
     },
     {
@@ -101,43 +68,7 @@
       "alt": ""
     },
     {
-      "src": "/Projets-web/Fotos/pipa/pipa-23.jpg",
-      "alt": ""
-    },
-    {
-      "src": "/Projets-web/Fotos/pipa/pipa-24.jpg",
-      "alt": ""
-    },
-    {
       "src": "/Projets-web/Fotos/pipa/pipa-25.jpg",
-      "alt": ""
-    },
-    {
-      "src": "/Projets-web/Fotos/pipa/pipa-26.jpg",
-      "alt": ""
-    },
-    {
-      "src": "/Projets-web/Fotos/pipa/pipa-27.jpg",
-      "alt": ""
-    },
-    {
-      "src": "/Projets-web/Fotos/pipa/pipa-28.jpg",
-      "alt": ""
-    },
-    {
-      "src": "/Projets-web/Fotos/pipa/pipa-29.jpg",
-      "alt": ""
-    },
-    {
-      "src": "/Projets-web/Fotos/pipa/pipa-30.jpg",
-      "alt": ""
-    },
-    {
-      "src": "/Projets-web/Fotos/pipa/pipa-31.jpg",
-      "alt": ""
-    },
-    {
-      "src": "/Projets-web/Fotos/pipa/pipa-32.jpg",
       "alt": ""
     },
     {
@@ -149,31 +80,7 @@
       "alt": ""
     },
     {
-      "src": "/Projets-web/Fotos/pipa/pipa-35.jpg",
-      "alt": ""
-    },
-    {
-      "src": "/Projets-web/Fotos/pipa/pipa-36.jpg",
-      "alt": ""
-    },
-    {
-      "src": "/Projets-web/Fotos/pipa/pipa-37.jpg",
-      "alt": ""
-    },
-    {
-      "src": "/Projets-web/Fotos/pipa/pipa-38.jpg",
-      "alt": ""
-    },
-    {
-      "src": "/Projets-web/Fotos/pipa/pipa-39.jpg",
-      "alt": ""
-    },
-    {
       "src": "/Projets-web/Fotos/pipa/pipa-40.jpg",
-      "alt": ""
-    },
-    {
-      "src": "/Projets-web/Fotos/pipa/pipa-41.jpg",
       "alt": ""
     },
     {
