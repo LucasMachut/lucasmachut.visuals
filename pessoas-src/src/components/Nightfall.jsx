@@ -25,7 +25,7 @@ export default function Nightfall({ data }) {
       sec.style.background = 'var(--terra)';
       gsap.set([kicker, title], { opacity: 1, color: 'var(--creme)' });
     } else {
-      tl = gsap.timeline({ scrollTrigger: { ...holdOptions(sec, '+=200%'), scrub: 1 } });
+      tl = gsap.timeline({ scrollTrigger: { ...holdOptions(sec), scrub: 1 } });
       tl.fromTo(sec.querySelector('.dissolveWrap'), { clipPath: 'inset(11vh 24vw)' }, { clipPath: 'inset(0vh 0vw)', ease: 'none', duration: 40 }, 0)
         .fromTo(kicker, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 8 }, 8)
         .fromTo(title, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 10 }, 10)
@@ -114,7 +114,7 @@ export default function Nightfall({ data }) {
   }, []);
 
   return (
-    <div className="pin-wrap pin-wrap--sticky" style={{ '--pin': 200 }}>
+    <div className="pin-wrap pin-wrap--sticky" style={{ '--pin': 200, '--pin-tel': 200 }}>
     {/* Enveloppe : l'épinglage glisse la section dans un conteneur ; sans elle, React
         ne la retrouve plus à sa place quand l'admin la remplace, et tout l'écran tombe. */}
       <section id="nightfall" ref={root} className="nightfall" data-pin>

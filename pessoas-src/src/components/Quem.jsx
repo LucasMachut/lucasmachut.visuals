@@ -5,6 +5,7 @@ import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Lines } from './Segments.jsx';
+import { scheduleRefresh } from './scroll.js';
 
 export default function Quem({ data }) {
   const root = useRef(null);
@@ -17,6 +18,15 @@ export default function Quem({ data }) {
       scrollTrigger: { trigger: title, start: 'top 80%', toggleActions: 'play none none reverse' },
     }));
     return () => tweens.forEach((t) => { t.scrollTrigger && t.scrollTrigger.kill(); t.kill(); });
+  }, []);
+
+  // Les photos entières donnent leur hauteur à la section : chargées dès l'arrivée sur
+  // la page (pas à l'approche), puis recalcul, sinon tout ce qui suit descend d'un
+  // coup et les sections figées démarrent au mauvais endroit.
+  useEffect(() => {
+    const imgs = [...root.current.querySelectorAll('img')];
+    imgs.forEach((im) => { if (im.complete) scheduleRefresh(); else im.addEventListener('load', scheduleRefresh); });
+    return () => imgs.forEach((im) => im.removeEventListener('load', scheduleRefresh));
   }, []);
 
   // Arrivée par le menu depuis une autre page (/#quem) : le film épinglé plus haut
@@ -36,7 +46,7 @@ export default function Quem({ data }) {
   return (
     <div ref={root} className="quem-inner">
       <figure className="quem-photo">
-        <img src={data.photo} alt={data.alt} loading="lazy" decoding="async" data-edit="quem.photo" />
+        <img src={data.photo} alt={data.alt} fetchPriority="low" decoding="async" data-edit="quem.photo" />
         {data.caption && <figcaption data-edit="quem.caption">{data.caption}</figcaption>}
       </figure>
       <div className="quem-head">
@@ -47,7 +57,7 @@ export default function Quem({ data }) {
         {data.paragraphs.map((p, i) => p && <p key={i} data-edit={`quem.paragraphs.${i}`}>{p}</p>)}
         {mirror && mirror.photo && (
           <figure className="quem-mirror">
-            <img src={mirror.photo} alt={mirror.alt} loading="lazy" decoding="async" data-edit="quem.mirror.photo" />
+            <img src={mirror.photo} alt={mirror.alt} fetchPriority="low" decoding="async" data-edit="quem.mirror.photo" />
             {mirror.caption && <figcaption data-edit="quem.mirror.caption">{mirror.caption}</figcaption>}
           </figure>
         )}

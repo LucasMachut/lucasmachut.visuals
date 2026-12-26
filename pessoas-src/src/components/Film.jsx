@@ -93,13 +93,7 @@ export default function Film({ id, data, variant = 'dia' }) {
     const linked = startsOf(data).length > 0;
 
     let target = 0, cur = 0;
-    // Avec une suite de photos, la longueur suit leur nombre (relu à chaque recalcul)
-    // Au téléphone, elle vient de l'enveloppe (--pin, plus bas).
-    const pinLen = () => {
-      const n = sec.querySelectorAll('.film-slide').length;
-      return `+=${Math.max(variant === 'dia' ? 400 : 350, n * (linked ? READ_LEN : SLIDE_LEN).desktop)}%`;
-    };
-    const tl = gsap.timeline({ scrollTrigger: { ...holdOptions(sec, pinLen), scrub: 1,
+    const tl = gsap.timeline({ scrollTrigger: { ...holdOptions(sec), scrub: 1,
       onUpdate: (s) => { target = s.progress; } } });
 
     if (variant === 'dia') {
@@ -236,10 +230,12 @@ export default function Film({ id, data, variant = 'dia' }) {
 
   const night = variant === 'noite';
   const field = night ? 'film_noite' : 'film_dia';
-  // longueur de défilement au téléphone, en % d'écran
-  const pin = Math.max(250, count * (startsOf(data).length ? READ_LEN : SLIDE_LEN).mobile);
+  // Longueur de défilement, en % d'écran ; avec une suite de photos, elle suit leur nombre
+  const len = startsOf(data).length ? READ_LEN : SLIDE_LEN;
+  const pin = { '--pin': Math.max(night ? 350 : 400, count * len.desktop), '--pin-tel': Math.max(250, count * len.mobile) };
+  const simple = !night && (data.video || data.video_source); // au téléphone : vidéo simple, rien de figé
   return (
-    <div className={`pin-wrap${night || !(data.video || data.video_source) ? ' pin-wrap--sticky' : ''}`} style={{ '--pin': pin }}>
+    <div className={`pin-wrap pin-wrap--sticky${simple ? ' pin-wrap--pc' : ''}`} style={pin}>
     {/* Enveloppe : l'épinglage glisse la section dans un conteneur ; sans elle, React
         ne la retrouve plus à sa place quand l'admin la remplace, et tout l'écran tombe. */}
       <section id={id} ref={root} className={`film film--${variant}${startsOf(data).length ? ' film--texte' : ''}`} data-pin data-starts={night ? startsOf(data).join() : undefined} data-edit={data.slides && data.slides.length ? `${field}.slides` : `${field}.poster`}>

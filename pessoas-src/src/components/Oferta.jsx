@@ -7,7 +7,7 @@ import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Segments } from './Segments.jsx';
-import { pinPriority, scheduleRefresh } from './scroll.js';
+import { holdOptions, scheduleRefresh } from './scroll.js';
 import Pic from './Pic.jsx';
 
 const pad = (n) => String(n).padStart(2, '0');
@@ -51,7 +51,7 @@ export default function Oferta({ data }) {
 
     const getDist = () => track.scrollWidth - innerWidth + 48;
     const tw = gsap.to(track, { x: () => -getDist(), ease: 'none',
-      scrollTrigger: { trigger: sec, start: 'top top', end: '+=250%', pin: true, anticipatePin: 1, scrub: 1, invalidateOnRefresh: true, refreshPriority: pinPriority(sec),
+      scrollTrigger: { ...holdOptions(sec), scrub: 1, invalidateOnRefresh: true,
         onUpdate: (s) => paint(s.progress) } });
     paint(0);
     scheduleRefresh();
@@ -59,7 +59,7 @@ export default function Oferta({ data }) {
   }, []);
 
   return (
-    <div className="pin-wrap">
+    <div className="pin-wrap pin-wrap--sticky pin-wrap--pc" style={{ '--pin': 250 }}>
     {/* Enveloppe : l'épinglage glisse la section dans un conteneur ; sans elle, React
         ne la retrouve plus à sa place quand l'admin la remplace, et tout l'écran tombe. */}
       <section id="oferta" ref={root} className="gallery" data-pin>
