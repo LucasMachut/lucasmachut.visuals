@@ -43,11 +43,23 @@
   .tb-lede { justify-self: end; }
 }
 
+/* ---------- Trabalhos : menu des types ---------- */
+.tb-filter { display: flex; flex-wrap: wrap; gap: .5rem 2rem; padding-bottom: 3.5rem; }
+.tb-filter-link {
+  padding: .6rem 0; font-size: 15px; color: var(--ink-2);
+  text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 1px; text-underline-offset: .45em;
+  transition: color .35s, text-decoration-color .35s;
+}
+.tb-filter-link:hover { color: var(--terra); }
+.tb-filter-link[aria-current] { color: var(--terra); text-decoration-color: var(--terracotta); }
+.tb-filter-link:focus-visible { outline: 2px solid var(--terracotta); outline-offset: 4px; }
+.tb-card[hidden] { display: none; }
+
 /* ---------- Trabalhos : grille de cartes ---------- */
 .tb-grid { display: grid; grid-template-columns: 1fr; gap: 9rem 6vw; padding-top: 4rem; padding-bottom: 16vh; }
 @media (min-width: 768px) {
   .tb-grid { grid-template-columns: 1fr 1fr; }
-  .tb-card:nth-child(even) { margin-top: 18vh; }
+  .tb-card--low { margin-top: 18vh; }
 }
 .tb-card { position: relative; }
 .tb-card-link { display: block; }

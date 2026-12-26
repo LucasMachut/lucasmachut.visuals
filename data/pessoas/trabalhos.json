@@ -17,6 +17,13 @@
   ],
   "lede": "Cada série é um lugar e as pessoas que estavam lá. Nada posado: o movimento, o riso, o gesto que passou.",
   "card_link": "Ver a série",
+  "filter": { "label": "Filtrar por tipo", "all": "Tudo" },
+  "tipos": [
+    { "id": "casamentos", "label": "Casamentos" },
+    { "id": "festivais", "label": "Festivais e eventos" },
+    { "id": "ensaios", "label": "Ensaios e retratos" },
+    { "id": "viagens", "label": "Retiros e viagens" }
+  ],
   "series": [
     "ellis-e-gui",
     "aniversario-no-barco",

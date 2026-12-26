@@ -348,7 +348,7 @@ export default function AdminApp() {
     const stamp = Date.now().toString(36);
     const keys = await addPhotos(files, `Projets-web/Fotos/${slug}`, (i) => `${slug}-${pad(i + 1)}-${stamp}`, progress);
     const s = {
-      slug, title, eyebrow: '', type: '', location: '', year: String(new Date().getFullYear()),
+      slug, title, eyebrow: '', type: '', tipos: [], location: '', year: String(new Date().getFullYear()),
       cover: keys[0] || '', hero: keys[0] || '', lede: '',
       film: { video: '', poster: '', label: '' }, videos: [],
       photos: keys.map((k) => ({ src: k, alt: '' })),
@@ -496,7 +496,7 @@ export default function AdminApp() {
   } else if (e && e.kind === 'new') {
     panel = <NewSeriePanel onCreate={createSerie} onClose={() => setEditing(null)} />;
   } else if (e && e.kind === 'hero' && serie) {
-    panel = <SerieHeroPanel s={serie} src={src} onS={onView(sPath)} onClose={() => setEditing(null)}
+    panel = <SerieHeroPanel s={serie} tipos={t.tipos} src={src} onS={onView(sPath)} onClose={() => setEditing(null)}
       shared={!pt && <Shared onPt={toPt} />}
       onPhoto={async (f, field = 'hero') => { const [key] = await addPhotos([f], `Projets-web/Fotos/${where.slug}`); setField(sPath, field, key); }} />;
   } else if (e && e.kind === 'photos' && serie && !pt) {

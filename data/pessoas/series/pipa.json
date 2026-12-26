@@ -3,6 +3,7 @@
   "title": "Pipa",
   "eyebrow": "Ensaio",
   "type": "Ensaio",
+  "tipos": ["ensaios", "viagens"],
   "location": "Pipa, RN",
   "year": "",
   "cover": "/Projets-web/Fotos/pipa/destaque/pipa-03.jpg",

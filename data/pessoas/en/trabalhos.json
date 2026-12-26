@@ -7,6 +7,13 @@
   "title": [[{ "t": "What I " }, { "t": "kept", "em": true }]],
   "lede": "Each series is a place and the people who were there. Nothing posed: the movement, the laughter, the gesture that passed.",
   "card_link": "See the series",
+  "filter": { "label": "Filter by type", "all": "All" },
+  "tipos": [
+    { "label": "Weddings" },
+    { "label": "Festivals and events" },
+    { "label": "Sessions and portraits" },
+    { "label": "Retreats and travel" }
+  ],
   "serie_page": {
     "lede_eyebrow": "About the series",
     "meta": { "location": "Place", "type": "Type", "year": "Year" },

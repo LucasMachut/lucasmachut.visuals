@@ -171,7 +171,7 @@
         "photo": "/photos/le-regard/tirages/casamento.jpg",
         "link": {
           "label": "Ver trabalhos",
-          "href": "/portfolio"
+          "href": "/portfolio?tipo=casamentos"
         }
       },
       {
@@ -180,7 +180,7 @@
         "photo": "/photos/le-regard/mesa/tango-danca.jpg",
         "link": {
           "label": "Ver trabalhos",
-          "href": "/portfolio"
+          "href": "/portfolio?tipo=festivais"
         }
       },
       {
@@ -189,7 +189,7 @@
         "photo": "/photos/le-regard/tirages/ensaio.jpg",
         "link": {
           "label": "Ver trabalhos",
-          "href": "/portfolio"
+          "href": "/portfolio?tipo=ensaios"
         },
         "crop": {
           "x": 0.5,
@@ -202,7 +202,7 @@
         "photo": "/photos/le-regard/tirages/retiro.jpg",
         "link": {
           "label": "Ver trabalhos",
-          "href": "/portfolio"
+          "href": "/portfolio?tipo=viagens"
         }
       }
     ]

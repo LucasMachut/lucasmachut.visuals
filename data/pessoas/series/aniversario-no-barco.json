@@ -3,6 +3,7 @@
   "title": "Aniversário no barco",
   "eyebrow": "Evento",
   "type": "Evento",
+  "tipos": ["festivais"],
   "location": "Rio de Janeiro, RJ",
   "year": "2026",
   "cover": "/Projets-web/Fotos/aniversario-no-barco/destaque/aniversario-no-barco-04.jpg",

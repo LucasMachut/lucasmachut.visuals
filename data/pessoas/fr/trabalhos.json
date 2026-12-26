@@ -7,6 +7,13 @@
   "title": [[{ "t": "Ce que j'ai " }, { "t": "gardé", "em": true }]],
   "lede": "Chaque série, c'est un lieu et les personnes qui y étaient. Rien de posé : le mouvement, le rire, le geste qui est passé.",
   "card_link": "Voir la série",
+  "filter": { "label": "Filtrer par type", "all": "Tout" },
+  "tipos": [
+    { "label": "Mariages" },
+    { "label": "Festivals et événements" },
+    { "label": "Séances et portraits" },
+    { "label": "Retraites et voyages" }
+  ],
   "serie_page": {
     "lede_eyebrow": "À propos de la série",
     "meta": { "location": "Lieu", "type": "Type", "year": "Année" },

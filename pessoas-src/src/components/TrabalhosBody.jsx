@@ -7,6 +7,9 @@ import { metaLine } from '../lib/serie-text.js';
 
 // base : préfixe de langue des liens ('' en portugais, '/fr'…).
 export default function TrabalhosBody({ t, series, base = '' }) {
+  // Le menu des types : seulement ceux qui ont au moins une série. Le tri se fait
+  // dans la page (views/Trabalhos.astro) ; sans script, toutes les séries restent.
+  const tipos = (t.tipos || []).map((x, i) => ({ ...x, i })).filter((x) => series.some((s) => (s.tipos || []).includes(x.id)));
   return (
     <>
       <section className="tb-open">
@@ -18,9 +21,18 @@ export default function TrabalhosBody({ t, series, base = '' }) {
           <p className="tb-lede heroFade" data-edit="lede">{t.lede}</p>
         </div>
       </section>
+      {tipos.length > 0 && (
+        <nav className="tb-filter tb-wrap" aria-label={t.filter.label}>
+          <a href={`${base}/portfolio`} className="tb-filter-link" data-tipo="" aria-current="true" data-edit="filter.all">{t.filter.all}</a>
+          {tipos.map((x) => (
+            <a key={x.id} href={`${base}/portfolio?tipo=${x.id}`} className="tb-filter-link" data-tipo={x.id} data-edit={`tipos.${x.i}.label`}>{x.label}</a>
+          ))}
+        </nav>
+      )}
       <section className="tb-grid tb-wrap" aria-label={t.eyebrow}>
         {series.map((s, i) => (
-          <article key={s.slug} className={`tb-card${s.hidden ? ' adm-hidden' : ''}`} data-num-card
+          <article key={s.slug} className={`tb-card${i % 2 ? ' tb-card--low' : ''}${s.hidden ? ' adm-hidden' : ''}`} data-num-card
+            data-tipos={(s.tipos || []).join(' ')}
             data-hidden-label={s.hidden ? 'Masquée, pas publiée' : undefined}>
             <a href={`${base}/${s.slug}`} className="tb-card-link" data-edit={`card:${s.slug}`}>
               <span className="tb-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>

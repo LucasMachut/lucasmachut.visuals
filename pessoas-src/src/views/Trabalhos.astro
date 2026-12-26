@@ -17,6 +17,44 @@ const series = publishedSeries(lang);
 ---
 <Base title={t.seo.title} description={t.seo.description} nav={accueil.nav} cta={accueil.nav_cta} lang={lang} path="/portfolio">
   <TrabalhosBody t={t} series={series} base={base(lang)} />
+  <script is:inline>
+    // /portfolio?tipo=ensaios ne montre que les séries de ce type (cartes de
+    // l'accueil). En ligne dans la page : le tri est fait avant l'affichage.
+    // Un type inconnu ou sans série montre tout.
+    (function () {
+      var links = [].slice.call(document.querySelectorAll('.tb-filter-link'));
+      var cards = [].slice.call(document.querySelectorAll('.tb-card'));
+      function show() {
+        var want = new URLSearchParams(location.search).get('tipo') || '';
+        if (!links.some(function (a) { return a.dataset.tipo === want; })) want = '';
+        links.forEach(function (a) {
+          if (a.dataset.tipo === want) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+        });
+        var n = 0;
+        cards.forEach(function (c) {
+          c.hidden = !!want && c.dataset.tipos.split(' ').indexOf(want) < 0;
+          if (c.hidden) return;
+          c.classList.toggle('tb-card--low', n % 2 === 1);
+          c.querySelector('.tb-num').textContent = ('0' + ++n).slice(-2);
+        });
+        // changer de langue garde le type choisi
+        document.querySelectorAll('header a[href$="/portfolio"][hreflang], header a[href*="/portfolio?tipo="][hreflang]').forEach(function (a) {
+          a.setAttribute('href', a.getAttribute('href').split('?')[0] + (want ? '?tipo=' + want : ''));
+        });
+        dispatchEvent(new Event('resize'));
+      }
+      links.forEach(function (a) {
+        a.addEventListener('click', function (e) {
+          if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+          e.preventDefault();
+          if (a.href !== location.href) history.pushState(null, '', a.href);
+          show();
+        });
+      });
+      addEventListener('popstate', show);
+      show();
+    })();
+  </script>
 </Base>
 <script>
   import { initDrift, initReveal } from '../scripts/drift.js';

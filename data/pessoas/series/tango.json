@@ -3,6 +3,7 @@
   "title": "Tango",
   "eyebrow": "Evento",
   "type": "Evento",
+  "tipos": ["festivais"],
   "location": "",
   "year": "",
   "cover": "/Projets-web/Fotos/tango/destaque/tango-12.jpg",

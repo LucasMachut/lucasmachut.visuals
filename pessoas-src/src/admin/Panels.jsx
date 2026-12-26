@@ -129,7 +129,7 @@ export function NewSeriePanel({ onCreate, onClose }) {
 }
 
 // Hero d'une série : photo, titre, surtitre, lieu, type, année
-export function SerieHeroPanel({ s, src, onS, onPhoto, onClose, shared }) {
+export function SerieHeroPanel({ s, tipos = [], src, onS, onPhoto, onClose, shared }) {
   const [busy, setBusy] = useState('');
   return (
     <Panel title="Hero de la série" onClose={onClose}>
@@ -153,6 +153,21 @@ export function SerieHeroPanel({ s, src, onS, onPhoto, onClose, shared }) {
       <Field label="Lieu" value={s.location} onChange={(v) => onS({ ...s, location: v })} />
       <Field label="Type" value={s.type} onChange={(v) => onS({ ...s, type: v })} />
       {!shared && <Field label="Année" value={s.year} onChange={(v) => onS({ ...s, year: v })} />}
+      {!shared && tipos.length > 0 && (
+        <fieldset className="adm-tipos">
+          <legend>Rangée dans</legend>
+          {tipos.map((x) => {
+            const on = (s.tipos || []).includes(x.id);
+            return (
+              <label key={x.id}>
+                <input type="checkbox" checked={on}
+                  onChange={() => onS({ ...s, tipos: tipos.map((y) => y.id).filter((id) => (id === x.id ? !on : (s.tipos || []).includes(id))) })} /> {x.label}
+              </label>
+            );
+          })}
+          <p className="adm-help">Le menu de Trabalhos et les cartes de l'accueil. Sans type, la série n'apparaît que dans « Tudo ».</p>
+        </fieldset>
+      )}
       <p className="adm-help">Le texte vertical (lieu · année) se calcule tout seul.</p>
       {shared}
     </Panel>
