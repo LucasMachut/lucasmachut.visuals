@@ -9,6 +9,10 @@ RewriteEngine On
 #    dépôt mais ne sont pas des pages : on ne les sert pas.
 RewriteRule ^(pessoas-src/|refonte-pessoas-koisei\.md$) - [R=404,L]
 
+# 0b. Série retirée le 26.12.2026. Hostinger ne supprime pas les fichiers sortis
+#     du dépôt : sans cette règle, les photos restent lisibles par lien direct.
+RewriteRule ^Projets-web/Fotos/aniversario-bel(/|$) - [R=404,L]
+
 # 1. Send the homepage's index.html to the bare root (avoid /index)
 RewriteCond %{THE_REQUEST} \s/+index\.html[\s?] [NC]
 RewriteRule ^ / [R=301,L]
