@@ -23,6 +23,9 @@ const slideCrop = (crop) => (crop ? { '--pos-wide': pos(crop.desktop), '--pos-ta
 const SLIDE_LEN = { desktop: 65, mobile: 55 };
 const SLIDE_FADE = .6;
 const SLIDE_SPEED = 1.5;
+// Quand chaque phrase dit combien de photos elle tient (chapters[].photos), il faut
+// le temps de la lire : un peu plus de défilement par photo.
+const READ_LEN = { desktop: 90, mobile: 75 };
 const smooth = (x) => { const t = Math.min(1, Math.max(0, x)); return t * t * (3 - 2 * t); };
 
 export default function Film({ id, data, variant = 'dia' }) {
@@ -74,12 +77,18 @@ export default function Film({ id, data, variant = 'dia' }) {
       return undefined;
     }
 
+    // Phrases liées aux photos : chacune entre et sort avec les siennes, qui se
+    // suivent dans l'ordre de la suite. Des photos ajoutées dans l'admin rejoignent
+    // la dernière phrase.
+    const linked = Boolean(data.slides && data.slides.length) && data.chapters.length > 0 && data.chapters.every((c) => c.photos > 0);
+    const starts = linked ? data.chapters.map((_, i) => data.chapters.slice(0, i).reduce((n, c) => n + c.photos, 0)) : [];
+
     let target = 0, cur = 0;
     // Avec une suite de photos, la longueur suit leur nombre (relu à chaque recalcul)
     const pinLen = () => {
       const base = isMobile ? 250 : variant === 'dia' ? 400 : 350;
       const n = sec.querySelectorAll('.film-slide').length;
-      return `+=${Math.max(base, n * (isMobile ? SLIDE_LEN.mobile : SLIDE_LEN.desktop))}%`;
+      return `+=${Math.max(base, n * (linked ? READ_LEN : SLIDE_LEN)[isMobile ? 'mobile' : 'desktop'])}%`;
     };
     const tl = gsap.timeline({ scrollTrigger: { trigger: sec, start: 'top top', end: pinLen, pin: true, anticipatePin: 1, scrub: 1, refreshPriority: pinPriority(sec),
       onUpdate: (s) => { target = s.progress; } } });
@@ -101,7 +110,7 @@ export default function Film({ id, data, variant = 'dia' }) {
     } else {
       // Koisei : 2 phrases sur [6,40] et [44,78], puis la citation. Autre nombre :
       // même rythme réparti sur 6 à 78.
-      const n = ch.length;
+      const n = linked ? 0 : ch.length; // liées aux photos : voir la boucle plus bas
       const seg = 72 / Math.max(1, n);
       const spans = n === 2 ? [[6, 40], [44, 78]]
         : Array.from({ length: n }, (_, i) => [6 + i * seg, 6 + (i + 1) * seg - Math.min(4, seg * .12)]);
@@ -110,7 +119,7 @@ export default function Film({ id, data, variant = 'dia' }) {
         tl.fromTo(ch[i], { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: fade }, sp[0])
           .to(ch[i], { autoAlpha: 0, y: -40, duration: fade * .75 }, sp[1] - fade * .75);
       });
-      tl.to(dark, { opacity: .3, duration: 6 }, 82);
+      if (q) tl.to(dark, { opacity: .3, duration: 6 }, 82);
       if (q) tl.fromTo(q, { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 8 }, 85);
     }
     tl.to({}, { duration: 1 }, 100);
@@ -184,6 +193,15 @@ export default function Film({ id, data, variant = 'dia' }) {
           el.style.opacity = seen[i];
           el.style.visibility = i < top || seen[i] === 0 ? 'hidden' : 'visible';
         });
+        starts.forEach((a, i) => {
+          if (!ch[i]) return;
+          const enter = smooth((at - a) / .22);
+          const leave = i === starts.length - 1 ? 0 : smooth((at - starts[i + 1]) / .22 + 1);
+          const o = enter * (1 - leave);
+          ch[i].style.opacity = o;
+          ch[i].style.visibility = o ? 'visible' : 'hidden';
+          ch[i].style.transform = `translateY(${(1 - enter) * 40 - leave * 40}px)`;
+        });
       }
       if (imgs) {
         canvas._draw(Math.round(cur * (fr.count - 1)));
@@ -212,7 +230,7 @@ export default function Film({ id, data, variant = 'dia' }) {
     <div className="pin-wrap">
     {/* Enveloppe : l'épinglage glisse la section dans un conteneur ; sans elle, React
         ne la retrouve plus à sa place quand l'admin la remplace, et tout l'écran tombe. */}
-      <section id={id} ref={root} className={`film film--${variant}`} data-pin data-edit={data.slides && data.slides.length ? `${field}.slides` : `${field}.poster`}>
+      <section id={id} ref={root} className={`film film--${variant}${data.chapters.every((c) => c.photos > 0) ? ' film--texte' : ''}`} data-pin data-edit={data.slides && data.slides.length ? `${field}.slides` : `${field}.poster`}>
         {(data.video || data.video_source)
           ? <video className="filmVid film-media" poster={data.poster} muted playsInline preload="auto" />
           : data.slides && data.slides.length
@@ -227,7 +245,7 @@ export default function Film({ id, data, variant = 'dia' }) {
         {night && <div className="filmDark" />}
         {data.chapters.map((c, i) => (
           <div className="chapter" key={i}>
-            <p className="chapter-kicker" data-edit={`${field}.chapters.${i}.kicker`}>{c.kicker}</p>
+            {c.kicker && <p className="chapter-kicker" data-edit={`${field}.chapters.${i}.kicker`}>{c.kicker}</p>}
             <h3 className="chapter-title t-title" data-edit={`${field}.chapters.${i}.title`}><Segments parts={c.title} /></h3>
           </div>
         ))}

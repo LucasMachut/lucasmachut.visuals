@@ -284,135 +284,169 @@
   },
   "film_noite": {
     "video": "",
-    "poster": "/photos/accueil/tango-casal.jpg",
+    "poster": "/photos/accueil/festa-olhar-pb.jpg",
     "chapters": [
       {
-        "kicker": "Os laços",
+        "kicker": "",
         "title": [
           {
-            "t": "Os gestos que ninguém "
+            "t": "Tem uma versão sua guardada na memória de alguém. \nUma que você "
           },
           {
-            "t": "combinou",
+            "t": "já esqueceu",
             "em": true
+          },
+          {
+            "t": "."
           }
-        ]
+        ],
+        "photos": 1
       },
       {
-        "kicker": "O movimento",
+        "kicker": "",
         "title": [
           {
-            "t": "Corpos em movimento, estados "
+            "t": "Um "
           },
           {
-            "t": "reais",
+            "t": "jeito de rir",
             "em": true
+          },
+          {
+            "t": ", uma tarde qualquer, \numa frase que você nem lembra de ter dito."
           }
-        ]
+        ],
+        "photos": 1
+      },
+      {
+        "kicker": "",
+        "title": [
+          {
+            "t": "A gente guarda pouca coisa \nda "
+          },
+          {
+            "t": "própria vida",
+            "em": true
+          },
+          {
+            "t": "."
+          }
+        ],
+        "photos": 1
+      },
+      {
+        "kicker": "",
+        "title": [
+          {
+            "t": "Mas os outros guardam "
+          },
+          {
+            "t": "pedaços da gente",
+            "em": true
+          },
+          {
+            "t": ". \nE a gente guarda pedaços deles."
+          }
+        ],
+        "photos": 2
+      },
+      {
+        "kicker": "",
+        "title": [
+          {
+            "t": "A gente se salva no outro. \nÉ por isso que eu "
+          },
+          {
+            "t": "fotografo",
+            "em": true
+          },
+          {
+            "t": "."
+          }
+        ],
+        "photos": 1
       }
     ],
-    "quote": "No fundo, nunca foi sobre como a gente aparece, e sim sobre quem a gente é.",
+    "quote": "",
     "quote_by": "",
     "slides": [
       {
-        "src": "/photos/accueil/tango-casal.jpg"
+        "src": "/photos/accueil/festa-olhar-pb.jpg",
+        "crop": {
+          "desktop": {
+            "x": 0.5,
+            "y": 1
+          },
+          "mobile": {
+            "x": 0.72,
+            "y": 0.5
+          }
+        }
+      },
+      {
+        "src": "/photos/series/tango/tango-38.jpg",
+        "crop": {
+          "desktop": {
+            "x": 0.5,
+            "y": 0.4
+          },
+          "mobile": {
+            "x": 0.5,
+            "y": 0.5
+          }
+        }
+      },
+      {
+        "src": "/photos/series/tango/tango-20.jpg",
+        "crop": {
+          "desktop": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "mobile": {
+            "x": 0.46,
+            "y": 0.5
+          }
+        }
       },
       {
         "src": "/photos/accueil/abraco-pb.jpg",
         "crop": {
+          "desktop": {
+            "x": 0.5,
+            "y": 0.5
+          },
           "mobile": {
             "x": 0.841,
             "y": 0.5
+          }
+        }
+      },
+      {
+        "src": "/photos/accueil/festa-abraco-pb.jpg",
+        "crop": {
+          "desktop": {
+            "x": 0.5,
+            "y": 0.4
           },
+          "mobile": {
+            "x": 0.3,
+            "y": 0.5
+          }
+        }
+      },
+      {
+        "src": "/photos/accueil/festa-riso-pb.jpg",
+        "crop": {
           "desktop": {
             "x": 0.5,
-            "y": 0.536
-          }
-        }
-      },
-      {
-        "src": "/photos/accueil/casal-deitado.jpg",
-        "crop": {
-          "mobile": {
-            "x": 0.186,
-            "y": 0.5
-          }
-        }
-      },
-      {
-        "src": "/photos/accueil/bolhas-salto.jpg",
-        "crop": {
-          "mobile": {
-            "x": 0.768,
-            "y": 0.5
+            "y": 0.24
           },
-          "desktop": {
+          "mobile": {
             "x": 0.5,
-            "y": 0.601
-          }
-        }
-      },
-      {
-        "src": "/photos/accueil/dunas-bracos.jpg",
-        "crop": {
-          "desktop": {
-            "x": 0.5,
-            "y": 0.405
-          }
-        },
-        "src_mobile": "/photos/accueil/9a3a8237-mxmaixou.jpg"
-      },
-      {
-        "src": "/photos/accueil/louis-e-marco-1-sur-1-mvwwx46u.webp",
-        "crop": {
-          "mobile": {
-            "x": 0.608,
             "y": 0.5
           }
         }
-      },
-      {
-        "src": "/photos/accueil/img-5719-mvwx6crx.jpg",
-        "crop": {
-          "mobile": {
-            "x": 0.638,
-            "y": 0.5
-          }
-        },
-        "src_mobile": "/photos/accueil/carroussel-1-sur-1-8-mxm5956d.webp"
-      },
-      {
-        "src": "/photos/accueil/bolhasarpoador2-5-sur-17-mvxsa4mp.jpg",
-        "crop": {
-          "desktop": {
-            "x": 0.5,
-            "y": 0.422
-          }
-        }
-      },
-      {
-        "src": "/photos/accueil/evento-balthazar-noite-1-sur-38-mxm54mxb.webp"
-      },
-      {
-        "src": "/photos/accueil/evento-balthazar-noite-16-sur-38-mxm54n8h.webp",
-        "crop": {
-          "mobile": {
-            "x": 0.755,
-            "y": 0.5
-          }
-        }
-      },
-      {
-        "src": "/photos/accueil/evento-balthazar-noite-20-sur-38-mxm54njh.webp",
-        "crop": {
-          "mobile": {
-            "x": 0.2,
-            "y": 0.5
-          }
-        }
-      },
-      {
-        "src": "/photos/accueil/evento-balthazar-noite-26-sur-38-mxm54nv3.webp"
       }
     ]
   },

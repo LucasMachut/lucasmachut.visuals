@@ -202,31 +202,82 @@
   "film_noite": {
     "chapters": [
       {
-        "kicker": "Les liens",
+        "kicker": "",
         "title": [
           {
-            "t": "Les gestes que personne n'a "
+            "t": "Il existe une version de toi gardée dans la mémoire de quelqu'un. \nUne que tu as "
           },
           {
-            "t": "prévus",
+            "t": "déjà oubliée",
             "em": true
+          },
+          {
+            "t": "."
           }
         ]
       },
       {
-        "kicker": "Le mouvement",
+        "kicker": "",
         "title": [
           {
-            "t": "Des corps en mouvement, des états "
+            "t": "Une "
           },
           {
-            "t": "vrais",
+            "t": "façon de rire",
             "em": true
+          },
+          {
+            "t": ", un après-midi quelconque, \nune phrase que tu ne te souviens même pas d'avoir dite."
+          }
+        ]
+      },
+      {
+        "kicker": "",
+        "title": [
+          {
+            "t": "On garde peu de choses \nde "
+          },
+          {
+            "t": "sa propre vie",
+            "em": true
+          },
+          {
+            "t": "."
+          }
+        ]
+      },
+      {
+        "kicker": "",
+        "title": [
+          {
+            "t": "Mais les autres gardent "
+          },
+          {
+            "t": "des morceaux de nous",
+            "em": true
+          },
+          {
+            "t": ". \nEt nous gardons des morceaux d'eux."
+          }
+        ]
+      },
+      {
+        "kicker": "",
+        "title": [
+          {
+            "t": "On se sauve dans l'autre. \nC'est pour ça que je "
+          },
+          {
+            "t": "photographie",
+            "em": true
+          },
+          {
+            "t": "."
           }
         ]
       }
     ],
-    "quote": "Au fond, ça n'a jamais été une question de comment on apparaît, mais de qui on est."
+    "quote": ""
   },
   "fim": {
     "eyebrow": "V · Parlons-en",
