@@ -27,12 +27,12 @@
     "links": [
       { "label": "Instagram", "handle": "@lucasmachut_", "href": "https://www.instagram.com/lucasmachut_" },
       { "label": "Festivais", "handle": "@forro.films", "href": "https://www.instagram.com/forro.films" },
-      { "label": "WhatsApp", "handle": "+55 71 99355-4883", "href": "https://wa.me/5571993554883" },
+      { "label": "WhatsApp", "handle": "+55 21 99895-4794", "href": "https://wa.me/5521998954794" },
       { "label": "E-mail", "handle": "contato@lucasmachut.com", "href": "mailto:contato@lucasmachut.com" }
     ]
   },
   "form": {
-    "whatsapp": "5571993554883",
+    "whatsapp": "5521998954794",
     "intro": "Olá Lucas, vim pelo site.",
     "fields": [
       { "name": "nome", "label": "Nome", "type": "text", "autocomplete": "name", "required": true },

@@ -307,7 +307,7 @@ def blocs_page(d):
         apres=['<p class="rv"><a href="/lugares/" class="mcta">Ver o trabalho para hotéis <i>&#8594;</i></a></p>'])
     t['mv-contato'] = mv_chapitre(
         d, 'contato', '09', 'contato', extra_cls=' ch--last',
-        apres=['<p class="rv"><a href="https://wa.me/5571993554883" class="mbtn mbtn--cream" target="_blank" rel="noopener">Falar comigo</a></p>'])
+        apres=['<p class="rv"><a href="https://wa.me/5521998954794" class="mbtn mbtn--cream" target="_blank" rel="noopener">Falar comigo</a></p>'])
     return t
 
 
